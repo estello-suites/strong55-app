@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installer l'application Strong 55</title>
+<meta name="description" content="Comment installer l'application Strong 55 sur votre téléphone : iPhone et Android, en gros caractères.">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0A1A36">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Strong 55">
+<style>
+  :root{
+    --nuit:#0A1A36; --nuit-2:#12294d; --cuivre:#CE8F4E; --cuivre-clair:#E7BC85;
+    --texte:#FFFFFF; --texte-doux:#C9D4E6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:19px}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--nuit);color:var(--texte);line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:22px 18px 48px}
+  .logo{font-size:2.2rem;font-weight:900;letter-spacing:.04em;text-align:center;line-height:1}
+  .logo .accent{color:var(--cuivre)}
+  h1{font-size:1.7rem;font-weight:900;text-align:center;margin:16px 0 8px}
+  .intro{text-align:center;font-size:1.1rem;color:var(--texte-doux);margin-bottom:24px}
+  h2{font-size:1.45rem;font-weight:900;margin:0 0 14px}
+  h2 .accent{color:var(--cuivre)}
+  .carte{
+    background:var(--nuit-2);border:2px solid var(--cuivre);border-radius:18px;
+    padding:22px 20px;margin:0 0 22px;
+  }
+  ol{list-style:none;counter-reset:etape}
+  ol li{
+    counter-increment:etape;position:relative;
+    font-size:1.2rem;font-weight:600;
+    padding:0 0 18px 62px;min-height:48px;
+  }
+  ol li:last-child{padding-bottom:2px}
+  ol li::before{
+    content:counter(etape);position:absolute;left:0;top:-4px;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--cuivre);color:var(--nuit);
+    font-size:1.4rem;font-weight:900;text-align:center;line-height:46px;
+  }
+  ol li small{display:block;font-weight:500;color:var(--texte-doux);font-size:1.05rem;margin-top:4px}
+  .gros-bouton{
+    display:flex;align-items:center;justify-content:center;width:100%;
+    min-height:76px;padding:16px 20px;margin:0 0 16px;
+    background:var(--cuivre);color:var(--nuit);
+    border:2px solid var(--cuivre);border-radius:18px;
+    font-size:1.25rem;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;
+  }
+  .gros-bouton.secondaire{background:var(--nuit-2);color:var(--texte)}
+  .note{font-size:1.05rem;color:var(--texte-doux);margin:0 0 14px}
+  .succes{
+    background:rgba(61,220,116,.12);border:1px solid rgba(61,220,116,.5);
+    border-radius:14px;padding:16px;font-size:1.1rem;font-weight:600;margin:0 0 22px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">STRONG <span class="accent">55</span></div>
+  <h1>Installer l'application</h1>
+  <p class="intro">L'application Strong 55 s'installe directement depuis votre navigateur — aucun magasin d'applications, aucun mot de passe. Une fois installée, elle apparaît sur votre écran d'accueil comme une vraie application.</p>
+
+  <button class="gros-bouton" type="button" id="bouton-installer">📲 Installer maintenant (Android)</button>
+  <p class="note" id="note-bouton">Sur Android, ce bouton ouvre l'installation directement. Sur iPhone, suivez les 4 étapes ci-dessous.</p>
+
+  <div class="carte">
+    <h2>Sur <span class="accent">iPhone</span> (Safari)</h2>
+    <ol>
+      <li>Ouvrez cette page dans <strong>Safari</strong>.<small>C'est le navigateur déjà installé sur votre iPhone.</small></li>
+      <li>Touchez le bouton <strong>Partager</strong>.<small>C'est le carré avec une flèche vers le haut, en bas de l'écran.</small></li>
+      <li>Faites défiler et touchez <strong>« Sur l'écran d'accueil »</strong>.</li>
+      <li>Touchez <strong>« Ajouter »</strong>, en haut à droite.<small>L'icône Strong 55 apparaît sur votre écran d'accueil.</small></li>
+    </ol>
+  </div>
+
+  <div class="carte">
+    <h2>Sur <span class="accent">Android</span> (Chrome)</h2>
+    <ol>
+      <li>Ouvrez cette page dans <strong>Chrome</strong>.</li>
+      <li>Touchez le bouton <strong>« Installer maintenant »</strong> ci-dessus, si on vous le propose.<small>Sinon, passez à l'étape suivante.</small></li>
+      <li>Ou touchez les <strong>trois points</strong> en haut à droite, puis <strong>« Installer l'application »</strong>.</li>
+      <li>Confirmez avec <strong>« Installer »</strong>.<small>L'icône Strong 55 apparaît sur votre écran d'accueil.</small></li>
+    </ol>
+  </div>
+
+  <div class="succes">✅ C'est fait? Touchez l'icône <strong>Strong 55</strong> sur votre écran d'accueil : l'application s'ouvre en plein écran, sans barre de navigateur.</div>
+
+  <a class="gros-bouton secondaire" href="./index.html">← Retour à l'application</a>
+  <p class="note">Vous ne voyez pas l'option d'installation? Assurez-vous d'être dans Safari (iPhone) ou Chrome (Android), et non dans le navigateur d'une autre application comme Facebook.</p>
+</div>
+
+<script>
+  var inviteInstallation = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    inviteInstallation = e;
+  });
+  document.getElementById("bouton-installer").addEventListener("click", function () {
+    if (inviteInstallation) {
+      inviteInstallation.prompt();
+      inviteInstallation = null;
+    } else {
+      document.getElementById("note-bouton").textContent =
+        "Votre navigateur ne propose pas l'installation automatique : suivez les étapes ci-dessous pour votre appareil.";
+      window.scrollTo(0, 0);
+    }
+  });
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>

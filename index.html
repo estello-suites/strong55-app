@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strong 55 — Fort après 55 ans</title>
+<meta name="description" content="Application Strong 55 : kits, Jauge protéines, repas et Coach pour les 55 ans et plus.">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0A1A36">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Strong 55">
+<style>
+  :root{
+    --nuit:#0A1A36;
+    --nuit-2:#12294d;
+    --cuivre:#CE8F4E;
+    --cuivre-clair:#E7BC85;
+    --creme:#F7F2E9;
+    --texte:#FFFFFF;
+    --texte-doux:#C9D4E6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:19px}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--nuit);
+    color:var(--texte);
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px 110px}
+
+  header{text-align:center;padding:26px 0 8px}
+  .logo{font-size:2.6rem;font-weight:900;letter-spacing:.04em;line-height:1}
+  .logo .accent{color:var(--cuivre)}
+  .slogan{margin-top:10px;font-size:1.35rem;font-weight:700;color:var(--cuivre-clair)}
+  .sous-slogan{margin-top:6px;font-size:1.05rem;color:var(--texte-doux)}
+
+  .badge-test{
+    display:inline-block;margin-top:16px;padding:6px 14px;border:2px solid var(--cuivre);
+    border-radius:999px;color:var(--cuivre-clair);font-size:.95rem;font-weight:700;
+  }
+
+  main{margin-top:22px}
+  .vue{display:none}
+  .vue.actif{display:block}
+
+  .gros-bouton{
+    display:flex;align-items:center;gap:16px;width:100%;
+    min-height:84px;padding:18px 20px;margin:0 0 16px;
+    background:var(--nuit-2);color:var(--texte);
+    border:2px solid var(--cuivre);border-radius:18px;
+    font-size:1.3rem;font-weight:800;text-align:left;text-decoration:none;cursor:pointer;
+  }
+  .gros-bouton:active{background:var(--cuivre);color:var(--nuit)}
+  .gros-bouton .icone{font-size:1.9rem;line-height:1}
+  .gros-bouton small{display:block;font-size:1rem;font-weight:500;color:var(--texte-doux)}
+  .gros-bouton:active small{color:var(--nuit)}
+
+  .bouton-principal{
+    background:var(--cuivre);color:var(--nuit);border-color:var(--cuivre);
+    justify-content:center;text-align:center;
+  }
+  .bouton-principal small{color:var(--nuit)}
+
+  h2{font-size:1.6rem;font-weight:900;margin:6px 0 14px;color:var(--texte)}
+  h2 .accent{color:var(--cuivre)}
+  p{margin:0 0 14px;font-size:1.1rem}
+  .doux{color:var(--texte-doux)}
+
+  .carte{
+    background:var(--nuit-2);border:1px solid rgba(206,143,78,.45);
+    border-radius:18px;padding:20px;margin:0 0 16px;
+  }
+  label{display:block;font-weight:700;font-size:1.1rem;margin:0 0 8px}
+  input[type=number],select{
+    width:100%;font-size:1.25rem;padding:14px;border-radius:12px;
+    border:2px solid var(--cuivre);background:#fff;color:#14213a;margin:0 0 16px;
+  }
+  .resultat{
+    font-size:1.25rem;font-weight:700;background:rgba(206,143,78,.15);
+    border-radius:12px;padding:16px;display:none;
+  }
+  .resultat .gros{font-size:1.7rem;color:var(--cuivre-clair)}
+
+  nav.barre{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    background:var(--nuit-2);border-top:2px solid var(--cuivre);
+    display:flex;padding-bottom:env(safe-area-inset-bottom);
+  }
+  nav.barre button{
+    flex:1;background:none;border:none;color:var(--texte-doux);
+    font-size:1rem;font-weight:700;padding:12px 4px 14px;cursor:pointer;
+  }
+  nav.barre button .icone{display:block;font-size:1.5rem;margin-bottom:2px}
+  nav.barre button.actif{color:var(--cuivre-clair)}
+
+  .bulle-coach{
+    position:fixed;right:16px;bottom:96px;z-index:11;
+    width:68px;height:68px;border-radius:50%;
+    background:var(--cuivre);color:var(--nuit);border:none;
+    font-size:1.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);
+  }
+  .bulle-coach::after{
+    content:"";position:absolute;top:6px;right:6px;width:14px;height:14px;
+    border-radius:50%;background:#3ddc74;border:2px solid var(--nuit);
+  }
+  .panneau-coach{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:12;
+    max-width:560px;margin:0 auto;background:var(--nuit-2);
+    border-top:3px solid var(--cuivre);border-radius:20px 20px 0 0;
+    padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+  }
+  .panneau-coach.ouvert{display:block}
+  .panneau-coach h3{font-size:1.35rem;margin-bottom:10px}
+  .fermer{
+    float:right;background:none;border:none;color:var(--cuivre-clair);
+    font-size:1.6rem;cursor:pointer;line-height:1;padding:2px 6px;
+  }
+
+  .note{font-size:1rem;color:var(--texte-doux);text-align:center;margin-top:4px}
+  footer{margin-top:28px;text-align:center;color:var(--texte-doux);font-size:.95rem}
+  a.lien{color:var(--cuivre-clair);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">STRONG <span class="accent">55</span></div>
+    <div class="slogan">Fort après 55 ans.</div>
+    <p class="sous-slogan">Des kits pensés pour vous aider à profiter pleinement de la vie — avec tous vos moyens.</p>
+    <span class="badge-test">Version TEST — boutique bientôt en ligne</span>
+  </header>
+
+  <main>
+    <!-- ===== Vue Accueil ===== -->
+    <section class="vue actif" id="vue-accueil">
+      <a class="gros-bouton bouton-principal" href="https://r59c84-f6.myshopify.com" target="_blank" rel="noopener">
+        <span><span class="icone">🛒</span> Voir la boutique</span>
+      </a>
+      <a class="gros-bouton" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">
+        <span><span class="icone">📦</span> Nos kits <small>Muscle, Sommeil, Articulations, Mémoire, Hommes, Immunité…</small></span>
+      </a>
+      <button class="gros-bouton" type="button" data-vue="vue-repas">
+        <span><span class="icone">🍽️</span> Mes repas <small>La Jauge : vos protéines du jour, repas et liste d'épicerie</small></span>
+      </button>
+      <button class="gros-bouton" type="button" id="bouton-coach-accueil">
+        <span><span class="icone">💬</span> Parler au Coach <small>Vos questions, des réponses appuyées par la science</small></span>
+      </button>
+      <a class="gros-bouton" href="./installer.html">
+        <span><span class="icone">📲</span> Installer l'application <small>Ajoutez Strong 55 à votre écran d'accueil</small></span>
+      </a>
+      <p class="note">La boutique est en préparation : les boutons Boutique et Kits mènent pour l'instant à sa page d'attente. Tout le reste de l'application se teste ici même.</p>
+    </section>
+
+    <!-- ===== Vue Mes repas / Jauge ===== -->
+    <section class="vue" id="vue-repas">
+      <h2>Mes repas — <span class="accent">la Jauge</span></h2>
+      <p>Après 55 ans, vos muscles ont besoin de plus de protéines. Dites-nous votre poids et votre objectif : la Jauge calcule votre cible du jour.</p>
+      <div class="carte">
+        <label for="poids">Votre poids (kg)</label>
+        <input type="number" id="poids" inputmode="decimal" min="40" max="200" placeholder="Ex. : 75">
+        <label for="objectif">Votre objectif</label>
+        <select id="objectif">
+          <option value="1.0">Rester en forme — 1,0 g par kg</option>
+          <option value="1.2" selected>Protéger mes muscles — 1,2 g par kg</option>
+          <option value="1.6">Rebâtir ma force — 1,6 g par kg</option>
+        </select>
+        <button class="gros-bouton bouton-principal" type="button" id="bouton-jauge" style="margin-bottom:0">
+          <span>Calculer ma cible</span>
+        </button>
+        <div class="resultat" id="resultat-jauge" style="margin-top:16px"></div>
+      </div>
+      <p class="doux">Ensuite, « Mes repas » proposera des repas qui atteignent cette cible, avec la recette simple et la liste d'épicerie automatique. Cette partie arrive avec le lancement de la boutique.</p>
+      <button class="gros-bouton" type="button" data-vue="vue-accueil"><span>← Retour à l'accueil</span></button>
+    </section>
+  </main>
+
+  <footer>
+    Strong 55 — version de test<br>
+    Des questions? Écrivez à <a class="lien" href="mailto:info@strong55.com">info@strong55.com</a>
+  </footer>
+</div>
+
+<!-- Bulle du Coach -->
+<button class="bulle-coach" id="bulle-coach" type="button" aria-label="Parler au Coach">💬</button>
+<div class="panneau-coach" id="panneau-coach" role="dialog" aria-label="Le Coach Strong 55">
+  <button class="fermer" id="fermer-coach" type="button" aria-label="Fermer">×</button>
+  <h3>Le Coach Strong 55</h3>
+  <p>Bonjour! Je suis le Coach Strong 55, un assistant virtuel. Je réponds à vos questions sur les protéines, la force, le sommeil, vos articulations et nos produits — avec des réponses appuyées par des études.</p>
+  <p class="doux">Le Coach complet arrive avec le lancement de la boutique. D'ici là, écrivez-nous à <a class="lien" href="mailto:info@strong55.com">info@strong55.com</a>.</p>
+</div>
+
+<!-- Barre de navigation du bas -->
+<nav class="barre">
+  <button type="button" data-vue="vue-accueil" class="actif"><span class="icone">🏠</span>Accueil</button>
+  <button type="button" data-vue="vue-repas"><span class="icone">🍽️</span>Mes repas</button>
+  <button type="button" id="bouton-installer-barre"><span class="icone">📲</span>Installer</button>
+</nav>
+
+<script>
+  // --- Navigation entre les vues ---
+  var boutonsVue = document.querySelectorAll("[data-vue]");
+  function montrerVue(id) {
+    document.querySelectorAll(".vue").forEach(function (v) {
+      v.classList.toggle("actif", v.id === id);
+    });
+    document.querySelectorAll("nav.barre [data-vue]").forEach(function (b) {
+      b.classList.toggle("actif", b.getAttribute("data-vue") === id);
+    });
+    window.scrollTo(0, 0);
+  }
+  boutonsVue.forEach(function (b) {
+    b.addEventListener("click", function () { montrerVue(b.getAttribute("data-vue")); });
+  });
+
+  // --- La Jauge (cible de protéines) ---
+  document.getElementById("bouton-jauge").addEventListener("click", function () {
+    var poids = parseFloat(document.getElementById("poids").value);
+    var facteur = parseFloat(document.getElementById("objectif").value);
+    var boite = document.getElementById("resultat-jauge");
+    if (!poids || poids < 40 || poids > 200) {
+      boite.style.display = "block";
+      boite.textContent = "Entrez votre poids en kilogrammes (entre 40 et 200) pour voir votre cible.";
+      return;
+    }
+    var cible = Math.round(poids * facteur);
+    var parRepas = Math.round(cible / 3);
+    boite.style.display = "block";
+    boite.innerHTML = "Votre cible : <span class='gros'>" + cible + " g de protéines par jour</span><br>" +
+      "Soit environ " + parRepas + " g à chacun de vos 3 repas. " +
+      "Copiez ce chiffre : « Mes repas » s'en servira pour bâtir vos journées.";
+  });
+
+  // --- Le Coach (panneau) ---
+  var panneau = document.getElementById("panneau-coach");
+  function ouvrirCoach() { panneau.classList.add("ouvert"); }
+  function fermerCoach() { panneau.classList.remove("ouvert"); }
+  document.getElementById("bulle-coach").addEventListener("click", ouvrirCoach);
+  document.getElementById("bouton-coach-accueil").addEventListener("click", ouvrirCoach);
+  document.getElementById("fermer-coach").addEventListener("click", fermerCoach);
+
+  // --- Installation (Android / Chrome : invite native; sinon, le guide) ---
+  var inviteInstallation = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    inviteInstallation = e;
+  });
+  document.getElementById("bouton-installer-barre").addEventListener("click", function () {
+    if (inviteInstallation) {
+      inviteInstallation.prompt();
+      inviteInstallation = null;
+    } else {
+      window.location.href = "./installer.html";
+    }
+  });
+
+  // --- Service worker (installabilité + hors ligne) ---
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () { /* la coquille reste utilisable sans SW */ });
+    });
+  }
+</script>
+</body>
+</html>
