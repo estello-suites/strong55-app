@@ -16,196 +16,799 @@
 <style>
   :root{
     --nuit:#0A1A36;
-    --nuit-2:#12294d;
+    --nuit-2:#12294D;
+    --nuit-3:#1B3A66;
+    --nuit-profond:#060F22;
     --cuivre:#CE8F4E;
-    --cuivre-clair:#E7BC85;
+    --cuivre-2:#E09A52;
+    --or:#E8B26A;
     --creme:#F7F2E9;
     --texte:#FFFFFF;
-    --texte-doux:#C9D4E6;
+    --doux:#C9D4E6;
+    --pale:#A9BCD8;
+    --vert:#43C47C;
+    --ligne:rgba(206,143,78,.38);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{font-size:19px}
+  html{font-size:19px;scroll-behavior:smooth}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--nuit);
+    background:linear-gradient(180deg,var(--nuit) 0%,var(--nuit-profond) 100%);
+    background-attachment:fixed;
     color:var(--texte);
     line-height:1.5;
     -webkit-text-size-adjust:100%;
   }
-  .wrap{max-width:560px;margin:0 auto;padding:20px 18px 110px}
+  img{display:block;max-width:100%}
+  .wrap{max-width:560px;margin:0 auto;padding-bottom:118px}
+  .pad{padding:0 18px}
 
-  header{text-align:center;padding:26px 0 8px}
-  .logo{font-size:2.6rem;font-weight:900;letter-spacing:.04em;line-height:1}
+  /* ===== Barre du haut ===== */
+  .appbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:rgba(6,15,34,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));
+  }
+  .logo{font-size:1.5rem;font-weight:900;letter-spacing:.05em;line-height:1}
   .logo .accent{color:var(--cuivre)}
-  .slogan{margin-top:10px;font-size:1.35rem;font-weight:700;color:var(--cuivre-clair)}
-  .sous-slogan{margin-top:6px;font-size:1.05rem;color:var(--texte-doux)}
-
+  .logo small{display:block;font-size:.58rem;font-weight:700;letter-spacing:3.2px;color:var(--pale);margin-top:3px}
   .badge-test{
-    display:inline-block;margin-top:16px;padding:6px 14px;border:2px solid var(--cuivre);
-    border-radius:999px;color:var(--cuivre-clair);font-size:.95rem;font-weight:700;
+    flex:none;padding:5px 12px;border:1.5px solid var(--cuivre);border-radius:999px;
+    color:var(--or);font-size:.78rem;font-weight:800;letter-spacing:1px;
   }
 
-  main{margin-top:22px}
+  /* ===== Vues ===== */
   .vue{display:none}
   .vue.actif{display:block}
 
-  .gros-bouton{
-    display:flex;align-items:center;gap:16px;width:100%;
-    min-height:84px;padding:18px 20px;margin:0 0 16px;
-    background:var(--nuit-2);color:var(--texte);
-    border:2px solid var(--cuivre);border-radius:18px;
-    font-size:1.3rem;font-weight:800;text-align:left;text-decoration:none;cursor:pointer;
+  /* ===== Héros ===== */
+  .hero{position:relative;overflow:hidden}
+  .hero-photo{position:absolute;inset:0}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,26,54,.20) 0%,rgba(10,26,54,.06) 34%,rgba(10,26,54,.72) 72%,var(--nuit) 100%);
   }
-  .gros-bouton:active{background:var(--cuivre);color:var(--nuit)}
-  .gros-bouton .icone{font-size:1.9rem;line-height:1}
-  .gros-bouton small{display:block;font-size:1rem;font-weight:500;color:var(--texte-doux)}
-  .gros-bouton:active small{color:var(--nuit)}
-
-  .bouton-principal{
-    background:var(--cuivre);color:var(--nuit);border-color:var(--cuivre);
-    justify-content:center;text-align:center;
+  .hero-contenu{
+    position:relative;z-index:1;
+    min-height:min(118vw,470px);
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:26px 18px 20px;
   }
-  .bouton-principal small{color:var(--nuit)}
+  .hero .sur-titre{
+    font-size:.8rem;font-weight:800;letter-spacing:2.4px;color:var(--or);
+    text-transform:uppercase;margin-bottom:8px;
+  }
+  .hero h1{
+    font-size:clamp(2.35rem,11.5vw,3.3rem);font-weight:900;line-height:1.02;
+    text-transform:uppercase;letter-spacing:.01em;
+    text-shadow:0 3px 22px rgba(6,15,34,.6);
+  }
+  .hero h1 .or{color:var(--or)}
+  .hero .lead{
+    margin-top:12px;font-size:1.08rem;line-height:1.45;color:#F2F6FC;max-width:44ch;
+    text-shadow:0 2px 12px rgba(6,15,34,.7);
+  }
+  .hero .actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
 
-  h2{font-size:1.6rem;font-weight:900;margin:6px 0 14px;color:var(--texte)}
-  h2 .accent{color:var(--cuivre)}
-  p{margin:0 0 14px;font-size:1.1rem}
-  .doux{color:var(--texte-doux)}
+  /* ===== Boutons ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:64px;padding:14px 22px;border-radius:15px;
+    font-size:1.08rem;font-weight:800;text-decoration:none;text-align:center;
+    border:2px solid transparent;cursor:pointer;font-family:inherit;
+    transition:transform .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-cuivre{background:var(--cuivre);color:var(--nuit-profond);border-color:var(--cuivre)}
+  .btn-contour{background:rgba(6,15,34,.35);color:var(--creme);border-color:rgba(255,255,255,.65)}
+  .btn-fantome{background:var(--nuit-2);color:var(--texte);border-color:var(--ligne)}
+  .btn-bloc{width:100%}
 
+  /* ===== Sections ===== */
+  section.bloc{padding:30px 18px 4px}
+  .kicker{
+    color:var(--cuivre-2);font-weight:800;letter-spacing:2px;
+    font-size:.78rem;text-transform:uppercase;margin-bottom:8px;
+  }
+  h2.titre-section{
+    font-size:1.72rem;font-weight:900;text-transform:uppercase;line-height:1.08;
+  }
+  h2.titre-section .or{color:var(--cuivre-2)}
+  .intro-section{color:var(--doux);margin-top:8px;font-size:1.02rem}
+
+  /* ===== Bande slogan café ===== */
+  .bande-cafe{
+    margin:22px 18px 0;
+    background:linear-gradient(120deg,var(--nuit-3),var(--nuit-profond));
+    border:1px solid var(--ligne);border-radius:18px;
+    padding:20px 22px;text-align:center;
+    box-shadow:0 12px 28px rgba(0,0,0,.3);
+  }
+  .bande-cafe p{font-size:1.18rem;font-weight:900;line-height:1.3}
+  .bande-cafe p span{color:var(--or)}
+
+  /* ===== Cartes de kits ===== */
+  .kits{display:grid;gap:20px;margin-top:22px}
+  .kit{
+    background:var(--nuit-2);border:1px solid var(--ligne);border-radius:22px;
+    overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.32);
+  }
+  .kit-photo{aspect-ratio:16/10;overflow:hidden;background:var(--nuit-3)}
+  .kit-photo img{width:100%;height:100%;object-fit:cover}
+  .kit-corps{padding:18px 20px 20px}
+  .pill{
+    display:inline-block;font-weight:800;font-size:.7rem;letter-spacing:1.4px;
+    padding:5px 11px;border-radius:999px;text-transform:uppercase;
+  }
+  .pill-cuivre{background:var(--cuivre);color:var(--nuit-profond)}
+  .pill-bleu{background:var(--nuit-3);color:var(--or);border:1px solid var(--ligne)}
+  .kit h3{font-size:1.42rem;font-weight:900;text-transform:uppercase;margin-top:10px;line-height:1.12}
+  .kit .pour{color:var(--doux);margin-top:5px;font-size:1rem}
+  .kit .compo{
+    margin-top:10px;font-size:.96rem;font-weight:600;color:var(--creme);
+    background:rgba(206,143,78,.12);border:1px solid rgba(206,143,78,.3);
+    border-radius:12px;padding:10px 13px;
+  }
+  .ligne-prix{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .prix-jour{font-size:2.05rem;font-weight:900;line-height:1;color:#fff}
+  .prix-jour small{font-size:1rem;font-weight:800;color:var(--cuivre-2)}
+  .prix-per{color:var(--pale);font-size:.93rem}
+  .prix-alt{color:var(--pale);font-size:.93rem;margin-top:6px}
+  .prix-alt s{color:var(--pale)}
+  .prix-alt b{color:var(--vert)}
+  .kit .btn{margin-top:16px}
+
+  /* ===== Parcours en 3 étapes ===== */
+  .etapes{display:grid;gap:14px;margin-top:20px}
+  .etape{
+    background:var(--nuit-2);border:1px solid var(--ligne);border-radius:18px;
+    padding:18px 20px;box-shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+  .etape-haut{display:flex;align-items:center;justify-content:space-between}
+  .etape-icone{
+    width:54px;height:54px;border-radius:50%;flex:none;
+    background:rgba(206,143,78,.16);color:var(--cuivre-2);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .etape-icone svg{width:28px;height:28px}
+  .etape-num{font-weight:800;font-size:.74rem;letter-spacing:1.8px;color:var(--pale);text-transform:uppercase}
+  .etape h3{font-size:1.28rem;font-weight:900;text-transform:uppercase;margin-top:12px}
+  .etape p{color:var(--doux);margin-top:5px;font-size:1rem}
+
+  /* ===== Notes et cartes ===== */
+  .note-test{
+    margin:24px 18px 0;background:rgba(232,178,106,.1);
+    border:1px solid rgba(232,178,106,.45);border-radius:16px;padding:16px 18px;
+    font-size:.98rem;color:var(--creme);
+  }
+  .note-test b{color:var(--or)}
   .carte{
-    background:var(--nuit-2);border:1px solid rgba(206,143,78,.45);
-    border-radius:18px;padding:20px;margin:0 0 16px;
+    background:var(--nuit-2);border:1px solid var(--ligne);
+    border-radius:20px;padding:22px 20px;margin-top:20px;
+    box-shadow:0 10px 24px rgba(0,0,0,.28);
   }
-  label{display:block;font-weight:700;font-size:1.1rem;margin:0 0 8px}
+  .carte h3{font-size:1.3rem;font-weight:900;text-transform:uppercase;line-height:1.15}
+  .carte p{margin-top:8px;color:var(--doux);font-size:1.02rem}
+  .carte p b{color:var(--creme)}
+
+  /* ===== Bande visuelle de vue ===== */
+  .bande-vue{position:relative;border-radius:20px;overflow:hidden;margin:18px 18px 0;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .bande-vue .bv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .bande-vue::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(95deg,rgba(6,15,34,.88) 0%,rgba(6,15,34,.66) 55%,rgba(6,15,34,.32) 100%);
+  }
+  .bande-vue .bv-in{position:relative;z-index:1;padding:26px 22px}
+  .bande-vue h2{font-size:1.66rem;font-weight:900;text-transform:uppercase;line-height:1.1;color:#fff}
+  .bande-vue h2 .or{color:var(--or)}
+  .bande-vue p{color:#DBE5F3;margin-top:8px;font-size:1rem}
+  .bande-vue .kicker{color:var(--or)}
+  .bv-liste{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .bv-liste li{color:#DBE5F3;font-size:1rem;line-height:1.4;padding-left:22px;position:relative}
+  .bv-liste li::before{content:"";position:absolute;left:2px;top:.52em;width:9px;height:9px;border-radius:50%;background:var(--or)}
+  .bv-liste li b{color:#fff}
+
+  /* ===== Jauge ===== */
+  label{display:block;font-weight:700;font-size:1.08rem;margin:0 0 8px}
   input[type=number],select{
     width:100%;font-size:1.25rem;padding:14px;border-radius:12px;
-    border:2px solid var(--cuivre);background:#fff;color:#14213a;margin:0 0 16px;
+    border:2px solid var(--cuivre);background:#fff;color:#14213A;margin:0 0 16px;
+    font-family:inherit;
   }
-  .resultat{
-    font-size:1.25rem;font-weight:700;background:rgba(206,143,78,.15);
-    border-radius:12px;padding:16px;display:none;
+  .jauge-visuel{text-align:center;margin-top:6px}
+  .jauge-visuel svg{max-width:320px;width:100%;height:auto}
+  .jauge-gros{font-size:1.3rem;font-weight:800;margin-top:2px}
+  .jauge-gros .nombre{font-size:2.1rem;font-weight:900;color:var(--or)}
+  .jauge-sous{color:var(--doux);font-size:1rem;margin-top:6px}
+  .jauge-repas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+  .jauge-repas div{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:13px;padding:12px 8px;text-align:center;
   }
-  .resultat .gros{font-size:1.7rem;color:var(--cuivre-clair)}
+  .jauge-repas b{display:block;font-size:1.28rem;font-weight:900;color:var(--or);line-height:1.15}
+  .jauge-repas span{font-size:.82rem;color:var(--doux)}
+  .resultat{display:none}
+  .resultat.visible{display:block}
+  .copie-msg{color:var(--vert);font-weight:700;font-size:.95rem;min-height:1.2em;text-align:center;margin-top:8px}
+  .note-fine{font-size:.88rem;color:var(--pale);margin-top:14px;line-height:1.45}
 
+  /* ===== Plan de journée ===== */
+  .plan{display:grid;gap:12px;margin-top:16px}
+  .plan-ligne{
+    display:flex;align-items:center;gap:14px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+    border-radius:15px;padding:14px 16px;
+  }
+  .plan-ligne .moment{flex:1}
+  .plan-ligne .moment b{display:block;font-size:1.08rem}
+  .plan-ligne .moment span{color:var(--doux);font-size:.92rem}
+  .plan-ligne .grammes{font-size:1.45rem;font-weight:900;color:var(--or);white-space:nowrap}
+  .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .puces span{
+    background:rgba(206,143,78,.14);border:1px solid rgba(206,143,78,.4);
+    border-radius:999px;padding:6px 13px;font-size:.94rem;font-weight:600;
+  }
+
+  /* ===== Vue Application ===== */
+  .app-icone{display:flex;gap:18px;align-items:center}
+  .app-icone img{width:92px;height:92px;border-radius:22px;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .atouts{display:grid;gap:12px;margin-top:20px}
+  .atout{
+    background:var(--nuit-2);border:1px solid var(--ligne);border-radius:16px;padding:16px 18px;
+  }
+  .atout b{font-size:1.1rem}
+  .atout p{color:var(--doux);font-size:.98rem;margin-top:3px}
+  ol.etapes-install{list-style:none;counter-reset:etape}
+  ol.etapes-install li{
+    counter-increment:etape;position:relative;
+    font-size:1.12rem;font-weight:600;
+    padding:0 0 16px 60px;min-height:46px;
+  }
+  ol.etapes-install li:last-child{padding-bottom:2px}
+  ol.etapes-install li::before{
+    content:counter(etape);position:absolute;left:0;top:-4px;
+    width:44px;height:44px;border-radius:50%;
+    background:var(--cuivre);color:var(--nuit-profond);
+    font-size:1.35rem;font-weight:900;text-align:center;line-height:44px;
+  }
+  ol.etapes-install li small{display:block;font-weight:500;color:var(--doux);font-size:.98rem;margin-top:3px}
+  .os-badge{
+    display:inline-block;background:var(--nuit-3);color:var(--or);
+    font-size:.72rem;font-weight:800;letter-spacing:1.6px;
+    padding:4px 10px;border-radius:999px;margin-right:8px;vertical-align:2px;
+  }
+  .succes{
+    background:rgba(67,196,124,.12);border:1px solid rgba(67,196,124,.5);
+    border-radius:14px;padding:16px 18px;font-size:1.02rem;font-weight:600;margin-top:20px;
+  }
+
+  /* ===== Pied de page ===== */
+  footer{margin:34px 18px 0;text-align:center;color:var(--pale);font-size:.9rem;line-height:1.5}
+  footer .marque{font-size:1.15rem;font-weight:900;color:var(--creme);letter-spacing:.04em}
+  footer .marque .accent{color:var(--cuivre)}
+  a.lien{color:var(--cuivre-2);font-weight:700}
+
+  /* ===== Barre du bas (style application) ===== */
   nav.barre{
-    position:fixed;left:0;right:0;bottom:0;z-index:10;
-    background:var(--nuit-2);border-top:2px solid var(--cuivre);
-    display:flex;padding-bottom:env(safe-area-inset-bottom);
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:var(--nuit-profond);border-top:1px solid rgba(255,255,255,.14);
+    box-shadow:0 -6px 18px rgba(0,0,0,.35);
+    display:flex;padding:6px 8px 0;padding-bottom:max(env(safe-area-inset-bottom),6px);
   }
   nav.barre button{
-    flex:1;background:none;border:none;color:var(--texte-doux);
-    font-size:1rem;font-weight:700;padding:12px 4px 14px;cursor:pointer;
+    flex:1;background:none;border:0;cursor:pointer;font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    color:var(--pale);font-weight:700;font-size:.92rem;line-height:1.15;
+    padding:6px 2px 8px;min-height:64px;border-radius:14px;
   }
-  nav.barre button .icone{display:block;font-size:1.5rem;margin-bottom:2px}
-  nav.barre button.actif{color:var(--cuivre-clair)}
+  nav.barre .bar-icone{
+    display:flex;align-items:center;justify-content:center;
+    width:54px;height:30px;border-radius:999px;color:var(--pale);
+    transition:background .18s ease,color .18s ease;
+  }
+  nav.barre .bar-icone svg{width:22px;height:22px}
+  nav.barre button.actif{color:var(--cuivre-2)}
+  nav.barre button.actif .bar-icone{background:var(--cuivre);color:var(--nuit-profond)}
 
+  /* ===== Bulle du Coach ===== */
   .bulle-coach{
-    position:fixed;right:16px;bottom:96px;z-index:11;
-    width:68px;height:68px;border-radius:50%;
-    background:var(--cuivre);color:var(--nuit);border:none;
-    font-size:1.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);
+    position:fixed;right:14px;bottom:96px;z-index:31;
+    display:flex;align-items:center;gap:10px;
+    background:var(--cuivre);color:var(--nuit-profond);
+    border:0;border-radius:999px;padding:9px 18px 9px 9px;cursor:pointer;
+    box-shadow:0 8px 22px rgba(0,0,0,.5);font-family:inherit;text-align:left;
   }
-  .bulle-coach::after{
-    content:"";position:absolute;top:6px;right:6px;width:14px;height:14px;
-    border-radius:50%;background:#3ddc74;border:2px solid var(--nuit);
+  .bulle-coach .avatar{
+    position:relative;width:44px;height:44px;border-radius:50%;flex:none;
+    background:var(--nuit);color:var(--creme);
+    display:flex;align-items:center;justify-content:center;
   }
+  .bulle-coach .avatar svg{width:24px;height:24px}
+  .bulle-coach .point{
+    position:absolute;top:0;right:0;width:13px;height:13px;border-radius:50%;
+    background:var(--vert);border:2px solid var(--nuit);
+  }
+  .bulle-coach .txt strong{display:block;font-size:1rem;line-height:1.15}
+  .bulle-coach .txt small{font-size:.8rem;font-weight:600;color:rgba(6,15,34,.75)}
   .panneau-coach{
-    display:none;position:fixed;left:0;right:0;bottom:0;z-index:12;
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;
     max-width:560px;margin:0 auto;background:var(--nuit-2);
-    border-top:3px solid var(--cuivre);border-radius:20px 20px 0 0;
+    border-top:3px solid var(--cuivre);border-radius:22px 22px 0 0;
     padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 34px rgba(0,0,0,.5);
+    max-height:82vh;overflow-y:auto;
   }
   .panneau-coach.ouvert{display:block}
-  .panneau-coach h3{font-size:1.35rem;margin-bottom:10px}
-  .fermer{
-    float:right;background:none;border:none;color:var(--cuivre-clair);
-    font-size:1.6rem;cursor:pointer;line-height:1;padding:2px 6px;
+  .panneau-coach .entete{display:flex;gap:14px;align-items:flex-start}
+  .panneau-coach .avatar{
+    position:relative;width:52px;height:52px;border-radius:50%;flex:none;
+    background:var(--nuit);color:var(--creme);border:1px solid var(--ligne);
+    display:flex;align-items:center;justify-content:center;
   }
-
-  .note{font-size:1rem;color:var(--texte-doux);text-align:center;margin-top:4px}
-  footer{margin-top:28px;text-align:center;color:var(--texte-doux);font-size:.95rem}
-  a.lien{color:var(--cuivre-clair);font-weight:700}
+  .panneau-coach .avatar svg{width:28px;height:28px}
+  .panneau-coach .avatar .point{
+    position:absolute;top:0;right:0;width:14px;height:14px;border-radius:50%;
+    background:var(--vert);border:2px solid var(--nuit-2);
+  }
+  .panneau-coach h3{font-size:1.32rem;font-weight:900}
+  .panneau-coach .en-ligne{color:var(--vert);font-weight:800;font-size:.95rem}
+  .panneau-coach p{margin-top:10px;font-size:1.02rem;color:var(--creme)}
+  .panneau-coach p.doux{color:var(--doux)}
+  .panneau-coach .legal{font-size:.86rem;color:var(--pale);margin-top:14px}
+  .fermer{
+    margin-left:auto;background:none;border:0;color:var(--cuivre-2);
+    font-size:1.9rem;cursor:pointer;line-height:1;padding:0 4px;flex:none;
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header>
-    <div class="logo">STRONG <span class="accent">55</span></div>
-    <div class="slogan">Fort après 55 ans.</div>
-    <p class="sous-slogan">Des kits pensés pour vous aider à profiter pleinement de la vie — avec tous vos moyens.</p>
-    <span class="badge-test">Version TEST — boutique bientôt en ligne</span>
+  <header class="appbar">
+    <div class="logo">STRONG <span class="accent">55</span><small>FORT APRÈS 55 ANS</small></div>
+    <span class="badge-test">VERSION TEST</span>
   </header>
 
   <main>
     <!-- ===== Vue Accueil ===== -->
     <section class="vue actif" id="vue-accueil">
-      <a class="gros-bouton bouton-principal" href="https://r59c84-f6.myshopify.com" target="_blank" rel="noopener">
-        <span><span class="icone">🛒</span> Voir la boutique</span>
-      </a>
-      <a class="gros-bouton" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">
-        <span><span class="icone">📦</span> Nos kits <small>Muscle, Sommeil, Articulations, Mémoire, Hommes, Immunité…</small></span>
-      </a>
-      <button class="gros-bouton" type="button" data-vue="vue-repas">
-        <span><span class="icone">🍽️</span> Mes repas <small>La Jauge : vos protéines du jour, repas et liste d'épicerie</small></span>
-      </button>
-      <button class="gros-bouton" type="button" id="bouton-coach-accueil">
-        <span><span class="icone">💬</span> Parler au Coach <small>Vos questions, des réponses appuyées par la science</small></span>
-      </button>
-      <a class="gros-bouton" href="./installer.html">
-        <span><span class="icone">📲</span> Installer l'application <small>Ajoutez Strong 55 à votre écran d'accueil</small></span>
-      </a>
-      <p class="note">La boutique est en préparation : les boutons Boutique et Kits mènent pour l'instant à sa page d'attente. Tout le reste de l'application se teste ici même.</p>
+      <div class="hero">
+        <div class="hero-photo"><img src="./assets/hero-cuisine.webp" alt="Un couple dans la soixantaine, souriant, prépare le déjeuner dans sa cuisine; à l'avant-plan, les pots bleu nuit Strong 55"></div>
+        <div class="hero-contenu">
+          <p class="sur-titre">La plateforme des 55 ans et plus</p>
+          <h1>Fort après<br><span class="or">55 ans.</span></h1>
+          <p class="lead">Des produits naturels pensés pour vous, en kits sur mesure conçus pour vous aider à profiter pleinement de la vie — avec tous vos moyens, sans rien laisser de côté.</p>
+          <div class="actions">
+            <button class="btn btn-cuivre" type="button" data-vue="vue-kits">Voir les kits →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bande-cafe" role="note">
+        <p>Améliorez votre condition physique, votre esprit et votre sommeil <span>— pour moins que le prix d'un café par jour.</span></p>
+      </div>
+
+      <section class="bloc">
+        <p class="kicker">Les kits — tout de suite</p>
+        <h2 class="titre-section">Choisissez votre <span class="or">point de départ</span></h2>
+
+        <div class="kits">
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-muscle.webp" alt="Les produits du Kit Muscle 55+ Strong 55 et le shaker Strong 55, sur un comptoir de cuisine" loading="lazy"></div>
+            <div class="kit-corps">
+              <span class="pill pill-cuivre">Le pilier</span>
+              <h3>Kit Muscle 55+</h3>
+              <p class="pour">Rester fort, stable et autonome.</p>
+              <div class="ligne-prix"><span class="prix-jour">4,30 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 129 $ par mois</span></div>
+              <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-post-glp1.webp" alt="Les produits du Kit Post-GLP-1 Strong 55, sur un comptoir de cuisine" loading="lazy"></div>
+            <div class="kit-corps">
+              <span class="pill pill-bleu">Pendant et après un GLP-1</span>
+              <h3>Kit Post-GLP-1</h3>
+              <p class="pour">Vous perdez du poids — ne perdez pas vos muscles avec.</p>
+              <div class="ligne-prix"><span class="prix-jour">5,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 169 $ par mois</span></div>
+              <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-sommeil.webp" alt="Les produits du Kit Sommeil Strong 55, sur une table de chevet" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Sommeil</h3>
+              <p class="pour">S'endormir plus vite. Se réveiller clair.</p>
+              <div class="ligne-prix"><span class="prix-jour">2,13 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 64 $ par mois</span></div>
+              <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-articulations.webp" alt="Les produits du Kit Articulations Strong 55, avec curcuma et gingembre frais" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Articulations</h3>
+              <p class="pour">Genoux, hanches, épaules — bouger sans y penser.</p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-memoire.webp" alt="Les produits du Kit Mémoire Strong 55, sur un bureau avec un carnet et un thé" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Mémoire</h3>
+              <p class="pour">Clarté d'esprit et concentration, au quotidien.</p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-hommes.webp" alt="Les deux produits du Kit Hommes 55+ Strong 55, dans une salle de bain élégante" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Hommes 55+</h3>
+              <p class="pour">Vigueur, désir et testostérone quand elle est basse — dans le respect de votre corps.</p>
+              <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
+              <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-immunite.webp" alt="Les produits du Kit Immunité et santé cellulaire Strong 55, avec des citrons frais" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Immunité et santé cellulaire</h3>
+              <p class="pour">Soutient le système immunitaire, surtout l'hiver.</p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <p class="kicker">Le parcours</p>
+        <h2 class="titre-section">Voir. Corriger. <span class="or">Suivre.</span></h2>
+        <div class="etapes">
+          <article class="etape">
+            <div class="etape-haut">
+              <span class="etape-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span class="etape-num">Étape 1</span>
+            </div>
+            <h3>Voyez</h3>
+            <p>Mesurez où vous en êtes : vos protéines avec la Jauge, vos manques avec nos tests à domicile — et posez vos questions au Coach, toujours en bas à droite.</p>
+          </article>
+          <article class="etape">
+            <div class="etape-haut">
+              <span class="etape-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><circle cx="9" cy="6" r="2.4"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="15" cy="12" r="2.4"/><line x1="3" y1="18" x2="21" y2="18"/><circle cx="7" cy="18" r="2.4"/></svg></span>
+              <span class="etape-num">Étape 2</span>
+            </div>
+            <h3>Corrigez</h3>
+            <p>Recevez exactement ce qu'il vous faut : le bon kit, les bons produits, des repas qui atteignent votre cible de protéines.</p>
+          </article>
+          <article class="etape">
+            <div class="etape-haut">
+              <span class="etape-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>
+              <span class="etape-num">Étape 3</span>
+            </div>
+            <h3>Suivez</h3>
+            <p>Remesurez, ajustez, restez fort — on vous accompagne chaque mois.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="note-test">
+        <b>Version TEST :</b> la boutique est en préparation. Les boutons vers la boutique mènent pour l'instant à sa page de mot de passe — tout le reste de l'application se teste ici même.
+      </div>
     </section>
 
-    <!-- ===== Vue Mes repas / Jauge ===== -->
+    <!-- ===== Vue Kits ===== -->
+    <section class="vue" id="vue-kits">
+      <section class="bloc">
+        <p class="kicker">Kits et produits</p>
+        <h2 class="titre-section">Les 7 <span class="or">kits</span></h2>
+        <p class="intro-section">Chaque kit arrive en une seule boîte, un seul envoi. L'abonnement fait économiser 15 % sur l'achat unique — pause ou annulation en tout temps, sans engagement.</p>
+
+        <div class="kits">
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-muscle.webp" alt="Les produits du Kit Muscle 55+ Strong 55 et le shaker Strong 55" loading="lazy"></div>
+            <div class="kit-corps">
+              <span class="pill pill-cuivre">Le pilier</span>
+              <h3>Kit Muscle 55+</h3>
+              <p class="pour">Rester fort, stable et autonome.</p>
+              <p class="compo">Créatine 5 g · Protéine whey · Collagène · Vitamine D3</p>
+              <div class="ligne-prix"><span class="prix-jour">4,30 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 129 $ par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>152 $</s> · <b>−15 % en abonnement</b></p>
+              <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-post-glp1.webp" alt="Les produits du Kit Post-GLP-1 Strong 55" loading="lazy"></div>
+            <div class="kit-corps">
+              <span class="pill pill-bleu">Pendant et après un GLP-1</span>
+              <h3>Kit Post-GLP-1</h3>
+              <p class="pour">Vous perdez du poids — ne perdez pas vos muscles avec.</p>
+              <p class="compo">Protéine whey · Électrolytes · Probiotique · Santé digestive · Multivitamine</p>
+              <div class="ligne-prix"><span class="prix-jour">5,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 169 $ par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>199 $</s> · <b>−15 % en abonnement</b></p>
+              <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-sommeil.webp" alt="Les produits du Kit Sommeil Strong 55" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Sommeil</h3>
+              <p class="pour">S'endormir plus vite. Se réveiller clair.</p>
+              <p class="compo">Formule sommeil · Magnésium glycinate</p>
+              <div class="ligne-prix"><span class="prix-jour">2,13 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 64 $ par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>75 $</s> · <b>−15 % en abonnement</b></p>
+              <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-articulations.webp" alt="Les produits du Kit Articulations Strong 55" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Articulations</h3>
+              <p class="pour">Genoux, hanches, épaules — bouger sans y penser.</p>
+              <p class="compo">Soutien articulations · Curcuma platine</p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-memoire.webp" alt="Les produits du Kit Mémoire Strong 55" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Mémoire</h3>
+              <p class="pour">Clarté d'esprit et concentration, au quotidien.</p>
+              <p class="compo">Lion's mane · Oméga-3</p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-hommes.webp" alt="Les deux produits du Kit Hommes 55+ Strong 55" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Hommes 55+</h3>
+              <p class="pour">Vigueur, désir et testostérone quand elle est basse — dans le respect de votre corps.</p>
+              <p class="compo">Ashwagandha Plus (KSM-66®) · Men's Vitality (tongkat ali)</p>
+              <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>93 $</s> · <b>−15 % en abonnement</b></p>
+              <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
+            </div>
+          </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-immunite.webp" alt="Les produits du Kit Immunité et santé cellulaire Strong 55" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Immunité et santé cellulaire</h3>
+              <p class="pour">Soutient le système immunitaire, surtout l'hiver.</p>
+              <p class="compo">Curcuma · Oméga-3 · Vitamine D3</p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="note-test">
+          <b>Version TEST :</b> la boutique est en préparation — le bouton « Choisir ce kit » mène pour l'instant à sa page de mot de passe.
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== Vue Mes repas ===== -->
     <section class="vue" id="vue-repas">
-      <h2>Mes repas — <span class="accent">la Jauge</span></h2>
-      <p>Après 55 ans, vos muscles ont besoin de plus de protéines. Dites-nous votre poids et votre objectif : la Jauge calcule votre cible du jour.</p>
-      <div class="carte">
-        <label for="poids">Votre poids (kg)</label>
-        <input type="number" id="poids" inputmode="decimal" min="40" max="200" placeholder="Ex. : 75">
-        <label for="objectif">Votre objectif</label>
-        <select id="objectif">
-          <option value="1.0">Rester en forme — 1,0 g par kg</option>
-          <option value="1.2" selected>Protéger mes muscles — 1,2 g par kg</option>
-          <option value="1.6">Rebâtir ma force — 1,6 g par kg</option>
-        </select>
-        <button class="gros-bouton bouton-principal" type="button" id="bouton-jauge" style="margin-bottom:0">
-          <span>Calculer ma cible</span>
-        </button>
-        <div class="resultat" id="resultat-jauge" style="margin-top:16px"></div>
+      <div class="bande-vue">
+        <img class="bv-bg" src="./assets/repas-saumon.webp" alt="" aria-hidden="true">
+        <div class="bv-in">
+          <p class="kicker">Mes repas</p>
+          <h2>Manger assez de protéines, <span class="or">sans y penser</span></h2>
+          <p>Votre cible de la Jauge devient une journée de repas simples et savoureux.</p>
+          <ul class="bv-liste">
+            <li><b>Calculés pour vous :</b> chaque journée est bâtie selon votre cible de protéines.</li>
+            <li><b>Les grammes, en gros :</b> les protéines de chaque repas, affichées repas par repas.</li>
+            <li><b>La liste d'épicerie automatique :</b> un toucher, et tout ce qu'il faut acheter est listé.</li>
+          </ul>
+        </div>
       </div>
-      <p class="doux">Ensuite, « Mes repas » proposera des repas qui atteignent cette cible, avec la recette simple et la liste d'épicerie automatique. Cette partie arrive avec le lancement de la boutique.</p>
-      <button class="gros-bouton" type="button" data-vue="vue-accueil"><span>← Retour à l'accueil</span></button>
+
+      <div class="bande-vue">
+        <img class="bv-bg" src="./assets/repas-dejeuner.webp" alt="" aria-hidden="true">
+        <div class="bv-in">
+          <p class="kicker">La Jauge Strong 55</p>
+          <h2>Vos protéines, <span class="or">en un coup d'œil</span></h2>
+          <p>Votre poids, votre objectif — votre cible du jour s'affiche immédiatement.</p>
+        </div>
+      </div>
+
+      <section class="bloc">
+        <div class="carte">
+          <label for="poids">Votre poids (kg)</label>
+          <input type="number" id="poids" inputmode="decimal" min="40" max="200" placeholder="Ex. : 75">
+          <label for="objectif">Votre objectif</label>
+          <select id="objectif">
+            <option value="1.0">Rester en forme — 1,0 g par kg</option>
+            <option value="1.2" selected>Protéger mes muscles — 1,2 g par kg</option>
+            <option value="1.6">Rebâtir ma force — 1,6 g par kg</option>
+          </select>
+          <button class="btn btn-cuivre btn-bloc" type="button" id="bouton-jauge">Calculer ma cible</button>
+
+          <div class="resultat" id="resultat-jauge">
+            <div class="jauge-visuel">
+              <svg viewBox="0 0 360 200" role="img" aria-label="Jauge de protéines">
+                <path d="M 30 180 A 150 150 0 0 1 105 56" fill="none" stroke="#C14B3A" stroke-width="26" stroke-linecap="round"/>
+                <path d="M 118 48 A 150 150 0 0 1 242 48" fill="none" stroke="#D9932C" stroke-width="26" stroke-linecap="round"/>
+                <path d="M 255 56 A 150 150 0 0 1 330 180" fill="none" stroke="#2E7D5B" stroke-width="26" stroke-linecap="round"/>
+                <g id="aiguille" style="transform-origin:180px 180px;transition:transform .5s ease">
+                  <line x1="180" y1="180" x2="180" y2="62" stroke="#F7F2E9" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="180" cy="180" r="13" fill="#CE8F4E" stroke="#F7F2E9" stroke-width="4"/>
+                </g>
+                <text x="30" y="198" font-size="13" fill="#A9BCD8" font-weight="700">40 g</text>
+                <text x="292" y="198" font-size="13" fill="#A9BCD8" font-weight="700">200 g</text>
+              </svg>
+              <p class="jauge-gros"><span class="nombre" id="jauge-nombre">96</span> g de protéines / jour</p>
+              <p class="jauge-sous" id="jauge-message">Entrez votre poids et touchez « Calculer ma cible » : votre cible s'affiche ici.</p>
+            </div>
+            <div class="jauge-repas">
+              <div><b id="jauge-par-repas">32 g</b><span>par repas (× 3)</span></div>
+              <div><b>≈ 25 g</b><span>apportés par 1 portion de protéine Strong 55</span></div>
+              <div><b id="jauge-restant">71 g</b><span>restants à trouver dans vos repas</span></div>
+            </div>
+            <button class="btn btn-fantome btn-bloc" type="button" id="bouton-copier" style="margin-top:16px">Copier mon résultat</button>
+            <p class="copie-msg" id="copie-msg" aria-live="polite"></p>
+          </div>
+          <p class="note-fine">Repère éducatif général, basé sur les fourchettes couramment recommandées aux adultes de 55 ans et plus actifs (1,0 à 1,6 g par kg de poids corporel selon l'objectif). Ce n'est pas un avis médical : en cas de maladie rénale ou de condition particulière, parlez-en à votre médecin.</p>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <p class="kicker">Votre plan de journée</p>
+        <h2 class="titre-section">La journée, <span class="or">repas par repas</span></h2>
+        <p class="intro-section">Cible du jour, selon votre Jauge : <b id="plan-cible" style="color:var(--or)">96 g</b> de protéines, réparties sur 3 repas et une collation. Calculez votre Jauge ci-dessus : le plan s'ajuste tout seul.</p>
+        <div class="plan">
+          <div class="plan-ligne">
+            <div class="moment"><b>Déjeuner</b><span>Omelette, yogourt grec, fruits — on part fort.</span></div>
+            <span class="grammes" data-plan-repas>32 g</span>
+          </div>
+          <div class="plan-ligne">
+            <div class="moment"><b>Dîner</b><span>Saumon ou poulet, grains entiers, légumes.</span></div>
+            <span class="grammes" data-plan-repas>32 g</span>
+          </div>
+          <div class="plan-ligne">
+            <div class="moment"><b>Collation</b><span>Le shake Strong 55 — simple, rapide, ≈ 25 g de protéines.</span></div>
+            <span class="grammes">≈ 25 g</span>
+          </div>
+          <div class="plan-ligne">
+            <div class="moment"><b>Souper</b><span>Soupe-repas, viande maigre ou poisson, légumes rôtis.</span></div>
+            <span class="grammes" data-plan-repas>32 g</span>
+          </div>
+        </div>
+        <p class="intro-section" style="margin-top:14px">Le plan complet — recettes simples, coût estimé par assiette et liste d'épicerie automatique — arrive avec le lancement de la boutique.</p>
+      </section>
+
+      <section class="bloc">
+        <p class="kicker">Nouvel outil</p>
+        <h2 class="titre-section">Photo de mon <span class="or">frigo</span></h2>
+        <div class="carte" style="padding:0;overflow:hidden">
+          <img src="./assets/frigo.webp" alt="Intérieur d'un frigidaire ouvert et bien rempli : œufs, fromage, lait, poivrons, laitue et légumes frais" style="width:100%;aspect-ratio:16/10;object-fit:cover">
+          <div style="padding:20px">
+            <p style="margin-top:0">Photographiez l'intérieur de votre frigidaire : l'outil repère ce que vous avez déjà et vous propose une recette pour atteindre votre cible de protéines — avec ce qu'il y a chez vous, plus un item ou deux s'il en manque.</p>
+            <p><b>La photo du frigo passe par l'application</b> installée sur votre téléphone : c'est une des bonnes raisons de l'installer.</p>
+            <h3 style="margin-top:18px;font-size:1.12rem">Exemple — repéré dans ce frigo</h3>
+            <div class="puces">
+              <span>Œufs</span><span>Fromage</span><span>Lait</span><span>Poivrons</span><span>Laitue</span><span>Tomates cerises</span><span>Concombres</span><span>Chou-fleur</span><span>Oignons verts</span>
+            </div>
+            <p style="margin-top:14px"><b>Recette suggérée :</b> frittata du frigo — œufs, poivrons, fromage et oignons verts. <b style="color:var(--or)">32 g de protéines</b>, ≈ 3,25 $ par personne, 15 minutes.</p>
+            <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-application" style="margin-top:16px">Installer l'application</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== Vue Application ===== -->
+    <section class="vue" id="vue-application">
+      <section class="bloc">
+        <p class="kicker">L'application Strong 55</p>
+        <h2 class="titre-section">Strong 55, <span class="or">sur votre téléphone</span></h2>
+        <p class="intro-section">Strong 55, installé directement sur l'écran d'accueil de votre téléphone. Pas de magasin d'applications à visiter, pas de compte de plus à créer : vous touchez l'icône, et tout Strong 55 est là, en plein écran.</p>
+
+        <div class="carte app-icone">
+          <img src="./icon-192.png" alt="L'icône Strong 55, telle qu'elle apparaîtra sur votre écran d'accueil">
+          <div>
+            <h3 style="font-size:1.18rem">Voici l'icône que vous verrez</h3>
+            <p>Une fois l'installation faite, cette icône apparaît sur votre écran d'accueil, comme vos autres applications.</p>
+          </div>
+        </div>
+
+        <div class="atouts">
+          <div class="atout"><b>La Jauge protéines</b><p>Votre cible de protéines du jour, toujours à portée de main : ouvrez, regardez, c'est réglé.</p></div>
+          <div class="atout"><b>Le Coach Strong 55</b><p>Vos questions et ses réponses, en tout temps — un toucher plus près.</p></div>
+          <div class="atout"><b>Mes repas</b><p>Votre plan de journée et la photo de votre frigo, consultables dans la cuisine, au moment de cuisiner.</p></div>
+          <div class="atout"><b>La boutique</b><p>Vos kits et vos renouvellements, sans rouvrir le navigateur ni retaper l'adresse du site.</p></div>
+        </div>
+
+        <div class="carte" style="text-align:center">
+          <h3>Installez l'application</h3>
+          <p>Une icône sur votre écran d'accueil, qui s'ouvre en plein écran. Rien à télécharger d'un magasin d'applications — ça prend 30 secondes.</p>
+          <button class="btn btn-cuivre btn-bloc" type="button" id="bouton-installer" style="margin-top:16px">Installer l'application</button>
+          <p class="copie-msg" id="install-msg" aria-live="polite"></p>
+          <p style="font-size:.95rem">Ou suivez les étapes ci-dessous, selon votre téléphone — ou ouvrez le <a class="lien" href="./installer.html">guide d'installation en gros caractères</a>.</p>
+        </div>
+
+        <div class="carte">
+          <h3><span class="os-badge">IPHONE</span> Safari</h3>
+          <ol class="etapes-install" style="margin-top:16px">
+            <li>Ouvrez cette page dans <strong>Safari</strong>.<small>C'est le navigateur déjà installé sur votre iPhone.</small></li>
+            <li>Touchez le bouton <strong>Partager</strong>.<small>C'est le carré avec une flèche vers le haut, en bas de l'écran.</small></li>
+            <li>Faites défiler et touchez <strong>« Sur l'écran d'accueil »</strong>.</li>
+            <li>Touchez <strong>« Ajouter »</strong>, en haut à droite.<small>L'icône Strong 55 apparaît sur votre écran d'accueil.</small></li>
+          </ol>
+        </div>
+
+        <div class="carte">
+          <h3><span class="os-badge">ANDROID</span> Chrome</h3>
+          <ol class="etapes-install" style="margin-top:16px">
+            <li>Ouvrez cette page dans <strong>Chrome</strong>.</li>
+            <li>Touchez le bouton <strong>« Installer l'application »</strong> ci-dessus, si on vous le propose.<small>Sinon, passez à l'étape suivante.</small></li>
+            <li>Ou touchez les <strong>trois points</strong> en haut à droite, puis <strong>« Installer l'application »</strong>.</li>
+            <li>Confirmez avec <strong>« Installer »</strong>.<small>L'icône Strong 55 apparaît sur votre écran d'accueil.</small></li>
+          </ol>
+        </div>
+
+        <div class="succes">C'est fait? Touchez l'icône <strong>Strong 55</strong> sur votre écran d'accueil : l'application s'ouvre en plein écran, sans barre de navigateur.</div>
+      </section>
     </section>
   </main>
 
   <footer>
-    Strong 55 — version de test<br>
-    Des questions? Écrivez à <a class="lien" href="mailto:info@strong55.com">info@strong55.com</a>
+    <p class="marque">STRONG <span class="accent">55</span></p>
+    <p>Fort après 55 ans. Des doses complètes, des délais écrits, rien de caché.</p>
+    <p style="margin-top:10px">Des questions? Écrivez à <a class="lien" href="mailto:info@strong55.com">info@strong55.com</a></p>
+    <p style="margin-top:10px">Version de test. Les suppléments ne sont pas des médicaments et ne diagnostiquent, ne traitent ni ne guérissent aucune maladie. Les repères de la Jauge sont éducatifs et généraux.</p>
   </footer>
 </div>
 
 <!-- Bulle du Coach -->
-<button class="bulle-coach" id="bulle-coach" type="button" aria-label="Parler au Coach">💬</button>
+<button class="bulle-coach" id="bulle-coach" type="button" aria-label="Une question? Parler au Coach Strong 55">
+  <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="point"></span></span>
+  <span class="txt"><strong>Une question?</strong><small>Coach Strong 55 · en ligne</small></span>
+</button>
+
 <div class="panneau-coach" id="panneau-coach" role="dialog" aria-label="Le Coach Strong 55">
-  <button class="fermer" id="fermer-coach" type="button" aria-label="Fermer">×</button>
-  <h3>Le Coach Strong 55</h3>
-  <p>Bonjour! Je suis le Coach Strong 55, un assistant virtuel. Je réponds à vos questions sur les protéines, la force, le sommeil, vos articulations et nos produits — avec des réponses appuyées par des études.</p>
+  <div class="entete">
+    <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="point"></span></span>
+    <div>
+      <h3>Coach Strong 55</h3>
+      <p class="en-ligne" style="margin-top:2px">● En ligne</p>
+    </div>
+    <button class="fermer" id="fermer-coach" type="button" aria-label="Fermer">×</button>
+  </div>
+  <p>Bonjour! Je suis le <strong>Coach Strong 55</strong>, votre agent virtuel. Je connais chaque kit en détail — composition, doses, comment le prendre, délais réalistes — et ce que les études disent sur le muscle après 55 ans, les GLP-1, le sommeil, les articulations, la mémoire, la testostérone et l'immunité.</p>
   <p class="doux">Le Coach complet arrive avec le lancement de la boutique. D'ici là, écrivez-nous à <a class="lien" href="mailto:info@strong55.com">info@strong55.com</a>.</p>
+  <p class="legal">Je suis un assistant virtuel, pas un médecin : aucun diagnostic, aucun conseil sur vos médicaments. Pour le médical, votre médecin et votre pharmacien restent la référence.</p>
 </div>
 
 <!-- Barre de navigation du bas -->
-<nav class="barre">
-  <button type="button" data-vue="vue-accueil" class="actif"><span class="icone">🏠</span>Accueil</button>
-  <button type="button" data-vue="vue-repas"><span class="icone">🍽️</span>Mes repas</button>
-  <button type="button" id="bouton-installer-barre"><span class="icone">📲</span>Installer</button>
+<nav class="barre" aria-label="Navigation principale">
+  <button type="button" data-vue="vue-accueil" class="actif"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Accueil</button>
+  <button type="button" data-vue="vue-kits"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg></span>Kits</button>
+  <button type="button" data-vue="vue-repas"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Mes repas</button>
+  <button type="button" data-vue="vue-application"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10" y1="18.5" x2="14" y2="18.5"/><path d="M12 6v6"/><polyline points="9 9.5 12 12.5 15 9.5"/></svg></span>Application</button>
 </nav>
 
 <script>
   // --- Navigation entre les vues ---
-  var boutonsVue = document.querySelectorAll("[data-vue]");
   function montrerVue(id) {
     document.querySelectorAll(".vue").forEach(function (v) {
       v.classList.toggle("actif", v.id === id);
@@ -215,48 +818,75 @@
     });
     window.scrollTo(0, 0);
   }
-  boutonsVue.forEach(function (b) {
+  document.querySelectorAll("[data-vue]").forEach(function (b) {
     b.addEventListener("click", function () { montrerVue(b.getAttribute("data-vue")); });
   });
 
   // --- La Jauge (cible de protéines) ---
+  var messagesJauge = {
+    "1.0": "Votre cible « Rester en forme » : le plancher qui protège vos muscles au quotidien.",
+    "1.2": "Votre cible « Protéger mes muscles » : assez pour protéger vos muscles, vos os et votre autonomie — sans excès.",
+    "1.6": "Votre cible « Rebâtir ma force » : le haut de la fourchette, pour reprendre du muscle — ou protéger celui que vous avez pendant une perte de poids (GLP-1)."
+  };
   document.getElementById("bouton-jauge").addEventListener("click", function () {
     var poids = parseFloat(document.getElementById("poids").value);
     var facteur = parseFloat(document.getElementById("objectif").value);
     var boite = document.getElementById("resultat-jauge");
+    var message = document.getElementById("jauge-message");
+    boite.classList.add("visible");
     if (!poids || poids < 40 || poids > 200) {
-      boite.style.display = "block";
-      boite.textContent = "Entrez votre poids en kilogrammes (entre 40 et 200) pour voir votre cible.";
+      message.textContent = "Entrez votre poids en kilogrammes (entre 40 et 200) pour voir votre cible.";
       return;
     }
     var cible = Math.round(poids * facteur);
     var parRepas = Math.round(cible / 3);
-    boite.style.display = "block";
-    boite.innerHTML = "Votre cible : <span class='gros'>" + cible + " g de protéines par jour</span><br>" +
-      "Soit environ " + parRepas + " g à chacun de vos 3 repas. " +
-      "Copiez ce chiffre : « Mes repas » s'en servira pour bâtir vos journées.";
+    var restant = Math.max(cible - 25, 0);
+    document.getElementById("jauge-nombre").textContent = cible;
+    document.getElementById("jauge-par-repas").textContent = parRepas + " g";
+    document.getElementById("jauge-restant").textContent = restant + " g";
+    message.textContent = messagesJauge[String(facteur)] || "";
+    var deg = -80 + Math.max(0, Math.min(160, (cible - 40) / 160 * 160));
+    document.getElementById("aiguille").style.transform = "rotate(" + deg + "deg)";
+    document.getElementById("plan-cible").textContent = cible + " g";
+    document.querySelectorAll("[data-plan-repas]").forEach(function (el) {
+      el.textContent = parRepas + " g";
+    });
+    boite.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.getElementById("bouton-copier").addEventListener("click", function () {
+    var nombre = document.getElementById("jauge-nombre").textContent;
+    var texte = "Ma cible Strong 55 : " + nombre + " g de protéines par jour.";
+    var msg = document.getElementById("copie-msg");
+    function fait() { msg.textContent = "Copié! Collez-le où vous voulez."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texte).then(fait).catch(function () { msg.textContent = texte; });
+    } else {
+      msg.textContent = texte;
+    }
   });
 
   // --- Le Coach (panneau) ---
   var panneau = document.getElementById("panneau-coach");
-  function ouvrirCoach() { panneau.classList.add("ouvert"); }
-  function fermerCoach() { panneau.classList.remove("ouvert"); }
-  document.getElementById("bulle-coach").addEventListener("click", ouvrirCoach);
-  document.getElementById("bouton-coach-accueil").addEventListener("click", ouvrirCoach);
-  document.getElementById("fermer-coach").addEventListener("click", fermerCoach);
+  document.getElementById("bulle-coach").addEventListener("click", function () {
+    panneau.classList.add("ouvert");
+  });
+  document.getElementById("fermer-coach").addEventListener("click", function () {
+    panneau.classList.remove("ouvert");
+  });
 
-  // --- Installation (Android / Chrome : invite native; sinon, le guide) ---
+  // --- Installation (invite native quand disponible) ---
   var inviteInstallation = null;
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     inviteInstallation = e;
   });
-  document.getElementById("bouton-installer-barre").addEventListener("click", function () {
+  document.getElementById("bouton-installer").addEventListener("click", function () {
+    var msg = document.getElementById("install-msg");
     if (inviteInstallation) {
       inviteInstallation.prompt();
       inviteInstallation = null;
     } else {
-      window.location.href = "./installer.html";
+      msg.textContent = "Votre navigateur ne propose pas l'installation automatique : suivez les étapes ci-dessous, selon votre téléphone.";
     }
   });
 

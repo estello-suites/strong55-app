@@ -1,7 +1,7 @@
-/* Strong 55 — service worker minimal (version TEST)
+/* Strong 55 — service worker (version TEST v2)
    Rend l'application installable et fait fonctionner la coquille hors ligne.
-   Stratégie : cache d'abord pour la coquille, réseau d'abord pour le reste. */
-const CACHE = "strong55-test-v1";
+   Stratégie : cache d'abord pour la coquille et les visuels, réseau d'abord pour les navigations. */
+const CACHE = "strong55-test-v2";
 const COQUILLE = [
   "./",
   "./index.html",
@@ -9,7 +9,18 @@ const COQUILLE = [
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
-  "./icon-maskable-512.png"
+  "./icon-maskable-512.png",
+  "./assets/hero-cuisine.webp",
+  "./assets/kit-muscle.webp",
+  "./assets/kit-post-glp1.webp",
+  "./assets/kit-sommeil.webp",
+  "./assets/kit-articulations.webp",
+  "./assets/kit-memoire.webp",
+  "./assets/kit-hommes.webp",
+  "./assets/kit-immunite.webp",
+  "./assets/repas-saumon.webp",
+  "./assets/repas-dejeuner.webp",
+  "./assets/frigo.webp"
 ];
 
 self.addEventListener("install", (event) => {
