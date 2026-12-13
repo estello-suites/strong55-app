@@ -313,6 +313,74 @@
   nav.barre button.actif{color:var(--cuivre-2)}
   nav.barre button.actif .bar-icone{background:var(--cuivre);color:var(--nuit-profond)}
 
+  /* ===== Bouton Photo : central, plus gros, mis en évidence ===== */
+  nav.barre button.bar-photo{color:var(--pale)}
+  nav.barre button.bar-photo .bar-photo-rond{
+    width:58px;height:58px;border-radius:50%;flex:none;
+    background:var(--cuivre);color:var(--nuit-profond);
+    display:flex;align-items:center;justify-content:center;
+    margin-top:-26px;border:4px solid var(--nuit-profond);
+    box-shadow:0 8px 20px rgba(0,0,0,.45);
+  }
+  nav.barre button.bar-photo .bar-photo-rond svg{width:30px;height:30px}
+  nav.barre button.bar-photo.actif{color:var(--cuivre-2)}
+  nav.barre button.bar-photo.actif .bar-photo-rond{background:var(--cuivre-2)}
+
+  /* ===== Vue Photo ===== */
+  .modes-photo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .mode-photo{
+    background:var(--nuit-2);border:2px solid rgba(255,255,255,.14);border-radius:18px;
+    padding:18px 12px;text-align:center;cursor:pointer;font-family:inherit;color:var(--texte);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:128px;
+  }
+  .mode-photo .mode-icone{
+    width:52px;height:52px;border-radius:50%;flex:none;
+    background:rgba(206,143,78,.16);color:var(--cuivre-2);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mode-photo .mode-icone svg{width:28px;height:28px}
+  .mode-photo b{font-size:1.12rem;line-height:1.2}
+  .mode-photo span.mode-desc{font-size:.86rem;color:var(--doux);line-height:1.3}
+  .mode-photo.actif{border-color:var(--cuivre);background:var(--nuit-3)}
+  .photo-actions{display:grid;gap:10px;margin-top:16px}
+  .photo-apercu{display:none;margin-top:18px}
+  .photo-apercu.visible{display:block}
+  .photo-apercu img{width:100%;max-height:420px;object-fit:cover;border-radius:16px;border:1px solid var(--ligne)}
+  .etat-analyse{display:none;text-align:center;padding:26px 10px 8px}
+  .etat-analyse.visible{display:block}
+  .tourne{
+    width:54px;height:54px;margin:0 auto 14px;border-radius:50%;
+    border:5px solid rgba(206,143,78,.25);border-top-color:var(--cuivre);
+    animation:tourne .9s linear infinite;
+  }
+  @keyframes tourne{to{transform:rotate(360deg)}}
+  .photo-resultat{display:none;margin-top:20px}
+  .photo-resultat.visible{display:block}
+  .photo-resultat h3{font-size:1.2rem;font-weight:900;text-transform:uppercase;line-height:1.15;margin-top:20px}
+  .photo-resultat h3:first-child{margin-top:0}
+  .nutriments{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .nutriment{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:13px;padding:12px 8px;text-align:center;
+  }
+  .nutriment b{display:block;font-size:1.3rem;font-weight:900;color:var(--or);line-height:1.15}
+  .nutriment span{font-size:.85rem;color:var(--doux)}
+  .verdict{border-radius:14px;padding:16px 18px;margin-top:16px;font-size:1.02rem;font-weight:600;line-height:1.45}
+  .verdict.bon{background:rgba(67,196,124,.12);border:1px solid rgba(67,196,124,.5)}
+  .verdict.moyen{background:rgba(232,178,106,.1);border:1px solid rgba(232,178,106,.45)}
+  .idee-repas{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+    border-radius:15px;padding:14px 16px;margin-top:10px;
+  }
+  .idee-repas b{font-size:1.08rem}
+  .idee-repas p{color:var(--doux);font-size:.96rem;margin-top:4px}
+  .idee-repas p.prot{color:var(--or);font-weight:800}
+  .bientot{
+    background:rgba(232,178,106,.1);border:1px solid rgba(232,178,106,.45);
+    border-radius:16px;padding:18px;font-size:1rem;color:var(--creme);line-height:1.5;
+  }
+  .bientot b{color:var(--or)}
+
   /* ===== Bulle du Coach ===== */
   .bulle-coach{
     position:fixed;right:14px;bottom:96px;z-index:31;
@@ -380,7 +448,7 @@
         <div class="hero-contenu">
           <p class="sur-titre">La plateforme des 55 ans et plus</p>
           <h1>Fort après<br><span class="or">55 ans.</span></h1>
-          <p class="lead">Des produits naturels pensés pour vous, en kits sur mesure conçus pour vous aider à profiter pleinement de la vie — avec tous vos moyens, sans rien laisser de côté.</p>
+          <p class="lead">Des produits naturels et une application pensée pour vous : des kits sur mesure et un compagnon du quotidien pour vous simplifier la vie et vous garder en santé — et profiter des prochaines années pour vivre vos plus beaux moments.</p>
           <div class="actions">
             <button class="btn btn-cuivre" type="button" data-vue="vue-kits">Voir les kits →</button>
           </div>
@@ -716,6 +784,57 @@
       </section>
     </section>
 
+    <!-- ===== Vue Photo ===== -->
+    <section class="vue" id="vue-photo">
+      <section class="bloc">
+        <p class="kicker">Outil photo</p>
+        <h2 class="titre-section">Une photo, <span class="or">des réponses</span></h2>
+        <p class="intro-section">Deux façons de vous simplifier la vie : photographiez votre frigo pour recevoir un menu et des idées de repas, ou votre assiette pour savoir ce qu'elle vous apporte — les protéines d'abord.</p>
+
+        <div class="modes-photo" role="group" aria-label="Choisir le mode photo">
+          <button class="mode-photo actif" type="button" data-mode-photo="frigo" aria-pressed="true">
+            <span class="mode-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="9" y1="5.5" x2="9" y2="7.5"/><line x1="9" y1="13" x2="9" y2="16"/></svg></span>
+            <b>Mon frigo</b>
+            <span class="mode-desc">Un menu et des idées de repas avec ce que vous avez déjà</span>
+          </button>
+          <button class="mode-photo" type="button" data-mode-photo="assiette" aria-pressed="false">
+            <span class="mode-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.5"/></svg></span>
+            <b>Mon assiette</b>
+            <span class="mode-desc">Les protéines et les nutriments de votre plat, au resto ou à la maison</span>
+          </button>
+        </div>
+
+        <div class="carte">
+          <h3 id="photo-titre-mode">Photographiez votre frigo</h3>
+          <p id="photo-desc-mode">Ouvrez la porte, prenez une photo nette de l'intérieur : l'outil repère vos aliments et vous propose un menu et des idées de repas adaptés à votre cible de protéines — avec ce que vous avez déjà chez vous.</p>
+          <div class="photo-actions">
+            <button class="btn btn-cuivre btn-bloc" type="button" id="bouton-prendre-photo">Prendre une photo</button>
+            <button class="btn btn-fantome btn-bloc" type="button" id="bouton-choisir-photo">Choisir une photo existante</button>
+          </div>
+          <input type="file" id="photo-camera" accept="image/*" capture="environment" hidden>
+          <input type="file" id="photo-galerie" accept="image/*" hidden>
+
+          <div class="photo-apercu" id="photo-apercu">
+            <img id="photo-img" alt="Aperçu de votre photo">
+            <div class="photo-actions">
+              <button class="btn btn-cuivre btn-bloc" type="button" id="bouton-analyser">Analyser ma photo</button>
+              <button class="btn btn-fantome btn-bloc" type="button" id="bouton-reprendre">Reprendre la photo</button>
+            </div>
+          </div>
+
+          <div class="etat-analyse" id="photo-analyse" aria-live="polite">
+            <div class="tourne" aria-hidden="true"></div>
+            <p><b>Analyse en cours…</b></p>
+            <p style="color:var(--doux)">On regarde votre photo de près.</p>
+          </div>
+
+          <div class="photo-resultat" id="photo-resultat"></div>
+        </div>
+
+        <p class="note-fine">Votre photo sert seulement à l'analyse. Les résultats sont des estimations faites à partir d'une photo : ils orientent vos choix, sans remplacer l'avis d'un professionnel de la santé.</p>
+      </section>
+    </section>
+
     <!-- ===== Vue Application ===== -->
     <section class="vue" id="vue-application">
       <section class="bloc">
@@ -803,6 +922,7 @@
 <nav class="barre" aria-label="Navigation principale">
   <button type="button" data-vue="vue-accueil" class="actif"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Accueil</button>
   <button type="button" data-vue="vue-kits"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg></span>Kits</button>
+  <button type="button" data-vue="vue-photo" class="bar-photo" aria-label="Photo : analyser mon frigo ou mon assiette"><span class="bar-photo-rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>Photo</button>
   <button type="button" data-vue="vue-repas"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Mes repas</button>
   <button type="button" data-vue="vue-application"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10" y1="18.5" x2="14" y2="18.5"/><path d="M12 6v6"/><polyline points="9 9.5 12 12.5 15 9.5"/></svg></span>Application</button>
 </nav>
@@ -863,6 +983,155 @@
     } else {
       msg.textContent = texte;
     }
+  });
+
+  // --- Outil Photo (Mon frigo / Mon assiette) ---
+  // POINT DE TERMINAISON D'ANALYSE — à brancher au lancement :
+  // inscrire ici l'adresse du service d'analyse d'images (vision IA).
+  // Contrat attendu : POST multipart/form-data avec les champs
+  //   "photo" (le fichier image) et "mode" ("frigo" ou "assiette").
+  // Réponse JSON attendue :
+  //   mode "frigo"    : { "aliments": ["Œufs", "Poulet", ...],
+  //                       "idees": [ { "titre": "...", "description": "...", "proteines_g": 32 } ] }
+  //   mode "assiette" : { "proteines_g": 38,
+  //                       "nutriments": [ { "nom": "Lipides", "valeur": "18 g" }, ... ],
+  //                       "verdict": "Texte qui dit si le plat couvre bien les besoins.",
+  //                       "verdict_niveau": "bon" | "moyen" }
+  // Tant que la constante est vide, AUCUNE analyse n'est faite ni simulée :
+  // l'interface affiche honnêtement que l'analyse arrive très bientôt.
+  var ANALYZE_ENDPOINT = "";
+
+  var modePhoto = "frigo";
+  var fichierPhoto = null;
+  var textesPhoto = {
+    frigo: {
+      titre: "Photographiez votre frigo",
+      desc: "Ouvrez la porte, prenez une photo nette de l'intérieur : l'outil repère vos aliments et vous propose un menu et des idées de repas adaptés à votre cible de protéines — avec ce que vous avez déjà chez vous."
+    },
+    assiette: {
+      titre: "Photographiez votre assiette",
+      desc: "Au restaurant ou à la maison, prenez votre plat en photo, vu du dessus : l'outil identifie les protéines présentes, estime les autres nutriments et vous dit si le plat couvre bien vos besoins — les protéines surtout."
+    }
+  };
+  var boiteApercu = document.getElementById("photo-apercu");
+  var imgApercu = document.getElementById("photo-img");
+  var boiteAnalyse = document.getElementById("photo-analyse");
+  var boiteResultat = document.getElementById("photo-resultat");
+  var entreeCamera = document.getElementById("photo-camera");
+  var entreeGalerie = document.getElementById("photo-galerie");
+
+  function reinitialiserPhoto() {
+    boiteAnalyse.classList.remove("visible");
+    boiteResultat.classList.remove("visible");
+    boiteResultat.innerHTML = "";
+  }
+  document.querySelectorAll("[data-mode-photo]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      modePhoto = b.getAttribute("data-mode-photo");
+      document.querySelectorAll("[data-mode-photo]").forEach(function (x) {
+        var actif = x === b;
+        x.classList.toggle("actif", actif);
+        x.setAttribute("aria-pressed", actif ? "true" : "false");
+      });
+      document.getElementById("photo-titre-mode").textContent = textesPhoto[modePhoto].titre;
+      document.getElementById("photo-desc-mode").textContent = textesPhoto[modePhoto].desc;
+      reinitialiserPhoto();
+    });
+  });
+  document.getElementById("bouton-prendre-photo").addEventListener("click", function () { entreeCamera.click(); });
+  document.getElementById("bouton-choisir-photo").addEventListener("click", function () { entreeGalerie.click(); });
+  document.getElementById("bouton-reprendre").addEventListener("click", function () { entreeCamera.click(); });
+
+  function photoChoisie(entree) {
+    var fichier = entree.files && entree.files[0];
+    entree.value = ""; // permet de rechoisir le même fichier ensuite
+    if (!fichier) return;
+    fichierPhoto = fichier;
+    if (imgApercu.src && imgApercu.src.indexOf("blob:") === 0) URL.revokeObjectURL(imgApercu.src);
+    imgApercu.src = URL.createObjectURL(fichier);
+    boiteApercu.classList.add("visible");
+    reinitialiserPhoto();
+    boiteApercu.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  entreeCamera.addEventListener("change", function () { photoChoisie(entreeCamera); });
+  entreeGalerie.addEventListener("change", function () { photoChoisie(entreeGalerie); });
+
+  function echapperHtml(texte) {
+    return String(texte).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function afficherResultatPhoto(data) {
+    var html = "";
+    if (modePhoto === "frigo") {
+      if (data.aliments && data.aliments.length) {
+        html += "<h3>Repéré dans votre frigo</h3><div class=\"puces\">" +
+          data.aliments.map(function (a) { return "<span>" + echapperHtml(a) + "</span>"; }).join("") + "</div>";
+      }
+      if (data.idees && data.idees.length) {
+        html += "<h3>Idées de repas</h3>";
+        data.idees.forEach(function (idee) {
+          html += "<div class=\"idee-repas\"><b>" + echapperHtml(idee.titre || "Idée de repas") + "</b>";
+          if (idee.description) html += "<p>" + echapperHtml(idee.description) + "</p>";
+          if (idee.proteines_g) html += "<p class=\"prot\">" + echapperHtml(idee.proteines_g) + " g de protéines</p>";
+          html += "</div>";
+        });
+      }
+    } else {
+      if (typeof data.proteines_g === "number") {
+        html += "<h3>Protéines estimées</h3>" +
+          "<p class=\"jauge-gros\"><span class=\"nombre\">" + data.proteines_g + "</span> g de protéines dans cette assiette</p>";
+      }
+      if (data.nutriments && data.nutriments.length) {
+        html += "<h3>Autres nutriments estimés</h3><div class=\"nutriments\">" +
+          data.nutriments.map(function (n) {
+            return "<div class=\"nutriment\"><b>" + echapperHtml(n.valeur) + "</b><span>" + echapperHtml(n.nom) + "</span></div>";
+          }).join("") + "</div>";
+      }
+      if (data.verdict) {
+        html += "<div class=\"verdict " + (data.verdict_niveau === "bon" ? "bon" : "moyen") + "\">" + echapperHtml(data.verdict) + "</div>";
+      }
+    }
+    if (!html) {
+      html = "<div class=\"bientot\"><b>Rien d'utilisable dans cette photo.</b> Reprenez-la en vous assurant qu'elle est nette et bien éclairée, puis relancez l'analyse.</div>";
+    }
+    boiteResultat.innerHTML = html;
+    boiteResultat.classList.add("visible");
+    boiteResultat.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  document.getElementById("bouton-analyser").addEventListener("click", function () {
+    if (!fichierPhoto) return;
+    reinitialiserPhoto();
+    if (!ANALYZE_ENDPOINT) {
+      // Service pas encore branché : on le dit franchement, aucun faux résultat.
+      boiteResultat.innerHTML =
+        "<div class=\"bientot\"><b>L'analyse arrive très bientôt.</b><br>" +
+        "Votre photo est prête et l'outil est en place : il ne manque que le branchement du service d'analyse, en cours de préparation. " +
+        "Pour l'instant, aucune analyse n'est faite et votre photo ne quitte pas votre téléphone. " +
+        "D'ici là, la Jauge dans « Mes repas » calcule déjà votre cible de protéines du jour.</div>";
+      boiteResultat.classList.add("visible");
+      boiteResultat.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    boiteAnalyse.classList.add("visible");
+    var corps = new FormData();
+    corps.append("photo", fichierPhoto);
+    corps.append("mode", modePhoto);
+    fetch(ANALYZE_ENDPOINT, { method: "POST", body: corps })
+      .then(function (reponse) {
+        if (!reponse.ok) throw new Error("HTTP " + reponse.status);
+        return reponse.json();
+      })
+      .then(function (data) {
+        boiteAnalyse.classList.remove("visible");
+        afficherResultatPhoto(data || {});
+      })
+      .catch(function () {
+        boiteAnalyse.classList.remove("visible");
+        boiteResultat.innerHTML =
+          "<div class=\"bientot\"><b>L'analyse n'a pas fonctionné.</b> Vérifiez votre connexion, puis touchez « Analyser ma photo » pour réessayer.</div>";
+        boiteResultat.classList.add("visible");
+      });
   });
 
   // --- Le Coach (panneau) ---
