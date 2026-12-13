@@ -252,39 +252,6 @@
     border-radius:999px;padding:6px 13px;font-size:.94rem;font-weight:600;
   }
 
-  /* ===== Vue Application ===== */
-  .app-icone{display:flex;gap:18px;align-items:center}
-  .app-icone img{width:92px;height:92px;border-radius:22px;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.4)}
-  .atouts{display:grid;gap:12px;margin-top:20px}
-  .atout{
-    background:var(--nuit-2);border:1px solid var(--ligne);border-radius:16px;padding:16px 18px;
-  }
-  .atout b{font-size:1.1rem}
-  .atout p{color:var(--doux);font-size:.98rem;margin-top:3px}
-  ol.etapes-install{list-style:none;counter-reset:etape}
-  ol.etapes-install li{
-    counter-increment:etape;position:relative;
-    font-size:1.12rem;font-weight:600;
-    padding:0 0 16px 60px;min-height:46px;
-  }
-  ol.etapes-install li:last-child{padding-bottom:2px}
-  ol.etapes-install li::before{
-    content:counter(etape);position:absolute;left:0;top:-4px;
-    width:44px;height:44px;border-radius:50%;
-    background:var(--cuivre);color:var(--nuit-profond);
-    font-size:1.35rem;font-weight:900;text-align:center;line-height:44px;
-  }
-  ol.etapes-install li small{display:block;font-weight:500;color:var(--doux);font-size:.98rem;margin-top:3px}
-  .os-badge{
-    display:inline-block;background:var(--nuit-3);color:var(--or);
-    font-size:.72rem;font-weight:800;letter-spacing:1.6px;
-    padding:4px 10px;border-radius:999px;margin-right:8px;vertical-align:2px;
-  }
-  .succes{
-    background:rgba(67,196,124,.12);border:1px solid rgba(67,196,124,.5);
-    border-radius:14px;padding:16px 18px;font-size:1.02rem;font-weight:600;margin-top:20px;
-  }
-
   /* ===== Pied de page ===== */
   footer{margin:34px 18px 0;text-align:center;color:var(--pale);font-size:.9rem;line-height:1.5}
   footer .marque{font-size:1.15rem;font-weight:900;color:var(--creme);letter-spacing:.04em}
@@ -299,7 +266,7 @@
     display:flex;padding:6px 8px 0;padding-bottom:max(env(safe-area-inset-bottom),6px);
   }
   nav.barre button{
-    flex:1;background:none;border:0;cursor:pointer;font-family:inherit;
+    flex:0 0 auto;width:88px;background:none;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     color:var(--pale);font-weight:700;font-size:.92rem;line-height:1.15;
     padding:6px 2px 8px;min-height:64px;border-radius:14px;
@@ -314,7 +281,12 @@
   nav.barre button.actif .bar-icone{background:var(--cuivre);color:var(--nuit-profond)}
 
   /* ===== Bouton Photo : central, plus gros, mis en évidence ===== */
-  nav.barre button.bar-photo{color:var(--pale)}
+  nav.barre button.bar-photo{
+    color:var(--pale);
+    position:absolute;left:50%;transform:translateX(-50%);
+    bottom:max(env(safe-area-inset-bottom),6px);
+  }
+  nav.barre button:last-of-type{margin-left:auto}
   nav.barre button.bar-photo .bar-photo-rond{
     width:58px;height:58px;border-radius:50%;flex:none;
     background:var(--cuivre);color:var(--nuit-profond);
@@ -777,7 +749,6 @@
               <span>Œufs</span><span>Fromage</span><span>Lait</span><span>Poivrons</span><span>Laitue</span><span>Tomates cerises</span><span>Concombres</span><span>Chou-fleur</span><span>Oignons verts</span>
             </div>
             <p style="margin-top:14px"><b>Recette suggérée :</b> frittata du frigo — œufs, poivrons, fromage et oignons verts. <b style="color:var(--or)">32 g de protéines</b>, ≈ 3,25 $ par personne, 15 minutes.</p>
-            <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-application" style="margin-top:16px">Installer l'application</button>
           </div>
         </div>
       </section>
@@ -834,59 +805,6 @@
       </section>
     </section>
 
-    <!-- ===== Vue Application ===== -->
-    <section class="vue" id="vue-application">
-      <section class="bloc">
-        <p class="kicker">L'application Strong 55</p>
-        <h2 class="titre-section">Strong 55, <span class="or">sur votre téléphone</span></h2>
-        <p class="intro-section">Strong 55, installé directement sur l'écran d'accueil de votre téléphone. Pas de magasin d'applications à visiter, pas de compte de plus à créer : vous touchez l'icône, et tout Strong 55 est là, en plein écran.</p>
-
-        <div class="carte app-icone">
-          <img src="./icon-192.png" alt="L'icône Strong 55, telle qu'elle apparaîtra sur votre écran d'accueil">
-          <div>
-            <h3 style="font-size:1.18rem">Voici l'icône que vous verrez</h3>
-            <p>Une fois l'installation faite, cette icône apparaît sur votre écran d'accueil, comme vos autres applications.</p>
-          </div>
-        </div>
-
-        <div class="atouts">
-          <div class="atout"><b>La Jauge protéines</b><p>Votre cible de protéines du jour, toujours à portée de main : ouvrez, regardez, c'est réglé.</p></div>
-          <div class="atout"><b>Le Coach Strong 55</b><p>Vos questions et ses réponses, en tout temps — un toucher plus près.</p></div>
-          <div class="atout"><b>Mes repas</b><p>Votre plan de journée et la photo de votre frigo, consultables dans la cuisine, au moment de cuisiner.</p></div>
-          <div class="atout"><b>La boutique</b><p>Vos kits et vos renouvellements, sans rouvrir le navigateur ni retaper l'adresse du site.</p></div>
-        </div>
-
-        <div class="carte" style="text-align:center">
-          <h3>Installez l'application</h3>
-          <p>Une icône sur votre écran d'accueil, qui s'ouvre en plein écran. Rien à télécharger d'un magasin d'applications — ça prend 30 secondes.</p>
-          <button class="btn btn-cuivre btn-bloc" type="button" id="bouton-installer" style="margin-top:16px">Installer l'application</button>
-          <p class="copie-msg" id="install-msg" aria-live="polite"></p>
-          <p style="font-size:.95rem">Ou suivez les étapes ci-dessous, selon votre téléphone — ou ouvrez le <a class="lien" href="./installer.html">guide d'installation en gros caractères</a>.</p>
-        </div>
-
-        <div class="carte">
-          <h3><span class="os-badge">IPHONE</span> Safari</h3>
-          <ol class="etapes-install" style="margin-top:16px">
-            <li>Ouvrez cette page dans <strong>Safari</strong>.<small>C'est le navigateur déjà installé sur votre iPhone.</small></li>
-            <li>Touchez le bouton <strong>Partager</strong>.<small>C'est le carré avec une flèche vers le haut, en bas de l'écran.</small></li>
-            <li>Faites défiler et touchez <strong>« Sur l'écran d'accueil »</strong>.</li>
-            <li>Touchez <strong>« Ajouter »</strong>, en haut à droite.<small>L'icône Strong 55 apparaît sur votre écran d'accueil.</small></li>
-          </ol>
-        </div>
-
-        <div class="carte">
-          <h3><span class="os-badge">ANDROID</span> Chrome</h3>
-          <ol class="etapes-install" style="margin-top:16px">
-            <li>Ouvrez cette page dans <strong>Chrome</strong>.</li>
-            <li>Touchez le bouton <strong>« Installer l'application »</strong> ci-dessus, si on vous le propose.<small>Sinon, passez à l'étape suivante.</small></li>
-            <li>Ou touchez les <strong>trois points</strong> en haut à droite, puis <strong>« Installer l'application »</strong>.</li>
-            <li>Confirmez avec <strong>« Installer »</strong>.<small>L'icône Strong 55 apparaît sur votre écran d'accueil.</small></li>
-          </ol>
-        </div>
-
-        <div class="succes">C'est fait? Touchez l'icône <strong>Strong 55</strong> sur votre écran d'accueil : l'application s'ouvre en plein écran, sans barre de navigateur.</div>
-      </section>
-    </section>
   </main>
 
   <footer>
@@ -922,7 +840,6 @@
   <button type="button" data-vue="vue-kits"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg></span>Kits</button>
   <button type="button" data-vue="vue-photo" class="bar-photo" aria-label="Photo : analyser mon frigo ou mon assiette"><span class="bar-photo-rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>Photo</button>
   <button type="button" data-vue="vue-repas"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Mes repas</button>
-  <button type="button" data-vue="vue-application"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10" y1="18.5" x2="14" y2="18.5"/><path d="M12 6v6"/><polyline points="9 9.5 12 12.5 15 9.5"/></svg></span>Application</button>
 </nav>
 
 <script>
@@ -1139,22 +1056,6 @@
   });
   document.getElementById("fermer-coach").addEventListener("click", function () {
     panneau.classList.remove("ouvert");
-  });
-
-  // --- Installation (invite native quand disponible) ---
-  var inviteInstallation = null;
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault();
-    inviteInstallation = e;
-  });
-  document.getElementById("bouton-installer").addEventListener("click", function () {
-    var msg = document.getElementById("install-msg");
-    if (inviteInstallation) {
-      inviteInstallation.prompt();
-      inviteInstallation = null;
-    } else {
-      msg.textContent = "Votre navigateur ne propose pas l'installation automatique : suivez les étapes ci-dessous, selon votre téléphone.";
-    }
   });
 
   // --- Service worker (installabilité + hors ligne) ---
