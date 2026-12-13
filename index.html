@@ -266,14 +266,14 @@
     display:flex;padding:6px 8px 0;padding-bottom:max(env(safe-area-inset-bottom),6px);
   }
   nav.barre button{
-    flex:0 0 auto;width:88px;background:none;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;
+    flex:0 0 auto;width:76px;background:none;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    color:var(--pale);font-weight:700;font-size:.92rem;line-height:1.15;
-    padding:6px 2px 8px;min-height:64px;border-radius:14px;
+    color:var(--pale);font-weight:700;font-size:.78rem;line-height:1.15;
+    padding:6px 1px 8px;min-height:64px;border-radius:14px;
   }
   nav.barre .bar-icone{
     display:flex;align-items:center;justify-content:center;
-    width:54px;height:30px;border-radius:999px;color:var(--pale);
+    width:46px;height:30px;border-radius:999px;color:var(--pale);
     transition:background .18s ease,color .18s ease;
   }
   nav.barre .bar-icone svg{width:22px;height:22px}
@@ -286,7 +286,7 @@
     position:absolute;left:50%;transform:translateX(-50%);
     bottom:max(env(safe-area-inset-bottom),6px);
   }
-  nav.barre button:last-of-type{margin-left:auto}
+  nav.barre button.bar-droite{margin-left:auto}
   nav.barre button.bar-photo .bar-photo-rond{
     width:58px;height:58px;border-radius:50%;flex:none;
     background:var(--cuivre);color:var(--nuit-profond);
@@ -352,6 +352,89 @@
     border-radius:16px;padding:18px;font-size:1rem;color:var(--creme);line-height:1.5;
   }
   .bientot b{color:var(--or)}
+
+  /* ===== Vue Exercices ===== */
+  .exo-libelle{font-weight:800;font-size:1.02rem;margin:18px 0 8px;color:var(--creme)}
+  .pastilles{display:flex;flex-wrap:wrap;gap:9px}
+  .pastille{
+    flex:1 1 28%;min-height:54px;padding:10px 8px;border-radius:999px;cursor:pointer;font-family:inherit;
+    background:var(--nuit-3);color:var(--doux);border:2px solid rgba(255,255,255,.16);
+    font-weight:800;font-size:.96rem;transition:background .15s ease,color .15s ease;
+  }
+  .pastille[aria-pressed="true"]{background:var(--cuivre);color:var(--nuit-profond);border-color:var(--cuivre)}
+  .exo-liste{display:grid;gap:12px;margin-top:16px}
+  .exo-carte{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+    border-radius:15px;padding:14px 16px;
+  }
+  .exo-haut{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+  .exo-carte h4{font-size:1.12rem;font-weight:900;line-height:1.2}
+  .exo-cat{
+    flex:none;font-size:.66rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--or);background:rgba(206,143,78,.14);border:1px solid rgba(206,143,78,.4);
+    border-radius:999px;padding:4px 10px;margin-top:2px;
+  }
+  .exo-duree{color:var(--or);font-weight:800;font-size:.98rem;margin-top:6px}
+  .exo-carte p.exo-inst{color:var(--doux);font-size:.96rem;margin-top:5px}
+  .exo-bas{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .exo-niveau{font-size:.85rem;color:var(--pale);font-weight:700}
+  .btn-fait{
+    margin-left:auto;min-height:52px;padding:10px 20px;border-radius:13px;cursor:pointer;font-family:inherit;
+    border:2px solid var(--cuivre);background:var(--cuivre);color:var(--nuit-profond);
+    font-weight:900;font-size:1rem;
+  }
+  .btn-fait.fait{background:rgba(67,196,124,.16);border-color:var(--vert);color:var(--vert)}
+  /* Curseur de poids (même esprit que la Jauge de la vitrine) */
+  input[type=range]{
+    width:100%;accent-color:var(--cuivre);height:46px;cursor:pointer;
+    background:transparent;border:0;padding:0;margin:0;
+  }
+  .exo-poids-ligne{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:1.05rem;margin-top:18px}
+  .exo-poids-ligne output{color:var(--or);font-size:1.35rem;font-weight:900}
+  /* Suivi des protéines du jour */
+  .prot-suivi{
+    margin-top:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+    border-radius:15px;padding:16px;
+  }
+  .prot-ligne{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:1rem;font-weight:700}
+  .prot-ligne b{color:var(--or)}
+  .prot-barre{height:22px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}
+  .prot-remplissage{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--cuivre),var(--or));
+    transition:width .5s ease;
+  }
+  .prot-remplissage.atteint{background:linear-gradient(90deg,#2E7D5B,var(--vert))}
+  .prot-pct{color:var(--doux);font-size:.95rem;margin-top:8px;text-align:right;font-weight:700}
+  .prot-ajouts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+  .prot-plus{min-height:58px;font-size:1.05rem;padding:10px 6px}
+  .prot-libre{display:flex;gap:10px;margin-top:12px}
+  .prot-libre input{flex:1;margin:0;min-width:0}
+  .prot-libre .btn{min-height:58px;flex:none}
+  .prot-reset{
+    background:none;border:0;color:var(--pale);text-decoration:underline;
+    font-size:.92rem;cursor:pointer;font-family:inherit;margin-top:12px;padding:6px 0;
+  }
+  /* Rapport de la semaine */
+  .sem-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .sem-stats div{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:13px;padding:12px;text-align:center;
+  }
+  .sem-stats b{display:block;font-size:1.5rem;font-weight:900;color:var(--or);line-height:1.15}
+  .sem-stats span{font-size:.85rem;color:var(--doux)}
+  .sem-graph{display:flex;gap:8px;height:150px;margin-top:20px;padding:0 2px}
+  .sem-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;gap:6px;min-width:0}
+  .sem-val{font-size:.78rem;font-weight:800;color:var(--doux);white-space:nowrap}
+  .sem-piste{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+  .sem-barre{
+    width:100%;max-width:34px;border-radius:7px 7px 3px 3px;min-height:0;
+    background:linear-gradient(180deg,var(--cuivre-2),var(--cuivre));
+    transition:height .5s ease;
+  }
+  .sem-barre.atteint{background:linear-gradient(180deg,var(--vert),#2E7D5B)}
+  .sem-jour{font-size:.8rem;color:var(--pale);font-weight:700;text-align:center;line-height:1.2;white-space:nowrap}
+  .sem-jour.aujourdhui{color:var(--or)}
 
   /* ===== Bulle du Coach ===== */
   .bulle-coach{
@@ -548,9 +631,9 @@
     <!-- ===== Vue Kits ===== -->
     <section class="vue" id="vue-kits">
       <section class="bloc">
-        <p class="kicker">Kits et produits</p>
-        <h2 class="titre-section">Les 7 <span class="or">kits</span></h2>
-        <p class="intro-section">Chaque kit arrive en une seule boîte, un seul envoi. L'abonnement fait économiser 15 % sur l'achat unique — pause ou annulation en tout temps, sans engagement.</p>
+        <p class="kicker">Boutique</p>
+        <h2 class="titre-section">La boutique <span class="or">Strong 55</span></h2>
+        <p class="intro-section">Nos 7 kits, et chaque produit. Chaque kit arrive en une seule boîte, un seul envoi. L'abonnement fait économiser 15 % sur l'achat unique — pause ou annulation en tout temps, sans engagement.</p>
 
         <div class="kits">
           <article class="kit">
@@ -754,6 +837,94 @@
       </section>
     </section>
 
+    <!-- ===== Vue Exercices ===== -->
+    <section class="vue" id="vue-exercices">
+      <section class="bloc">
+        <p class="kicker">Exercices</p>
+        <h2 class="titre-section">Bouger, <span class="or">à votre rythme</span></h2>
+        <p class="intro-section">Des exercices doux et sécuritaires, choisis selon votre âge et votre niveau. Touchez « Fait ✓ » quand vous terminez un exercice : votre journée et votre semaine se remplissent toutes seules.</p>
+
+        <div class="carte">
+          <h3>Votre profil</h3>
+          <p style="margin-top:4px">Vos réponses restent sur votre téléphone — rien n'est envoyé nulle part.</p>
+          <p class="exo-libelle">Votre tranche d'âge</p>
+          <div class="pastilles" role="group" aria-label="Tranche d'âge">
+            <button type="button" class="pastille" data-age="55-64" aria-pressed="true">55 à 64 ans</button>
+            <button type="button" class="pastille" data-age="65-74" aria-pressed="false">65 à 74 ans</button>
+            <button type="button" class="pastille" data-age="75+" aria-pressed="false">75 ans et plus</button>
+          </div>
+          <p class="exo-libelle">Votre niveau</p>
+          <div class="pastilles" role="group" aria-label="Niveau d'activité">
+            <button type="button" class="pastille" data-niveau="0" aria-pressed="true">Débutant</button>
+            <button type="button" class="pastille" data-niveau="1" aria-pressed="false">Actif</button>
+            <button type="button" class="pastille" data-niveau="2" aria-pressed="false">Avancé</button>
+          </div>
+        </div>
+
+        <div class="carte">
+          <h3>Aujourd'hui, pour vous</h3>
+          <p id="exo-resume-profil" style="margin-top:4px"></p>
+          <div class="exo-liste" id="exo-liste"></div>
+        </div>
+
+        <div class="carte">
+          <h3>Vos protéines du jour</h3>
+          <p style="margin-top:4px">Déplacez le curseur jusqu'à votre poids : votre objectif se recalcule en direct, comme sur la Jauge Strong 55.</p>
+          <div class="exo-poids-ligne"><span>Votre poids</span><output id="exo-poids-out" for="exo-poids">75 kg</output></div>
+          <input type="range" id="exo-poids" min="50" max="120" step="1" value="75" aria-label="Votre poids en kilogrammes">
+          <div class="jauge-visuel">
+            <svg viewBox="0 0 360 200" role="img" aria-label="Jauge de votre objectif de protéines">
+              <path d="M 30 180 A 150 150 0 0 1 105 56" fill="none" stroke="#C14B3A" stroke-width="26" stroke-linecap="round"/>
+              <path d="M 118 48 A 150 150 0 0 1 242 48" fill="none" stroke="#D9932C" stroke-width="26" stroke-linecap="round"/>
+              <path d="M 255 56 A 150 150 0 0 1 330 180" fill="none" stroke="#2E7D5B" stroke-width="26" stroke-linecap="round"/>
+              <g id="exo-aiguille" style="transform-origin:180px 180px;transition:transform .5s ease">
+                <line x1="180" y1="180" x2="180" y2="62" stroke="#F7F2E9" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="180" cy="180" r="13" fill="#CE8F4E" stroke="#F7F2E9" stroke-width="4"/>
+              </g>
+              <text x="30" y="198" font-size="13" fill="#A9BCD8" font-weight="700">40 g</text>
+              <text x="292" y="198" font-size="13" fill="#A9BCD8" font-weight="700">200 g</text>
+            </svg>
+            <p class="jauge-gros"><span class="nombre" id="exo-cible">90</span> g de protéines / jour</p>
+            <p class="jauge-sous" id="exo-fourchette"></p>
+          </div>
+
+          <div class="prot-suivi">
+            <div class="prot-ligne"><span>Consommées aujourd'hui</span><b><span id="exo-consomme">0</span> g / <span id="exo-cible-2">90</span> g</b></div>
+            <div class="prot-barre"><div class="prot-remplissage" id="exo-remplissage"></div></div>
+            <p class="prot-pct" id="exo-pct">0 % de l'objectif</p>
+          </div>
+          <div class="prot-ajouts">
+            <button type="button" class="btn btn-fantome prot-plus" data-ajout="10">+ 10 g</button>
+            <button type="button" class="btn btn-fantome prot-plus" data-ajout="20">+ 20 g</button>
+            <button type="button" class="btn btn-fantome prot-plus" data-ajout="30">+ 30 g</button>
+          </div>
+          <div class="prot-libre">
+            <input type="number" id="exo-libre" inputmode="numeric" min="1" max="300" placeholder="Autre quantité (g)" aria-label="Autre quantité de protéines, en grammes">
+            <button type="button" class="btn btn-cuivre" id="exo-ajouter">Ajouter</button>
+          </div>
+          <button type="button" class="prot-reset" id="exo-reset">Remettre le compteur du jour à zéro</button>
+          <p class="note-fine">Repère indicatif seulement : le groupe d'experts PROT-AGE recommande de 1,0 à 1,2 g de protéines par kg de poids corporel par jour pour les adultes de 55 ans et plus en santé — votre objectif utilise 1,2 g/kg. Ce n'est pas un avis médical : en cas de maladie rénale ou de condition particulière, parlez-en à votre médecin.</p>
+        </div>
+
+        <div class="carte">
+          <h3>Votre semaine</h3>
+          <div id="exo-semaine-vide" class="bientot" style="margin-top:14px"><b>Faites votre premier exercice pour voir votre semaine prendre forme.</b><br>Chaque exercice coché et chaque protéine ajoutée s'inscrivent ici, jour après jour.</div>
+          <div id="exo-semaine" style="display:none">
+            <div class="sem-stats">
+              <div><b id="sem-jours">0</b><span>jours actifs</span></div>
+              <div><b id="sem-exos">0</b><span>exercices faits</span></div>
+              <div><b id="sem-objectifs">0</b><span>jours à l'objectif protéines</span></div>
+              <div><b id="sem-moyenne">0 g</b><span>de protéines par jour, en moyenne</span></div>
+            </div>
+            <div class="sem-graph" id="sem-graph" role="img" aria-label="Graphique des protéines des 7 derniers jours"></div>
+            <p class="note-fine" style="text-align:center">Protéines par jour — les 7 derniers jours. En vert : objectif atteint.</p>
+          </div>
+        </div>
+
+        <p class="note-fine" style="margin:22px 2px 0">Commencez doucement, à votre rythme, et arrêtez dès qu'un mouvement fait mal — la douleur n'est jamais un passage obligé. Gardez une chaise stable ou un comptoir à portée de main pour les exercices d'équilibre, et ne retenez jamais votre souffle pendant un effort. Si vous avez une condition particulière (cœur, tension artérielle, articulation remplacée, étourdissements), parlez à votre médecin avant de commencer. Ces exercices sont des suggestions générales de mise en forme, pas un programme médical.</p>
+      </section>
+    </section>
+
     <!-- ===== Vue Photo ===== -->
     <section class="vue" id="vue-photo">
       <section class="bloc">
@@ -837,8 +1008,9 @@
 <!-- Barre de navigation du bas -->
 <nav class="barre" aria-label="Navigation principale">
   <button type="button" data-vue="vue-accueil" class="actif"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Accueil</button>
-  <button type="button" data-vue="vue-kits"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg></span>Kits</button>
+  <button type="button" data-vue="vue-kits"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg></span>Boutique</button>
   <button type="button" data-vue="vue-photo" class="bar-photo" aria-label="Photo : analyser mon frigo ou mon assiette"><span class="bar-photo-rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>Photo</button>
+  <button type="button" data-vue="vue-exercices" class="bar-droite"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11"/><path d="M3.5 9v6"/><path d="M17.5 6.5v11"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/></svg></span>Exercices</button>
   <button type="button" data-vue="vue-repas"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Mes repas</button>
 </nav>
 
@@ -1048,6 +1220,246 @@
         boiteResultat.classList.add("visible");
       });
   });
+
+  // --- Vue Exercices : profil, suggestions du jour, protéines, semaine ---
+  // Banque d'exercices doux et sécuritaires (aucun exercice au sol).
+  // niveauMin : 0 = Débutant, 1 = Actif, 2 = Avancé.
+  // ageMax : rang maximal de tranche d'âge à qui l'exercice est proposé
+  //          (0 = 55-64, 1 = 65-74, 2 = 75 ans et plus).
+  var EXERCICES = [
+    // Équilibre — toujours avec un appui à portée de main
+    { id: "eq-un-pied", cat: "Équilibre", nom: "Équilibre sur un pied, avec appui", duree: "3 × 20 secondes par pied",
+      inst: "Debout derrière une chaise stable, une main sur le dossier. Levez un pied de quelques centimètres et tenez la position, puis changez de pied. Regardez un point fixe devant vous.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "eq-talon-pointe", cat: "Équilibre", nom: "Marche talon-pointe le long d'un comptoir", duree: "2 × 10 pas lents",
+      inst: "Le long d'un comptoir, une main toujours en contact avec le bord. Posez le talon d'un pied juste devant les orteils de l'autre et avancez lentement, comme sur une ligne.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "eq-transferts", cat: "Équilibre", nom: "Transferts de poids d'un pied à l'autre", duree: "2 × 1 minute",
+      inst: "Debout, pieds à la largeur des hanches, une main sur le dossier d'une chaise. Basculez doucement votre poids d'un pied à l'autre, sans précipitation, en gardant le dos droit.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "eq-pas-cote", cat: "Équilibre", nom: "Pas de côté le long du comptoir", duree: "2 × 8 pas dans chaque direction",
+      inst: "Face au comptoir, les deux mains dessus au besoin. Faites des pas de côté lents et contrôlés, puis revenez dans l'autre direction, sans croiser les pieds.",
+      niveauMin: 1, ageMax: 2 },
+    // Force douce
+    { id: "fo-chaise", cat: "Force douce", nom: "Se lever d'une chaise", duree: "2 × 8 répétitions",
+      inst: "Assis sur une chaise stable, pieds bien à plat. Levez-vous lentement, puis rasseyez-vous en contrôlant la descente. Utilisez les accoudoirs au besoin — c'est permis et c'est prudent.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "fo-mur", cat: "Force douce", nom: "Pompes au mur", duree: "2 × 10 répétitions",
+      inst: "Face à un mur, mains à plat à la hauteur des épaules, pieds un peu reculés. Pliez les coudes pour approcher le haut du corps du mur, puis repoussez doucement. Gardez le corps bien droit.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "fo-mollets", cat: "Force douce", nom: "Montées sur la pointe des pieds", duree: "2 × 12 répétitions",
+      inst: "Debout derrière une chaise, les mains sur le dossier. Montez lentement sur la pointe des pieds, tenez 2 secondes, puis redescendez en douceur. Renforce les mollets et la stabilité de la cheville.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "fo-marche-basse", cat: "Force douce", nom: "Montées sur une marche basse, avec rampe", duree: "2 × 6 répétitions par pied",
+      inst: "Devant une marche basse et stable, une main sur la rampe ou le mur. Montez un pied, puis l'autre; redescendez dans le même ordre, lentement. Arrêtez si le genou fait mal.",
+      niveauMin: 1, ageMax: 1 },
+    // Mobilité
+    { id: "mo-epaules", cat: "Mobilité", nom: "Cercles d'épaules lents", duree: "2 × 8 cercles dans chaque sens",
+      inst: "Assis ou debout, bras relâchés le long du corps. Faites de grands cercles lents avec les épaules, vers l'avant puis vers l'arrière, sans jamais forcer l'amplitude.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "mo-cou", cat: "Mobilité", nom: "Mobilité douce du cou", duree: "5 inclinaisons lentes de chaque côté",
+      inst: "Assis, dos droit. Inclinez doucement l'oreille vers l'épaule, sans tourner la tête et sans forcer, tenez quelques secondes, puis changez de côté. Arrêtez en cas d'étourdissement.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "mo-dos-assis", cat: "Mobilité", nom: "Dos rond, dos creux — assis", duree: "2 × 8 mouvements lents",
+      inst: "Assis au bord d'une chaise, mains sur les cuisses. Arrondissez doucement le dos en expirant, puis redressez-vous en inspirant, le regard devant. Un mouvement fluide, jamais brusque.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "mo-chevilles", cat: "Mobilité", nom: "Cercles de chevilles, assis", duree: "8 cercles par pied, dans chaque sens",
+      inst: "Assis, un pied légèrement soulevé ou la pointe au sol. Dessinez de petits cercles lents avec la pointe du pied, dans un sens puis dans l'autre. Changez de pied.",
+      niveauMin: 0, ageMax: 2 },
+    // Cardio doux
+    { id: "ca-marche-place", cat: "Cardio doux", nom: "Marche sur place à rythme confortable", duree: "5 minutes",
+      inst: "Debout près d'une chaise stable, marchez sur place à un rythme où vous pouvez encore tenir une conversation. Balancez les bras naturellement. Augmentez la durée d'une minute par semaine si tout va bien.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "ca-marche-active", cat: "Cardio doux", nom: "Marche active, maison ou extérieur", duree: "10 minutes",
+      inst: "Marchez d'un bon pas — dans la maison, au parc ou au centre commercial — en gardant une respiration confortable. Chaussures fermées et sol dégagé : c'est tout ce qu'il faut.",
+      niveauMin: 0, ageMax: 2 },
+    { id: "ca-genoux", cat: "Cardio doux", nom: "Montées de genoux douces, avec appui", duree: "2 × 1 minute",
+      inst: "Debout derrière une chaise, une main sur le dossier. Levez un genou à la fois, à hauteur confortable, en alternant lentement. Restez bien droit et ne retenez pas votre souffle.",
+      niveauMin: 1, ageMax: 2 },
+    { id: "ca-danse", cat: "Cardio doux", nom: "Danse douce sur vos chansons préférées", duree: "2 chansons (environ 7 minutes)",
+      inst: "Mettez une musique que vous aimez et bougez librement : pas de côté, petits transferts de poids, bras qui suivent le rythme. Gardez un meuble stable à portée de main, et souriez — ça compte double.",
+      niveauMin: 1, ageMax: 1 }
+  ];
+  var EXO_NIVEAUX = ["Débutant", "Actif", "Avancé"];
+  var EXO_AGES = { "55-64": "55 à 64 ans", "65-74": "65 à 74 ans", "75+": "75 ans et plus" };
+  var EXO_AGE_RANG = { "55-64": 0, "65-74": 1, "75+": 2 };
+
+  function s55Lire(cle, defaut) {
+    try { var v = localStorage.getItem(cle); return v ? JSON.parse(v) : defaut; }
+    catch (e) { return defaut; }
+  }
+  function s55Ecrire(cle, valeur) {
+    try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* stockage plein ou bloqué : l'écran continue sans persistance */ }
+  }
+  function cleJour(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  var profilExo = s55Lire("s55_profil", { age: "55-64", niveau: 0 });
+  if (!EXO_AGES[profilExo.age]) profilExo.age = "55-64";
+  if ([0, 1, 2].indexOf(profilExo.niveau) < 0) profilExo.niveau = 0;
+  var journalExo = s55Lire("s55_journal", {});
+  var poidsExo = parseInt(s55Lire("s55_poids", 75), 10);
+  if (!poidsExo || poidsExo < 50 || poidsExo > 120) poidsExo = 75;
+
+  function objectifExo() { return Math.round(poidsExo * 1.2); }
+  function entreeJour() {
+    var c = cleJour(new Date());
+    if (!journalExo[c]) journalExo[c] = { exercices: [], proteines: 0, objectif: objectifExo() };
+    return journalExo[c];
+  }
+  function sauverJournal() { s55Ecrire("s55_journal", journalExo); }
+
+  // --- Profil : pastilles âge et niveau ---
+  function appliquerProfil() {
+    document.querySelectorAll("[data-age]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-age") === profilExo.age ? "true" : "false");
+    });
+    document.querySelectorAll("[data-niveau]").forEach(function (b) {
+      b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-niveau"), 10) === profilExo.niveau ? "true" : "false");
+    });
+    document.getElementById("exo-resume-profil").textContent =
+      "Pour une personne de " + EXO_AGES[profilExo.age] + ", niveau " + EXO_NIVEAUX[profilExo.niveau].toLowerCase() +
+      " : les exercices trop exigeants pour ce profil sont retirés de la liste.";
+  }
+  document.querySelectorAll("[data-age]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      profilExo.age = b.getAttribute("data-age");
+      s55Ecrire("s55_profil", profilExo);
+      appliquerProfil(); rendreExercices();
+    });
+  });
+  document.querySelectorAll("[data-niveau]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      profilExo.niveau = parseInt(b.getAttribute("data-niveau"), 10);
+      s55Ecrire("s55_profil", profilExo);
+      appliquerProfil(); rendreExercices();
+    });
+  });
+
+  // --- Suggestions du jour, filtrées selon le profil ---
+  function exercicesPourProfil() {
+    var rangAge = EXO_AGE_RANG[profilExo.age];
+    return EXERCICES.filter(function (ex) {
+      return profilExo.niveau >= ex.niveauMin && rangAge <= ex.ageMax;
+    });
+  }
+  function rendreExercices() {
+    var faits = entreeJour().exercices;
+    var liste = document.getElementById("exo-liste");
+    liste.innerHTML = exercicesPourProfil().map(function (ex) {
+      var fait = faits.indexOf(ex.id) >= 0;
+      return "<article class=\"exo-carte\">" +
+        "<div class=\"exo-haut\"><h4>" + echapperHtml(ex.nom) + "</h4><span class=\"exo-cat\">" + echapperHtml(ex.cat) + "</span></div>" +
+        "<p class=\"exo-duree\">" + echapperHtml(ex.duree) + "</p>" +
+        "<p class=\"exo-inst\">" + echapperHtml(ex.inst) + "</p>" +
+        "<div class=\"exo-bas\"><span class=\"exo-niveau\">Niveau " + EXO_NIVEAUX[ex.niveauMin] + " et +</span>" +
+        "<button type=\"button\" class=\"btn-fait" + (fait ? " fait" : "") + "\" data-fait=\"" + ex.id + "\" aria-pressed=\"" + (fait ? "true" : "false") + "\">" +
+        (fait ? "Fait ✓ — touchez pour retirer" : "Fait ✓") + "</button></div></article>";
+    }).join("");
+  }
+  document.getElementById("exo-liste").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-fait]");
+    if (!b) return;
+    var id = b.getAttribute("data-fait");
+    var entree = entreeJour();
+    var i = entree.exercices.indexOf(id);
+    if (i >= 0) entree.exercices.splice(i, 1); else entree.exercices.push(id);
+    sauverJournal();
+    rendreExercices(); rendreSemaine();
+  });
+
+  // --- Protéines : curseur de poids, jauge d'objectif, suivi du jour ---
+  var curseurPoids = document.getElementById("exo-poids");
+  function rendreProteines() {
+    var cible = objectifExo();
+    curseurPoids.value = poidsExo;
+    document.getElementById("exo-poids-out").textContent = poidsExo + " kg";
+    document.getElementById("exo-cible").textContent = cible;
+    document.getElementById("exo-cible-2").textContent = cible;
+    document.getElementById("exo-fourchette").textContent =
+      "Fourchette PROT-AGE pour " + poidsExo + " kg : " + Math.round(poidsExo * 1.0) + " à " + Math.round(poidsExo * 1.2) +
+      " g par jour — valeur retenue : " + cible + " g (1,2 g/kg).";
+    var deg = -80 + Math.max(0, Math.min(160, (cible - 40) / 160 * 160));
+    document.getElementById("exo-aiguille").style.transform = "rotate(" + deg + "deg)";
+    var entree = entreeJour();
+    entree.objectif = cible;
+    sauverJournal();
+    var consomme = entree.proteines || 0;
+    var pct = cible > 0 ? Math.round(consomme / cible * 100) : 0;
+    document.getElementById("exo-consomme").textContent = consomme;
+    var remplissage = document.getElementById("exo-remplissage");
+    remplissage.style.width = Math.min(100, pct) + "%";
+    remplissage.classList.toggle("atteint", consomme >= cible);
+    document.getElementById("exo-pct").textContent =
+      pct + " % de l'objectif" + (consomme >= cible ? " — objectif atteint, bravo!" : "");
+  }
+  curseurPoids.addEventListener("input", function () {
+    poidsExo = parseInt(curseurPoids.value, 10) || 75;
+    s55Ecrire("s55_poids", poidsExo);
+    rendreProteines(); rendreSemaine();
+  });
+  function ajouterProteines(g) {
+    var entree = entreeJour();
+    entree.proteines = Math.max(0, (entree.proteines || 0) + g);
+    sauverJournal();
+    rendreProteines(); rendreSemaine();
+  }
+  document.querySelectorAll("[data-ajout]").forEach(function (b) {
+    b.addEventListener("click", function () { ajouterProteines(parseInt(b.getAttribute("data-ajout"), 10)); });
+  });
+  document.getElementById("exo-ajouter").addEventListener("click", function () {
+    var champ = document.getElementById("exo-libre");
+    var g = parseInt(champ.value, 10);
+    if (g && g > 0 && g <= 300) { ajouterProteines(g); champ.value = ""; }
+  });
+  document.getElementById("exo-reset").addEventListener("click", function () {
+    var entree = entreeJour();
+    entree.proteines = 0;
+    sauverJournal();
+    rendreProteines(); rendreSemaine();
+  });
+
+  // --- Rapport de la semaine (7 derniers jours, journal local) ---
+  var JOURS_COURTS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+  function rendreSemaine() {
+    var jours = [];
+    var totalExos = 0, totalProt = 0, joursActifs = 0, joursObjectif = 0, aDesDonnees = false;
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var e = journalExo[cleJour(d)] || { exercices: [], proteines: 0, objectif: objectifExo() };
+      var nbExos = (e.exercices || []).length;
+      var prot = e.proteines || 0;
+      var obj = e.objectif || objectifExo();
+      totalExos += nbExos; totalProt += prot;
+      if (nbExos > 0) joursActifs++;
+      if (prot > 0 && prot >= obj) joursObjectif++;
+      if (nbExos > 0 || prot > 0) aDesDonnees = true;
+      jours.push({ date: d, prot: prot, obj: obj, aujourdhui: i === 0 });
+    }
+    document.getElementById("exo-semaine-vide").style.display = aDesDonnees ? "none" : "block";
+    document.getElementById("exo-semaine").style.display = aDesDonnees ? "block" : "none";
+    if (!aDesDonnees) return;
+    document.getElementById("sem-jours").textContent = joursActifs;
+    document.getElementById("sem-exos").textContent = totalExos;
+    document.getElementById("sem-objectifs").textContent = joursObjectif;
+    document.getElementById("sem-moyenne").textContent = Math.round(totalProt / 7) + " g";
+    var ref = Math.max(objectifExo(), Math.max.apply(null, jours.map(function (j) { return j.prot; })), 1);
+    document.getElementById("sem-graph").innerHTML = jours.map(function (j) {
+      var h = j.prot > 0 ? Math.max(6, Math.round(j.prot / ref * 100)) : 0;
+      return "<div class=\"sem-col\">" +
+        "<span class=\"sem-val\">" + (j.prot > 0 ? j.prot + " g" : "—") + "</span>" +
+        "<div class=\"sem-piste\"><div class=\"sem-barre" + (j.prot >= j.obj && j.prot > 0 ? " atteint" : "") +
+        "\" style=\"height:" + h + "%\"></div></div>" +
+        "<span class=\"sem-jour" + (j.aujourdhui ? " aujourdhui" : "") + "\">" + JOURS_COURTS[j.date.getDay()] + "<br>" + j.date.getDate() + "</span></div>";
+    }).join("");
+  }
+
+  // --- Vue Exercices : premier rendu ---
+  appliquerProfil();
+  rendreExercices();
+  rendreProteines();
+  rendreSemaine();
 
   // --- Le Coach (panneau) ---
   var panneau = document.getElementById("panneau-coach");
