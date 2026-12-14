@@ -451,19 +451,27 @@
   /* ===== Vue Photo ===== */
   .modes-photo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
   .mode-photo{
-    background:var(--nuit-2);border:2px solid rgba(255,255,255,.14);border-radius:18px;
-    padding:18px 12px;text-align:center;cursor:pointer;font-family:inherit;color:var(--texte);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:128px;
+    position:relative;overflow:hidden;isolation:isolate;
+    background-color:var(--nuit-2);background-size:cover;background-position:center;
+    border:2px solid rgba(255,255,255,.14);border-radius:18px;
+    padding:16px 12px;text-align:center;cursor:pointer;font-family:inherit;color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:172px;
   }
-  .mode-photo .mode-icone{
-    width:52px;height:52px;border-radius:50%;flex:none;
-    background:rgba(206,143,78,.16);color:var(--cuivre-2);
-    display:flex;align-items:center;justify-content:center;
+  .mode-photo::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(8,10,18,.10) 0%,rgba(8,10,18,.45) 52%,rgba(8,10,18,.88) 100%);
   }
-  .mode-photo .mode-icone svg{width:28px;height:28px}
-  .mode-photo b{font-size:1.12rem;line-height:1.2}
-  .mode-photo span.mode-desc{font-size:.86rem;color:var(--doux);line-height:1.3}
-  .mode-photo.actif{border-color:var(--cuivre);background:var(--nuit-3)}
+  .mode-photo.mode-frigo{background-image:url("./assets/frigo.webp")}
+  .mode-photo.mode-assiette{background-image:url("./assets/repas-dejeuner.webp")}
+  .mode-photo b{font-size:1.15rem;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+  .mode-photo span.mode-desc{font-size:.86rem;color:rgba(255,255,255,.9);line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+  .mode-photo.actif{border-color:var(--cuivre)}
+  .mode-photo.actif::after{
+    content:"✓";position:absolute;top:10px;right:10px;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--cuivre);color:var(--nuit-profond);
+    font-size:.95rem;font-weight:700;line-height:26px;text-align:center;
+  }
   .photo-actions{display:grid;gap:10px;margin-top:16px}
   .photo-apercu{display:none;margin-top:18px}
   .photo-apercu.visible{display:block}
@@ -1203,13 +1211,11 @@
         <p class="intro-section">Deux façons de vous simplifier la vie : photographiez votre frigo pour recevoir un menu et des idées de repas, ou votre assiette pour savoir ce qu'elle vous apporte — les protéines d'abord.</p>
 
         <div class="modes-photo" role="group" aria-label="Choisir le mode photo">
-          <button class="mode-photo actif" type="button" data-mode-photo="frigo" aria-pressed="true">
-            <span class="mode-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="9" y1="5.5" x2="9" y2="7.5"/><line x1="9" y1="13" x2="9" y2="16"/></svg></span>
+          <button class="mode-photo mode-frigo actif" type="button" data-mode-photo="frigo" aria-pressed="true">
             <b>Mon frigo</b>
             <span class="mode-desc">Un menu et des idées de repas avec ce que vous avez déjà</span>
           </button>
-          <button class="mode-photo" type="button" data-mode-photo="assiette" aria-pressed="false">
-            <span class="mode-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.5"/></svg></span>
+          <button class="mode-photo mode-assiette" type="button" data-mode-photo="assiette" aria-pressed="false">
             <b>Mon assiette</b>
             <span class="mode-desc">Les protéines et les nutriments de votre plat, au resto ou à la maison</span>
           </button>
