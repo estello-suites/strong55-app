@@ -58,6 +58,15 @@
     flex:none;padding:5px 12px;border:1.5px solid var(--cuivre);border-radius:999px;
     color:var(--or);font-size:.78rem;font-weight:800;letter-spacing:1px;
   }
+  .lang-toggle{
+    flex:none;display:flex;border:1.5px solid var(--cuivre);border-radius:999px;overflow:hidden;
+  }
+  .lang-toggle button{
+    appearance:none;border:0;background:transparent;color:var(--or);
+    font-family:inherit;font-size:.82rem;font-weight:800;letter-spacing:1px;
+    padding:7px 13px;cursor:pointer;min-height:40px;
+  }
+  .lang-toggle button[aria-pressed="true"]{background:var(--cuivre);color:var(--nuit-profond)}
 
   /* ===== Vues ===== */
   .vue{display:none}
@@ -452,7 +461,18 @@
   nav.barre button.bar-photo.actif .bar-photo-rond{background:var(--cuivre-2)}
 
   /* ===== Jauge du jour (en haut, toutes les vues) ===== */
-  .jauge-jour{flex:1 1 100%;margin-top:2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .jauge-jour{
+    flex:none;margin-left:auto;width:46px;height:46px;border-radius:50%;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    background:conic-gradient(#e05d4f 0deg, rgba(255,255,255,.10) 0deg);
+  }
+  .jauge-jour-score{
+    width:36px;height:36px;border-radius:50%;background:var(--nuit-profond);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.74rem;font-weight:800;color:var(--texte);pointer-events:none;
+  }
+  .jauge-jour-carte{margin-bottom:16px}
   .jauge-jour-haut{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .jauge-jour-titre{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--doux)}
   .jauge-jour-mot{font-size:.95rem;font-weight:800}
@@ -663,13 +683,15 @@
 
   <header class="appbar">
     <div class="logo">STRONG <span class="accent">55</span><small>FORT APRÈS 55 ANS</small></div>
+    <div class="lang-toggle" role="group" aria-label="Langue / Language">
+      <button type="button" id="lang-fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
     <button class="btn-menu" id="btn-menu" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="panneau-menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
     </button>
-    <div class="jauge-jour" id="jauge-jour" aria-label="Votre journée en un coup d'œil">
-      <div class="jauge-jour-haut"><span class="jauge-jour-titre">Votre journée</span><span class="jauge-jour-mot" id="jauge-jour-mot">Lancez votre journée · 0 %</span></div>
-      <div class="jauge-jour-piste"><div class="jauge-jour-remplissage" id="jauge-jour-remplissage"></div></div>
-      <p class="jauge-jour-detail" id="jauge-jour-detail">0 g de protéines · 0 exercice fait</p>
+    <div class="jauge-jour" id="jauge-jour" data-vue="vue-repas" data-vue-ancre="jauge-ancre" role="button" tabindex="0" title="Votre journée en un coup d'œil" aria-label="Votre journée en un coup d'œil">
+      <span class="jauge-jour-score" id="jauge-jour-score">0 %</span>
     </div>
   </header>
 
@@ -730,7 +752,7 @@
               <span class="pill pill-cuivre">Le pilier</span>
               <h3>Kit Muscle 55+</h3>
               <p class="pour">Rester fort, stable et autonome.</p>
-              <div class="ligne-prix"><span class="prix-jour">4,30 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 129 $ par mois</span></div>
+              <div class="ligne-prix"><span class="prix-jour">4,30 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 129 $ CA par mois</span></div>
               <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
@@ -741,7 +763,7 @@
               <span class="pill pill-bleu">Pendant et après un GLP-1 (Ozempic)</span>
               <h3>Kit Post-GLP-1 (Ozempic)</h3>
               <p class="pour">Vous perdez du poids — ne perdez pas vos muscles avec.</p>
-              <div class="ligne-prix"><span class="prix-jour">5,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 169 $ par mois</span></div>
+              <div class="ligne-prix"><span class="prix-jour">5,63 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 169 $ CA par mois</span></div>
               <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
@@ -751,7 +773,7 @@
             <div class="kit-corps">
               <h3>Kit Sommeil</h3>
               <p class="pour">S'endormir plus vite. Se réveiller clair.</p>
-              <div class="ligne-prix"><span class="prix-jour">2,13 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 64 $ par mois</span></div>
+              <div class="ligne-prix"><span class="prix-jour">2,13 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 64 $ CA par mois</span></div>
               <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
@@ -761,7 +783,7 @@
             <div class="kit-corps">
               <h3>Kit Articulations</h3>
               <p class="pour">Genoux, hanches, épaules — bouger sans y penser.</p>
-              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ CA par mois</span></div>
               <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
@@ -771,7 +793,7 @@
             <div class="kit-corps">
               <h3>Kit Mémoire</h3>
               <p class="pour">Clarté d'esprit et concentration, au quotidien.</p>
-              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ CA par mois</span></div>
               <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
@@ -781,7 +803,7 @@
             <div class="kit-corps">
               <h3>Kit Hommes 55+</h3>
               <p class="pour">Vigueur, désir et testostérone quand elle est basse — dans le respect de votre corps.</p>
-              <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
+              <div class="ligne-prix"><span class="prix-jour">2,63 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ CA par mois</span></div>
               <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
@@ -791,7 +813,7 @@
             <div class="kit-corps">
               <h3>Kit Immunité et santé cellulaire</h3>
               <p class="pour">Soutient le système immunitaire, surtout l'hiver.</p>
-              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ CA par mois</span></div>
               <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
@@ -801,7 +823,7 @@
             <div class="kit-corps">
               <h3>Kit Récupération 55+</h3>
               <p class="pour">Après l'effort : récupérer pour mieux repartir.</p>
-              <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
+              <div class="ligne-prix"><span class="prix-jour">2,63 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ CA par mois</span></div>
               <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
@@ -859,8 +881,8 @@
               <h3>Kit Muscle 55+</h3>
               <p class="pour">Rester fort, stable et autonome.</p>
               <p class="compo">Créatine 5 g · Protéine whey · Collagène · Vitamine D3</p>
-              <div class="ligne-prix"><span class="prix-jour">4,30 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 129 $ par mois</span></div>
-              <p class="prix-alt">Achat unique : <s>152 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="ligne-prix"><span class="prix-jour">4,30 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 129 $ CA par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>152 $ CA</s> · <b>−15 % en abonnement</b></p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
               <div class="bandeau-cred">
                 <p class="bc-titre">Le saviez-vous?</p>
@@ -880,8 +902,8 @@
               <h3>Kit Post-GLP-1 (Ozempic)</h3>
               <p class="pour">Vous perdez du poids — ne perdez pas vos muscles avec.</p>
               <p class="compo">Protéine whey · Électrolytes · Probiotique · Santé digestive · Multivitamine</p>
-              <div class="ligne-prix"><span class="prix-jour">5,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 169 $ par mois</span></div>
-              <p class="prix-alt">Achat unique : <s>199 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="ligne-prix"><span class="prix-jour">5,63 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 169 $ CA par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>199 $ CA</s> · <b>−15 % en abonnement</b></p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
               <div class="bandeau-cred">
                 <p class="bc-titre">Le saviez-vous?</p>
@@ -900,8 +922,8 @@
               <h3>Kit Sommeil</h3>
               <p class="pour">S'endormir plus vite. Se réveiller clair.</p>
               <p class="compo">Formule sommeil · Magnésium glycinate</p>
-              <div class="ligne-prix"><span class="prix-jour">2,13 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 64 $ par mois</span></div>
-              <p class="prix-alt">Achat unique : <s>75 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="ligne-prix"><span class="prix-jour">2,13 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 64 $ CA par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>75 $ CA</s> · <b>−15 % en abonnement</b></p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
               <div class="bandeau-cred">
                 <p class="bc-titre">Le saviez-vous?</p>
@@ -920,8 +942,8 @@
               <h3>Kit Articulations</h3>
               <p class="pour">Genoux, hanches, épaules — bouger sans y penser.</p>
               <p class="compo">Soutien articulations · Curcuma platine</p>
-              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
-              <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ CA par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>87 $ CA</s> · <b>−15 % en abonnement</b></p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
               <div class="bandeau-cred">
                 <p class="bc-titre">Le saviez-vous?</p>
@@ -940,8 +962,8 @@
               <h3>Kit Mémoire</h3>
               <p class="pour">Clarté d'esprit et concentration, au quotidien.</p>
               <p class="compo">Lion's mane · Oméga-3</p>
-              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
-              <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ CA par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>87 $ CA</s> · <b>−15 % en abonnement</b></p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
               <div class="bandeau-cred">
                 <p class="bc-titre">Le saviez-vous?</p>
@@ -960,8 +982,8 @@
               <h3>Kit Hommes 55+</h3>
               <p class="pour">Vigueur, désir et testostérone quand elle est basse — dans le respect de votre corps.</p>
               <p class="compo">Ashwagandha Plus (KSM-66®) · Men's Vitality (tongkat ali)</p>
-              <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
-              <p class="prix-alt">Achat unique : <s>93 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="ligne-prix"><span class="prix-jour">2,63 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ CA par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>93 $ CA</s> · <b>−15 % en abonnement</b></p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
               <div class="bandeau-cred">
                 <p class="bc-titre">Le saviez-vous?</p>
@@ -980,8 +1002,8 @@
               <h3>Kit Immunité et santé cellulaire</h3>
               <p class="pour">Soutient le système immunitaire, surtout l'hiver.</p>
               <p class="compo">Curcuma · Oméga-3 · Vitamine D3</p>
-              <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
-              <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="ligne-prix"><span class="prix-jour">2,47 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ CA par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>87 $ CA</s> · <b>−15 % en abonnement</b></p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
               <div class="bandeau-cred">
                 <p class="bc-titre">Le saviez-vous?</p>
@@ -1000,8 +1022,8 @@
               <h3>Kit Récupération 55+</h3>
               <p class="pour">Après l'effort : confort musculaire et articulaire, raideurs apaisées — pour mieux repartir le lendemain.</p>
               <p class="compo">Magnésium glycinate · Oméga-3 EPA/DHA · Collagène hydrolysé</p>
-              <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
-              <p class="prix-alt">Achat unique : <s>93 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="ligne-prix"><span class="prix-jour">2,63 $ CA <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ CA par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>93 $ CA</s> · <b>−15 % en abonnement</b></p>
               <p class="note-fine">Le magnésium se prend le soir, pour la détente. Vous prenez un anticoagulant (oméga-3) ou vous avez une maladie rénale (magnésium)? Parlez-en d'abord à votre pharmacien ou à votre médecin.</p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
               <div class="bandeau-cred">
@@ -1048,6 +1070,11 @@
       </div>
 
       <section class="bloc" id="jauge-ancre">
+        <div class="carte jauge-jour-carte">
+          <div class="jauge-jour-haut"><span class="jauge-jour-titre">Votre journée</span><span class="jauge-jour-mot" id="jauge-jour-mot">Lancez votre journée · 0 %</span></div>
+          <div class="jauge-jour-piste"><div class="jauge-jour-remplissage" id="jauge-jour-remplissage"></div></div>
+          <p class="jauge-jour-detail" id="jauge-jour-detail">0 g de protéines · 0 exercice fait</p>
+        </div>
         <div class="carte">
           <label for="poids">Votre poids (kg)</label>
           <input type="number" id="poids" inputmode="decimal" min="40" max="200" placeholder="Ex. : 75">
@@ -1120,7 +1147,7 @@
             <div class="puces">
               <span>Œufs</span><span>Fromage</span><span>Lait</span><span>Poivrons</span><span>Laitue</span><span>Tomates cerises</span><span>Concombres</span><span>Chou-fleur</span><span>Oignons verts</span>
             </div>
-            <p style="margin-top:14px"><b>Recette suggérée :</b> frittata du frigo — œufs, poivrons, fromage et oignons verts. <b style="color:var(--or)">32 g de protéines</b>, ≈ 3,25 $ par personne, 15 minutes.</p>
+            <p style="margin-top:14px"><b>Recette suggérée :</b> frittata du frigo — œufs, poivrons, fromage et oignons verts. <b style="color:var(--or)">32 g de protéines</b>, ≈ 3,25 $ CA par personne, 15 minutes.</p>
           </div>
         </div>
       </section>
@@ -1390,7 +1417,7 @@
           <tbody>
             <tr><th>Créatine</th><td class="s55q-nous">5 g — la dose utile, affichée</td><td class="s55q-eux">1 g, ou cachée dans un mélange</td></tr>
             <tr><th>Mélatonine</th><td class="s55q-nous">1 mg — la basse dose adaptée aux 55+</td><td class="s55q-eux">Jusqu'à 10 mg, sans explication</td></tr>
-            <tr><th>Livraison</th><td class="s55q-nous">Gratuite dès 49 $ — et pour les abonnés</td><td class="s55q-eux">Payante, ou seuils cachés</td></tr>
+            <tr><th>Livraison</th><td class="s55q-nous">Gratuite dès 49 $ CA — et pour les abonnés</td><td class="s55q-eux">Payante, ou seuils cachés</td></tr>
             <tr><th>Kit complet</th><td class="s55q-nous">Protéine + créatine + fibres + électrolytes + multi</td><td class="s55q-eux">Toujours un morceau manquant</td></tr>
             <tr><th>Délai</th><td class="s55q-nous">Affiché noir sur blanc dès le lancement</td><td class="s55q-eux">Presque jamais affiché</td></tr>
           </tbody>
@@ -1403,14 +1430,14 @@
         <div class="s55q-commit">
           <div class="carte"><b>Doses complètes, toujours</b><p>Chaque ingrédient actif est inscrit avec sa dose exacte sur l'étiquette et sur ce site. Zéro « mélange propriétaire ».</p></div>
           <div class="carte"><b>Fabriqué en installations certifiées cGMP</b><p>Nos produits sont fabriqués aux États-Unis, dans des installations certifiées cGMP, avec numéro de lot et date d'expiration sur chaque bouteille.</p></div>
-          <div class="carte"><b>Livraison gratuite dès 49 $</b><p>Dès 49 $ de commande, la livraison est gratuite — et elle l'est en tout temps pour les abonnés. Les seuils sont écrits, jamais cachés.</p></div>
+          <div class="carte"><b>Livraison gratuite dès 49 $ CA</b><p>Dès 49 $ CA de commande, la livraison est gratuite — et elle l'est en tout temps pour les abonnés. Les seuils sont écrits, jamais cachés.</p></div>
           <div class="carte"><b>Délais écrits, pas devinés</b><p>Expédition visée en 24 h, livraison en 2 à 5 jours — écrit noir sur blanc (à confirmer avec le réseau retenu au lancement).</p></div>
           <div class="carte"><b>Une boîte par kit</b><p>Chaque kit est assemblé et expédié d'une seule source : votre kit arrive complet, jamais en pièces détachées.</p></div>
           <div class="carte"><b>Service en français et en anglais</b><p>Au téléphone, par des humains — et un Coach virtuel clairement identifié comme tel, jamais présenté comme un médecin.</p></div>
         </div>
         <div class="s55q-trust">
           <div><b>cGMP</b><span>Installations certifiées, États-Unis</span></div>
-          <div><b>Dès 49 $</b><span>Livraison gratuite</span></div>
+          <div><b>Dès 49 $ CA</b><span>Livraison gratuite</span></div>
           <div><b>0</b><span>Mélange propriétaire à doses cachées</span></div>
           <div><b>FR + EN</b><span>Service bilingue, au téléphone</span></div>
         </div>
@@ -1429,7 +1456,7 @@
       <section class="bloc">
         <p class="kicker">En chiffres</p>
         <h2 class="titre-section">Des ingrédients que <span class="or">des millions de personnes</span> utilisent déjà</h2>
-        <p class="intro-section">76 % de la population mondiale n'atteint pas les apports recommandés en oméga-3, un nutriment clé pour se maintenir en pleine forme physique et cérébrale. Ces produits sont consommés par plus de 200 millions d'utilisateurs quotidiens. Nous vous avons créé des kits pour optimiser vos résultats et atteindre vos objectifs.</p>
+        <p class="intro-section">Ces produits sont consommés par plus de 200 millions de personnes chaque jour. Pourtant, près de 3 utilisateurs de suppléments sur 4 choisissent leurs produits sans l'avis d'un professionnel — et la plupart en prennent plusieurs par jour, sans savoir s'ils travaillent bien ensemble. Nous vous avons créé des kits pour optimiser vos résultats et atteindre vos objectifs.</p>
 
         <div class="chiffres-grille">
           <div class="carte">
@@ -1450,7 +1477,7 @@
           </div>
         </div>
 
-        <p class="note-fine" style="margin-top:18px">Sources : sondage CRN/Ipsos 2024 (utilisation des suppléments et du magnésium); analyses du marché mondial de la créatine, 2025; Nutrition Research Reviews, 2025 (apports mondiaux en oméga-3).</p>
+        <p class="note-fine" style="margin-top:18px">Sources : sondage CRN/Ipsos 2024 (utilisation des suppléments et du magnésium); analyses du marché mondial de la créatine, 2025; Nutrition Research Reviews, 2025 (apports mondiaux en oméga-3); NHANES 2011–2018 (revue Nutrients, 2024).</p>
 
         <div class="carte">
           <p style="margin-top:0">Vous avez essayé un kit Strong 55? Votre expérience compte — les avis de nos clients apparaîtront ici dès qu'ils nous les enverront, sans rien d'inventé.</p>
@@ -1524,6 +1551,956 @@
 </nav>
 
 <script>
+/* ============ Langue FR / EN (v18) ============
+   Le contenu est rédigé en français; ce bloc traduit l'affichage en anglais
+   à partir du dictionnaire ci-dessous. Le choix est gardé sur l'appareil
+   (localStorage « s55_lang ») et appliqué dès le chargement.
+   Devises : FR = montants suivis de « $ CA », EN = mêmes montants en « US$ »
+   (aucun taux de change appliqué). */
+var S55_LANG = "fr";
+try { var s55L = localStorage.getItem("s55_lang"); if (s55L === "en" || s55L === "fr") S55_LANG = s55L; } catch (e) {}
+var S55_DICT = {
+ "Qualité & normes": "Quality & standards",
+ ", votre agent virtuel. Je connais chaque kit en détail — composition, doses, comment le prendre, délais réalistes — et ce que les études disent sur le muscle après 55 ans, les GLP-1 (Ozempic), le sommeil, les articulations, la mémoire, la testostérone, la récupération après l'effort et l'immunité.": ", your virtual agent. I know every kit in detail — ingredients, doses, how to take it, realistic timelines — and what studies say about muscle after 55, GLP-1 (Ozempic), sleep, joints, memory, testosterone, post-exercise recovery and immunity.",
+ ". Le Kit Récupération 55+ réunit le magnésium glycinate, l'oméga-3 et le collagène — pour le confort musculaire et articulaire, et des raideurs apaisées.": ". The Recovery 55+ Kit combines magnesium glycinate, omega-3 and collagen — for muscle and joint comfort, and eased stiffness.",
+ "/ jour": "/ day",
+ "0 % de l'objectif": "0% of goal",
+ "0 g de protéines · 0 exercice fait": "0 g of protein · 0 exercises done",
+ "1 adulte sur 6 de 45 ans et plus remarque un déclin de sa mémoire ou de sa concentration.": "1 in 6 adults aged 45 and over notices a decline in memory or concentration.",
+ "152 $ CA": "US$152",
+ "199 $ CA": "US$199",
+ "2,13 $ CA": "US$2.13",
+ "2,47 $ CA": "US$2.47",
+ "2,63 $ CA": "US$2.63",
+ "4,30 $ CA": "US$4.30",
+ "5,63 $ CA": "US$5.63",
+ "55 ans.": "55.",
+ "75 $ CA": "US$75",
+ "87 $ CA": "US$87",
+ "93 $ CA": "US$93",
+ "Accueil": "Home",
+ "Achat unique :": "One-time purchase:",
+ "Actif": "Active",
+ "Ajouter": "Add",
+ "Améliorez votre condition physique, votre esprit et votre sommeil": "Improve your fitness, your mind and your sleep",
+ "Analyse en cours…": "Analyzing…",
+ "Analyser ma photo": "Analyze my photo",
+ "Apprendre": "Learn",
+ "Bonjour! Je suis le": "Hello! I am the",
+ "Boutique": "Shop",
+ "Choisir ce kit": "Choose this kit",
+ "Choisir une photo existante": "Choose an existing photo",
+ "Choisissez votre": "Choose your",
+ "Coach Strong 55": "Strong 55 Coach",
+ "Corrigez": "Correct",
+ "Des produits naturels et une application pensée pour vous : des kits sur mesure et un compagnon du quotidien pour vous simplifier la vie et vous garder en santé — et profiter des prochaines années pour vivre vos plus beaux moments.": "Natural products and an app designed for you: tailored kits and an everyday companion to simplify your life and keep you healthy — so you can enjoy the coming years and live your best moments.",
+ "Des questions? Écrivez à": "Questions? Write to",
+ "Exercices": "Exercises",
+ "FORT APRÈS 55 ANS": "STRONG AFTER 55",
+ "Fermer": "Close",
+ "Fort après": "Strong after",
+ "Fort après 55 ans. Des doses complètes, des délais écrits, rien de caché.": "Strong after 55. Full doses, written timelines, nothing hidden.",
+ "Je suis un assistant virtuel, pas un médecin : aucun diagnostic, aucun conseil sur vos médicaments. Pour le médical, votre médecin et votre pharmacien restent la référence.": "I am a virtual assistant, not a doctor: no diagnosis, no advice about your medications. For medical matters, your doctor and pharmacist remain the reference.",
+ "Kit Récupération 55+": "Recovery 55+ Kit",
+ "La Jauge": "The Gauge",
+ "La boutique": "The shop",
+ "La plateforme des 55 ans et plus": "The platform for people 55 and over",
+ "Lancez votre journée · 0 %": "Start your day · 0%",
+ "Le Coach complet arrive avec le lancement de la boutique. D'ici là, écrivez-nous à": "The full Coach arrives with the shop launch. Until then, write to us at",
+ "Le parcours": "How it works",
+ "Le pilier": "The cornerstone",
+ "Les kits santé": "The health kits",
+ "Les kits — tout de suite": "The kits — right away",
+ "Mes repas": "My meals",
+ "Mesurez où vous en êtes : vos protéines avec la Jauge, vos manques avec nos tests à domicile — et posez vos questions au Coach, toujours en bas à droite.": "Measure where you stand: your protein with the Gauge, your gaps with our at-home tests — and ask the Coach your questions, always at the bottom right.",
+ "Nos 8 kits, et chaque produit. Chaque kit arrive en une seule boîte, un seul envoi. L'abonnement fait économiser 15 % sur l'achat unique — pause ou annulation en tout temps, sans engagement.": "Our 8 kits, and every product. Each kit arrives in a single box, a single shipment. The subscription saves 15% over the one-time purchase — pause or cancel anytime, no commitment.",
+ "Nous joindre": "Contact us",
+ "Nouveau : le": "New: the",
+ "On regarde votre photo de près.": "We're taking a close look at your photo.",
+ "Photo": "Photo",
+ "Recevez exactement ce qu'il vous faut : le bon kit, les bons produits, des repas qui atteignent votre cible de protéines.": "Get exactly what you need: the right kit, the right products, meals that hit your protein target.",
+ "Remesurez, ajustez, restez fort — on vous accompagne chaque mois.": "Re-measure, adjust, stay strong — we support you every month.",
+ "Strong 55 — Fort après 55 ans": "Strong 55 — Strong After 55",
+ "Suivez": "Track",
+ "Suivre.": "Track.",
+ "Version TEST :": "TEST version:",
+ "Version de test. Les suppléments ne sont pas des médicaments et ne diagnostiquent, ne traitent ni ne guérissent aucune maladie. Les repères de la Jauge sont éducatifs et généraux.": "Test version. Supplements are not medications and do not diagnose, treat or cure any disease. The Gauge benchmarks are educational and general.",
+ "Voir ce kit": "See this kit",
+ "Voir les kits →": "See the kits →",
+ "Voir. Corriger.": "See. Correct.",
+ "Votre journée": "Your day",
+ "Vous êtes ici": "You are here",
+ "Voyez": "See",
+ "en abonnement de 129 $ CA par mois": "on a US$129/month subscription",
+ "en abonnement de 169 $ CA par mois": "on a US$169/month subscription",
+ "en abonnement de 64 $ CA par mois": "on a US$64/month subscription",
+ "en abonnement de 74 $ CA par mois": "on a US$74/month subscription",
+ "en abonnement de 79 $ CA par mois": "on a US$79/month subscription",
+ "la boutique est en préparation — le bouton « Choisir ce kit » mène pour l'instant à sa page de mot de passe.": "the shop is being prepared — the “Choose this kit” button leads to its password page for now.",
+ "la boutique est en préparation. Les boutons vers la boutique mènent pour l'instant à sa page de mot de passe — tout le reste de l'application se teste ici même.": "the shop is being prepared. The shop buttons lead to its password page for now — everything else in the app can be tested right here.",
+ "point de départ": "starting point",
+ "Étape 1": "Step 1",
+ "Étape 2": "Step 2",
+ "Étape 3": "Step 3",
+ "— pour moins que le prix d'un café par jour.": "— for less than the price of a coffee a day.",
+ "−15 % en abonnement": "−15% with a subscription",
+ "● En ligne": "● Online",
+ ", chacune avec sa photo et son coût.": ", each with its photo and cost.",
+ ". Touchez « Une autre idée » pour changer un repas — il y en a": ". Tap “Another idea” to change a meal — there are",
+ "22 % des 50 à 64 ans prennent un médicament GLP-1 (comme Ozempic) — c'est le groupe d'âge qui en prend le plus.": "22% of 50- to 64-year-olds take a GLP-1 medication (such as Ozempic) — it's the age group that takes the most.",
+ "32 g de protéines": "32 g of protein",
+ "59 % des femmes de 65 à 79 ans — et 40 % des hommes — ont de la difficulté à s'endormir ou à rester endormis.": "59% of women aged 65 to 79 — and 40% of men — have trouble falling asleep or staying asleep.",
+ "6 différentes par moment de la journée": "6 different ones for each time of day",
+ "71 % des aînés n'atteignent pas l'apport en protéines recommandé pour protéger leurs muscles.": "71% of seniors don't reach the recommended protein intake to protect their muscles.",
+ "Après 40 ans, la testostérone biodisponible baisse de 2 à 3 % par année.": "After 40, bioavailable testosterone drops by 2 to 3% per year.",
+ "Après l'effort : confort musculaire et articulaire, raideurs apaisées — pour mieux repartir le lendemain.": "After exercise: muscle and joint comfort, eased stiffness — to get going again the next day.",
+ "Après l'effort : récupérer pour mieux repartir.": "After exercise: recover to come back stronger.",
+ "Arrêtez d'acheter des suppléments qui ne travaillent pas ensemble.": "Stop buying supplements that don't work together.",
+ "Ashwagandha Plus (KSM-66®) · Men's Vitality (tongkat ali)": "Ashwagandha Plus (KSM-66®) · Men's Vitality (tongkat ali)",
+ "Ashwagandha et nutriments essentiels pour soutenir votre énergie, votre vitalité et votre équilibre hormonal naturel.": "Ashwagandha and essential nutrients to support your energy, vitality and natural hormone balance.",
+ "Calculer ma cible": "Calculate my target",
+ "Calculés pour vous :": "Calculated for you:",
+ "Ce que ça change pour vous :": "What it changes for you:",
+ "Chou-fleur": "Cauliflower",
+ "Cible du jour, selon votre Jauge :": "Daily target, from your Gauge:",
+ "Clarté d'esprit et concentration, au quotidien.": "Mental clarity and focus, every day.",
+ "Concombres": "Cucumbers",
+ "Copier la liste": "Copy the list",
+ "Copier mon résultat": "Copy my result",
+ "Créatine 5 g · Protéine whey · Collagène · Vitamine D3": "Creatine 5 g · Whey protein · Collagen · Vitamin D3",
+ "Curcuma et soutien articulaire au quotidien, pour garder vos articulations souples et rester actif.": "Turmeric and daily joint support, to keep your joints flexible and stay active.",
+ "Curcuma · Oméga-3 · Vitamine D3": "Turmeric · Omega-3 · Vitamin D3",
+ "Des nutriments choisis pour soutenir votre mémoire, votre concentration et votre clarté d'esprit.": "Nutrients chosen to support your memory, concentration and mental clarity.",
+ "Entrez votre poids et touchez « Calculer ma cible » : votre cible s'affiche ici.": "Enter your weight and tap “Calculate my target”: your target appears here.",
+ "Exemple — repéré dans ce frigo": "Example — spotted in this fridge",
+ "Formule sommeil · Magnésium glycinate": "Sleep formula · Magnesium glycinate",
+ "Fromage": "Cheese",
+ "Genoux, hanches, épaules — bouger sans y penser.": "Knees, hips, shoulders — move without thinking about it.",
+ "Kit Articulations": "Joints Kit",
+ "Kit Hommes": "Men's Kit",
+ "Kit Hommes 55+": "Men's 55+ Kit",
+ "Kit Immunité": "Immunity Kit",
+ "Kit Immunité et santé cellulaire": "Immunity & Cellular Health Kit",
+ "Kit Muscle 55+": "Muscle 55+ Kit",
+ "Kit Mémoire": "Memory Kit",
+ "Kit Post-GLP-1 (Ozempic)": "Post-GLP-1 (Ozempic) Kit",
+ "Kit Récupération": "Recovery Kit",
+ "Kit Sommeil": "Sleep Kit",
+ "L'arthrose touche 65 % des personnes de plus de 65 ans.": "Osteoarthritis affects 65% of people over 65.",
+ "La Jauge Strong 55": "The Strong 55 Gauge",
+ "La journée,": "The day,",
+ "La liste d'épicerie automatique :": "The automatic grocery list:",
+ "La photo du frigo passe par l'application": "The fridge photo goes through the app",
+ "La recette, étape par étape": "The recipe, step by step",
+ "Lait": "Milk",
+ "Laitue": "Lettuce",
+ "Le magnésium se prend le soir, pour la détente. Vous prenez un anticoagulant (oméga-3) ou vous avez une maladie rénale (magnésium)? Parlez-en d'abord à votre pharmacien ou à votre médecin.": "Magnesium is taken in the evening, for relaxation. Do you take a blood thinner (omega-3) or have kidney disease (magnesium)? Talk to your pharmacist or doctor first.",
+ "Le saviez-vous?": "Did you know?",
+ "Les grammes, en gros :": "The grams, in big print:",
+ "Lion's mane · Oméga-3": "Lion's mane · Omega-3",
+ "Liste d'épicerie — pour ce repas seulement": "Grocery list — for this meal only",
+ "Liste d'épicerie — pour la journée": "Grocery list — for the day",
+ "Ma liste d'épicerie": "My grocery list",
+ "Ma portion Strong 55 du jour (≈ 25 g) — touchez quand c'est pris": "My Strong 55 serving for today (≈ 25 g) — tap when taken",
+ "Magnésium glycinate · Oméga-3 EPA/DHA · Collagène hydrolysé": "Magnesium glycinate · Omega-3 EPA/DHA · Hydrolyzed collagen",
+ "Magnésium, oméga-3 et collagène pour soutenir vos muscles et vos articulations après l'effort — et mieux repartir le lendemain.": "Magnesium, omega-3 and collagen to support your muscles and joints after exercise — and get going again the next day.",
+ "Manger assez de protéines,": "Eat enough protein,",
+ "Notre rituel du soir vous aide à vous détendre et à retrouver un sommeil plus réparateur, nuit après nuit.": "Our evening ritual helps you unwind and regain more restorative sleep, night after night.",
+ "Nouvel outil": "New tool",
+ "Oignons verts": "Green onions",
+ "Passez directement à l'abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.": "Go straight to a subscription to our monthly kits: ingredients chosen to work in synergy.",
+ "Pendant et après le traitement : quand on mange moins, chaque bouchée compte — le kit soutient votre masse musculaire et vos apports pendant le traitement, et vous aide à garder vos résultats après.": "During and after treatment: when you eat less, every bite counts — the kit supports your muscle mass and nutrient intake during treatment, and helps you keep your results afterwards.",
+ "Pendant et après un GLP-1 (Ozempic)": "During and after a GLP-1 (Ozempic)",
+ "Photo de mon": "A photo of my",
+ "Photographiez l'intérieur de votre frigidaire : l'outil repère ce que vous avez déjà et vous propose une recette pour atteindre votre cible de protéines — avec ce qu'il y a chez vous, plus un item ou deux s'il en manque.": "Photograph the inside of your fridge: the tool spots what you already have and suggests a recipe to reach your protein target — using what's at home, plus an item or two if something is missing.",
+ "Plus de 40 millions de personnes prennent du magnésium aux États-Unis.": "More than 40 million people take magnesium in the United States.",
+ "Poivrons": "Peppers",
+ "Protéger mes muscles — 1,2 g par kg": "Protect my muscles — 1.2 g per kg",
+ "Protéine whey · Électrolytes · Probiotique · Santé digestive · Multivitamine": "Whey protein · Electrolytes · Probiotic · Digestive health · Multivitamin",
+ "Près de 3 adultes sur 4 n'atteignent pas le niveau de vitamine D jugé adéquat.": "Nearly 3 in 4 adults don't reach the level of vitamin D considered adequate.",
+ "Quantités pour 1 personne. Doublez-les si vous cuisinez pour deux.": "Quantities for 1 person. Double them if you're cooking for two.",
+ "Rebâtir ma force — 1,6 g par kg": "Rebuild my strength — 1.6 g per kg",
+ "Recette suggérée :": "Suggested recipe:",
+ "Repère éducatif général, basé sur les fourchettes couramment recommandées aux adultes de 55 ans et plus actifs (1,0 à 1,6 g par kg de poids corporel selon l'objectif). Ce n'est pas un avis médical : en cas de maladie rénale ou de condition particulière, parlez-en à votre médecin.": "General educational benchmark, based on the ranges commonly recommended for active adults 55 and over (1.0 to 1.6 g per kg of body weight depending on the goal). This is not medical advice: if you have kidney disease or a particular condition, talk to your doctor.",
+ "Rester en forme — 1,0 g par kg": "Stay in shape — 1.0 g per kg",
+ "Rester fort, stable et autonome.": "Stay strong, steady and independent.",
+ "S'endormir plus vite. Se réveiller clair.": "Fall asleep faster. Wake up clear.",
+ "Source : CDC, 2023.": "Source: CDC, 2023.",
+ "Source : CRN, 2024.": "Source: CRN, 2024.",
+ "Source : Inserm.": "Source: Inserm.",
+ "Source : Massachusetts Male Aging Study.": "Source: Massachusetts Male Aging Study.",
+ "Source : Statistique Canada.": "Source: Statistics Canada.",
+ "Source : méta-analyse PROMISS, Journal of Cachexia, Sarcopenia and Muscle, 2020.": "Source: PROMISS meta-analysis, Journal of Cachexia, Sarcopenia and Muscle, 2020.",
+ "Source : sondage KFF, 2025.": "Source: KFF survey, 2025.",
+ "Source : étude Esteban, Santé publique France.": "Source: Esteban study, Santé publique France.",
+ "Soutien articulations · Curcuma platine": "Joint support · Platinum turmeric",
+ "Soutient le système immunitaire, surtout l'hiver.": "Supports the immune system, especially in winter.",
+ "Tomates cerises": "Cherry tomatoes",
+ "Touchez la photo d'un repas — ou le bouton orange « Obtenez la liste d'épicerie et la recette » — pour ouvrir sa recette et sa liste d'épicerie à lui.": "Tap a meal's photo — or the orange “Get the grocery list and recipe” button — to open its own recipe and grocery list.",
+ "Un repas vous laisse loin de votre cible? Une portion de protéine Strong 55 apporte": "Does a meal leave you far from your target? A serving of Strong 55 protein provides",
+ "Une portion simple par jour vous apporte vos protéines et votre créatine — exactement ce qu'il faut pour soutenir votre masse musculaire et votre force.": "One simple serving a day gives you your protein and creatine — exactly what you need to support your muscle mass and strength.",
+ "Vigueur, désir et testostérone quand elle est basse — dans le respect de votre corps.": "Vigor, desire and testosterone when it's low — with respect for your body.",
+ "Vitamine D3 et nutriments de défense pour soutenir votre système immunitaire à longueur d'année.": "Vitamin D3 and defence nutrients to support your immune system all year long.",
+ "Voir les kits santé": "See the health kits",
+ "Vos protéines,": "Your protein,",
+ "Votre cible de la Jauge devient une journée de repas simples et savoureux.": "Your Gauge target becomes a day of simple, tasty meals.",
+ "Votre objectif": "Your goal",
+ "Votre plan de journée": "Your day plan",
+ "Votre poids (kg)": "Your weight (kg)",
+ "Votre poids, votre objectif — votre cible du jour s'affiche immédiatement.": "Your weight, your goal — your daily target shows up right away.",
+ "Vous perdez du poids — ne perdez pas vos muscles avec.": "You're losing weight — don't lose your muscles along with it.",
+ "apportés par 1 portion de protéine Strong 55, comptés dans votre cible": "provided by 1 serving of Strong 55 protein, counted in your target",
+ "apportés par votre portion Strong 55; vos repas (3 repas et une collation) fournissent le reste, soit": "come from your Strong 55 serving; your meals (3 meals and a snack) provide the rest, i.e.",
+ "chaque journée est bâtie selon votre cible de protéines.": "each day is built around your protein target.",
+ "de protéines": "of protein",
+ "de protéines — dont": "of protein — of which",
+ "en un coup d'œil": "at a glance",
+ "frigo": "fridge",
+ "frittata du frigo — œufs, poivrons, fromage et oignons verts.": "fridge frittata — eggs, peppers, cheese and green onions.",
+ "g de protéines / jour": "g of protein / day",
+ "installée sur votre téléphone : c'est une des bonnes raisons de l'installer.": "installed on your phone: it's one of the good reasons to install it.",
+ "les protéines de chaque repas, affichées repas par repas.": "the protein in each meal, shown meal by meal.",
+ "par personne (estimé)": "per person (estimated)",
+ "par repas, dans vos repas (× 3) — en plus de votre portion Strong 55": "per meal, in your meals (× 3) — on top of your Strong 55 serving",
+ "repas par repas": "meal by meal",
+ "restants à trouver dans vos repas": "still to find in your meals",
+ "sans y penser": "without thinking about it",
+ "un toucher, et tout ce qu'il faut acheter est listé.": "one tap, and everything you need to buy is listed.",
+ "Œufs": "Eggs",
+ "— le complément qui comble l'écart.": "— the top-up that closes the gap.",
+ "+40 millions": "+40 million",
+ ", tous les jours. Plusieurs marques en mettent 1 g dans un « mélange propriétaire » — insuffisant, et impossible à vérifier. Chez Strong 55, la dose est écrite en gros.": ", every day. Several brands put 1 g of it in a “proprietary blend” — insufficient, and impossible to verify. At Strong 55, the dose is written in big print.",
+ "1 g, ou cachée dans un mélange": "1 g, or hidden in a blend",
+ "1 mg de mélatonine aide l'endormissement; les formules à 10 mg n'améliorent pas le sommeil et laissent plus de somnolence le lendemain. C'est pour ça que notre formule est à 1 mg.": "1 mg of melatonin helps you fall asleep; 10 mg formulas don't improve sleep and leave more drowsiness the next day. That's why our formula is 1 mg.",
+ "1 mg — la basse dose adaptée aux 55+": "1 mg — the low dose suited to 55+",
+ "30 à 40 millions": "30 to 40 million",
+ "5 g — la dose utile, affichée": "5 g — the useful dose, displayed",
+ "55 à 64 ans": "55 to 64 years old",
+ "65 à 74 ans": "65 to 74 years old",
+ "75 %": "75%",
+ "75 ans et plus": "75 and over",
+ "76 %": "76%",
+ "Affiché noir sur blanc dès le lancement": "Written in black and white from launch",
+ "Après l'effort, vos muscles et vos articulations ont besoin de": "After exercise, your muscles and joints need to",
+ "Au téléphone, par des humains — et un Coach virtuel clairement identifié comme tel, jamais présenté comme un médecin.": "By phone, by humans — and a virtual Coach clearly identified as such, never presented as a doctor.",
+ "Aujourd'hui, pour vous": "Today, for you",
+ "Autre quantité (g)": "Other amount (g)",
+ "Avancé": "Advanced",
+ "Basse dose gagne :": "Low dose wins:",
+ "Basse dose plutôt que forte dose — et la routine qui change tout.": "Low dose rather than high dose — and the routine that changes everything.",
+ "Bouger,": "Move,",
+ "Ce que c'est, la vraie dose (5 g), et les mythes à oublier.": "What it is, the real dose (5 g), and the myths to forget.",
+ "Ce que ce n'est pas : un avis sur votre médicament. La décision de le prendre, de l'ajuster ou de l'arrêter appartient à vous et votre médecin.": "What this is not: an opinion about your medication. The decision to take it, adjust it or stop it belongs to you and your doctor.",
+ "Ces produits sont consommés par plus de 200 millions de personnes chaque jour. Pourtant, près de 3 utilisateurs de suppléments sur 4 choisissent leurs produits sans l'avis d'un professionnel — et la plupart en prennent plusieurs par jour, sans savoir s'ils travaillent bien ensemble. Nous vous avons créé des kits pour optimiser vos résultats et atteindre vos objectifs.": "These products are used by more than 200 million people every day. Yet nearly 3 in 4 supplement users choose their products without a professional's advice — and most take several a day, without knowing whether they work well together. We created these kits to optimize your results and help you reach your goals.",
+ "Chaque exercice coché et chaque protéine ajoutée s'inscrivent ici, jour après jour.": "Every exercise checked and every protein added shows up here, day after day.",
+ "Chaque ingrédient actif est inscrit avec sa dose exacte sur l'étiquette et sur ce site. Zéro « mélange propriétaire ».": "Every active ingredient is listed with its exact dose on the label and on this site. Zero “proprietary blends”.",
+ "Chaque kit est assemblé et expédié d'une seule source : votre kit arrive complet, jamais en pièces détachées.": "Each kit is assembled and shipped from a single source: your kit arrives complete, never in separate pieces.",
+ "Chez Strong 55, chaque dose est": "At Strong 55, every dose is",
+ "Commencez doucement, à votre rythme, et arrêtez dès qu'un mouvement fait mal — la douleur n'est jamais un passage obligé. Gardez une chaise stable ou un comptoir à portée de main pour les exercices d'équilibre, et ne retenez jamais votre souffle pendant un effort. Si vous avez une condition particulière (cœur, tension artérielle, articulation remplacée, étourdissements), parlez à votre médecin avant de commencer. Ces exercices sont des suggestions générales de mise en forme, pas un programme médical.": "Start gently, at your pace, and stop as soon as a movement hurts — pain is never a required step. Keep a stable chair or counter within reach for balance exercises, and never hold your breath during effort. If you have a particular condition (heart, blood pressure, replaced joint, dizziness), talk to your doctor before starting. These exercises are general fitness suggestions, not a medical program.",
+ "Comment on tient": "How we keep",
+ "Comprendre avant": "Understand before",
+ "Consommées aujourd'hui": "Consumed today",
+ "Créatine": "Creatine",
+ "Des exercices doux et sécuritaires, choisis selon votre âge et votre niveau. Touchez « Fait ✓ » quand vous terminez un exercice : votre journée et votre semaine se remplissent toutes seules.": "Gentle, safe exercises, chosen for your age and level. Tap “Done ✓” when you finish an exercise: your day and your week fill up on their own.",
+ "Des ingrédients que": "Ingredients that",
+ "Deux façons de vous simplifier la vie : photographiez votre frigo pour recevoir un menu et des idées de repas, ou votre assiette pour savoir ce qu'elle vous apporte — les protéines d'abord.": "Two ways to simplify your life: photograph your fridge to get a menu and meal ideas, or your plate to know what it gives you — protein first.",
+ "Deux à trois séances de résistance par semaine, charge progressive, articulations protégées. Aucun saut, aucun exercice au sol obligatoire — tout se fait debout ou assis, avec une chaise comme appui.": "Two to three resistance sessions a week, progressive load, protected joints. No jumping, no mandatory floor exercises — everything is done standing or seated, with a chair for support.",
+ "Doses complètes, toujours": "Full doses, always",
+ "Dès 49 $ CA de commande, la livraison est gratuite — et elle l'est en tout temps pour les abonnés. Les seuils sont écrits, jamais cachés.": "On orders over US$49, shipping is free — and it always is for subscribers. The thresholds are written out, never hidden.",
+ "Débutant": "Beginner",
+ "Découvrir les kits santé": "Discover the health kits",
+ "Délai": "Timeline",
+ "Délais écrits, pas devinés": "Written timelines, not guesses",
+ "Déplacez le curseur jusqu'à votre poids : votre objectif se recalcule en direct, comme sur la Jauge Strong 55.": "Move the slider to your weight: your goal recalculates live, just like on the Strong 55 Gauge.",
+ "En chiffres": "By the numbers",
+ "Entraînement 55+": "Training 55+",
+ "Expédition visée en 24 h, livraison en 2 à 5 jours — écrit noir sur blanc (à confirmer avec le réseau retenu au lancement).": "Target shipping within 24 h, delivery in 2 to 5 days — written in black and white (to be confirmed with the network chosen at launch).",
+ "Fabriqué en installations certifiées cGMP": "Made in cGMP-certified facilities",
+ "Faites votre premier exercice pour voir votre semaine prendre forme.": "Do your first exercise to see your week take shape.",
+ "GLP-1 (Ozempic)": "GLP-1 (Ozempic)",
+ "Gratuite dès 49 $ CA — et pour les abonnés": "Free over US$49 — and always for subscribers",
+ "Guide gratuit : « Protéger vos muscles pendant un GLP-1 (Ozempic) »": "Free guide: “Protecting your muscles during a GLP-1 (Ozempic)”",
+ "Installations certifiées, États-Unis": "Certified facilities, United States",
+ "Jusqu'à 10 mg, sans explication": "Up to 10 mg, with no explanation",
+ "Kit complet": "Complete kit",
+ "La créatine après 55 ans, expliquée simplement": "Creatine after 55, explained simply",
+ "La créatine est une substance que votre corps fabrique déjà et qu'on trouve dans la viande et le poisson. En supplément, c'est l'un des produits les plus étudiés au monde — y compris, et surtout, chez les adultes de 55 ans et plus qui s'entraînent en résistance.": "Creatine is a substance your body already makes and that's found in meat and fish. As a supplement, it's one of the most studied products in the world — including, and especially, in adults 55 and over who do resistance training.",
+ "La créatine, 5 g par jour": "Creatine, 5 g a day",
+ "La prudence :": "Caution:",
+ "La routine bat tout :": "Routine beats everything:",
+ "La résistance, 2 à 3 fois par semaine": "Resistance, 2 to 3 times a week",
+ "La science en langage clair, et le programme d'entraînement qui va avec. Touchez un article pour le lire au complet.": "Science in plain language, and the training program that goes with it. Tap an article to read it in full.",
+ "La vraie dose : 5 g par jour": "The real dose: 5 g a day",
+ "Laisser un avis": "Leave a review",
+ "Le délai :": "The timeline:",
+ "Le magnésium": "Magnesium",
+ "Le mouvement fait l'autre.": "Movement does the other half.",
+ "Le produit fait la moitié.": "The product does half.",
+ "Le protocole des 7 premiers jours, par courriel. Aucun achat requis.": "The first-7-days protocol, by email. No purchase required.",
+ "Le signal d'alarme :": "The warning sign:",
+ "Le sommeil change avec l'âge : il devient plus léger, plus fragmenté. La tentation est forte de prendre « quelque chose de fort » — mais pour la mélatonine, plus fort ne veut pas dire mieux.": "Sleep changes with age: it becomes lighter, more fragmented. The temptation to take “something strong” is real — but for melatonin, stronger doesn't mean better.",
+ "Les mythes :": "The myths:",
+ "Les médicaments GLP-1 (comme Ozempic) font perdre du poids en réduisant l'appétit. Mais le corps ne choisit pas que du gras : dans les grandes études,": "GLP-1 medications (such as Ozempic) cause weight loss by reducing appetite. But the body doesn't only choose fat: in the large studies,",
+ "Les protéines et les nutriments de votre plat, au resto ou à la maison": "The protein and nutrients in your dish, at the restaurant or at home",
+ "Les protéines, en quantité suffisante": "Protein, in sufficient quantity",
+ "Les trois leviers documentés :": "The three documented levers:",
+ "Lire l'article →": "Read the article →",
+ "Livraison": "Shipping",
+ "Livraison gratuite": "Free shipping",
+ "Livraison gratuite dès 49 $ CA": "Free shipping over US$49",
+ "Lundi — Force": "Monday — Strength",
+ "Marche talon-pointe, appuis unipodaux, transferts assis-debout": "Heel-to-toe walking, single-leg stands, sit-to-stand transfers",
+ "Marques typiques de GLP-1 (Ozempic)": "Typical GLP-1 (Ozempic) brands",
+ "Mercredi — Équilibre": "Wednesday — Balance",
+ "Mieux dormir après 55 ans : ce qui marche vraiment": "Sleeping better after 55: what really works",
+ "Mon assiette": "My plate",
+ "Mon frigo": "My fridge",
+ "Mélange propriétaire à doses cachées": "Proprietary blends with hidden doses",
+ "Mélatonine": "Melatonin",
+ "Même séance que lundi, un cran plus lourd": "Same session as Monday, one notch heavier",
+ "Nos engagements": "Our commitments",
+ "Nos produits sont fabriqués aux États-Unis, dans des installations certifiées cGMP, avec numéro de lot et date d'expiration sur chaque bouteille.": "Our products are made in the United States, in cGMP-certified facilities, with a lot number and expiry date on every bottle.",
+ "Notre promesse tient en une phrase : si une dose compte, elle est sur l'étiquette, en gros. Voici comment on la tient — et comment on se compare.": "Our promise in one sentence: if a dose matters, it's on the label, in big print. Here's how we keep it — and how we compare.",
+ "Notre qualité": "Our quality",
+ "Outil photo": "Photo tool",
+ "Ouvrez la porte, prenez une photo nette de l'intérieur : l'outil repère vos aliments et vous propose un menu et des idées de repas adaptés à votre cible de protéines — avec ce que vous avez déjà chez vous.": "Open the door and take a clear photo of the inside: the tool spots your foods and suggests a menu and meal ideas matched to your protein target — using what you already have at home.",
+ "Pas encore client? Découvrez les kits santé et leurs doses, affichées en gros.": "Not a customer yet? Discover the health kits and their doses, displayed in big print.",
+ "Passez de la lecture à l'action :": "Move from reading to action:",
+ "Payante, ou seuils cachés": "Paid, or hidden thresholds",
+ "Photographiez votre frigo": "Photograph your fridge",
+ "Pourquoi on perd du muscle sur un GLP-1 (Ozempic) — et les 3 leviers pour l'éviter": "Why you lose muscle on a GLP-1 (Ozempic) — and the 3 levers to avoid it",
+ "Prendre une photo": "Take a photo",
+ "Presque jamais affiché": "Almost never displayed",
+ "Protéine + créatine + fibres + électrolytes + multi": "Protein + creatine + fibre + electrolytes + multi",
+ "Protéines par jour — les 7 derniers jours. En vert : objectif atteint.": "Protein per day — the last 7 days. In green: goal reached.",
+ "Protéines, créatine et résistance : ce que les études montrent.": "Protein, creatine and resistance: what the studies show.",
+ "Recevoir le guide": "Get the guide",
+ "Remettre le compteur du jour à zéro": "Reset today's counter to zero",
+ "Reprendre la photo": "Retake the photo",
+ "Repère indicatif seulement : le groupe d'experts PROT-AGE recommande de 1,0 à 1,2 g de protéines par kg de poids corporel par jour pour les adultes de 55 ans et plus en santé — votre objectif utilise 1,2 g/kg. Ce n'est pas un avis médical : en cas de maladie rénale ou de condition particulière, parlez-en à votre médecin.": "Indicative benchmark only: the PROT-AGE expert group recommends 1.0 to 1.2 g of protein per kg of body weight per day for healthy adults 55 and over — your goal uses 1.2 g/kg. This is not medical advice: if you have kidney disease or a particular condition, talk to your doctor.",
+ "Rien n'est caché.": "Nothing is hidden.",
+ "Service bilingue, au téléphone": "Bilingual service, by phone",
+ "Service en français et en anglais": "Service in French and English",
+ "Sommeil": "Sleep",
+ "Sources : sondage CRN/Ipsos 2024 (utilisation des suppléments et du magnésium); analyses du marché mondial de la créatine, 2025; Nutrition Research Reviews, 2025 (apports mondiaux en oméga-3); NHANES 2011–2018 (revue Nutrients, 2024).": "Sources: CRN/Ipsos 2024 survey (supplement and magnesium use); global creatine market analyses, 2025; Nutrition Research Reviews, 2025 (global omega-3 intakes); NHANES 2011–2018 (Nutrients review, 2024).",
+ "Squats assistés, tirages avec bande, presse murale": "Assisted squats, band rows, wall presses",
+ "Strong 55 contre": "Strong 55 vs.",
+ "Toujours un morceau manquant": "Always a piece missing",
+ "Tout est écrit.": "Everything is written.",
+ "Un menu et des idées de repas avec ce que vous avez déjà": "A menu and meal ideas using what you already have",
+ "Une boîte par kit": "One box per kit",
+ "Une photo,": "One photo,",
+ "Vendredi — Force +": "Friday — Strength +",
+ "Voir le Kit Récupération 55+": "See the Recovery 55+ Kit",
+ "Vos protéines du jour": "Your protein today",
+ "Vos réponses restent sur votre téléphone — rien n'est envoyé nulle part.": "Your answers stay on your phone — nothing is sent anywhere.",
+ "Votre courriel": "Your email",
+ "Votre niveau": "Your level",
+ "Votre photo sert seulement à l'analyse. Les résultats sont des estimations faites à partir d'une photo : ils orientent vos choix, sans remplacer l'avis d'un professionnel de la santé.": "Your photo is only used for the analysis. Results are estimates made from a photo: they guide your choices, without replacing the advice of a health professional.",
+ "Votre poids": "Your weight",
+ "Votre profil": "Your profile",
+ "Votre semaine": "Your week",
+ "Votre tranche d'âge": "Your age group",
+ "Vous avez essayé un kit Strong 55? Votre expérience compte — les avis de nos clients apparaîtront ici dès qu'ils nous les enverront, sans rien d'inventé.": "Have you tried a Strong 55 kit? Your experience matters — our customers' reviews will appear here as soon as they send them to us, nothing invented.",
+ "d'acheter": "you buy",
+ "dans": "in",
+ "de la population mondiale n'atteint pas les apports recommandés en oméga-3 (EPA et DHA) — c'est là que la supplémentation prend son sens.": "of the world's population doesn't reach the recommended omega-3 (EPA and DHA) intakes — that's where supplementation makes sense.",
+ "de personnes prennent de la créatine chaque jour, dans le monde.": "people take creatine every day, worldwide.",
+ "de personnes prennent du magnésium aux États-Unis.": "people take magnesium in the United States.",
+ "de protéines par jour, en moyenne": "of protein per day, on average",
+ "des adultes américains prennent un supplément chaque jour — près de 200 millions de personnes, aux États-Unis seulement.": "of American adults take a supplement every day — nearly 200 million people, in the United States alone.",
+ "des millions de personnes": "millions of people",
+ "des réponses": "answers",
+ "environ 4 semaines d'usage quotidien pour saturer les muscles; les gains de force se mesurent ensuite en 8 à 12 semaines avec l'entraînement.": "about 4 weeks of daily use to saturate the muscles; strength gains are then measured over 8 to 12 weeks with training.",
+ "exercices faits": "exercises done",
+ "jours actifs": "active days",
+ "jours à l'objectif protéines": "days at the protein goal",
+ "jusqu'à 30 à 40 % du poids perdu peut être de la masse maigre": "up to 30 to 40% of the weight lost can be lean mass",
+ "la promesse": "the promise",
+ "les kits Strong 55 réunissent les doses dont parlent ces articles — affichées en gros, sans mélange caché.": "Strong 55 kits bring together the doses these articles talk about — displayed in big print, no hidden blends.",
+ "les marques typiques": "typical brands",
+ "les muscles au début — c'est normal.": "the muscles at first — that's normal.",
+ "même heure de coucher, écrans éteints 30 minutes avant, chambre fraîche. Le supplément soutient la routine — il ne la remplace pas.": "same bedtime, screens off 30 minutes before, a cool room. The supplement supports the routine — it doesn't replace it.",
+ "non, ce n'est pas un stéroïde; non, ça ne fait pas perdre les cheveux aux doses étudiées; oui, ça peut ajouter 1 à 2 kg d'eau": "no, it's not a steroid; no, it doesn't cause hair loss at the studied doses; yes, it can add 1 to 2 kg of water",
+ "reins en santé, aucun problème montré aux doses recommandées. Maladie rénale ou condition particulière : médecin d'abord.": "healthy kidneys, no problems shown at the recommended doses. Kidney disease or a particular condition: doctor first.",
+ "ronflements forts, pauses respiratoires, somnolence dangereuse le jour — c'est un médecin qu'il faut, possiblement pour l'apnée du sommeil.": "loud snoring, breathing pauses, dangerous daytime sleepiness — that's a doctor's job, possibly for sleep apnea.",
+ "récupérer": "recover",
+ "soutient la détente; la forme glycinate est douce pour l'estomac.": "supports relaxation; the glycinate form is gentle on the stomach.",
+ "utilisent déjà": "already use",
+ "à votre rythme": "at your pace",
+ "écrite sur l'étiquette, en gros": "written on the label, in big print",
+ "— créatine 5 g, vitamine D3 2 000 UI. Voyez par vous-même, kit par kit.": "— creatine 5 g, vitamin D3 2,000 IU. See for yourself, kit by kit.",
+ "— du muscle. Après 55 ans, ce muscle-là est précieux : c'est lui qui vous fait monter les escaliers, vous relever d'une chute, rester autonome.": "— muscle. After 55, that muscle is precious: it's what gets you up the stairs, back up after a fall, and keeps you independent.",
+ "— elle soutient la force pendant la perte de poids, à condition d'être prise chaque jour.": "— it supports strength during weight loss, as long as it's taken every day.",
+ "— le signal qui dit au corps « garde ce muscle ». Le programme ci-dessous est fait pour commencer.": "— the signal that tells the body “keep this muscle”. The program below is made to get you started.",
+ "— visez la fourchette haute : 1,6 g par kg de poids corporel (calculez-la avec la Jauge Strong 55). Quand l'appétit est petit, les portions liquides aident.": "— aim for the high end: 1.6 g per kg of body weight (calculate it with the Strong 55 Gauge). When appetite is small, liquid servings help.",
+ "Aperçu de votre photo": "Preview of your photo",
+ "Autre quantité de protéines, en grammes": "Other amount of protein, in grams",
+ "Choisir le mode photo": "Choose the photo mode",
+ "Ex. : 75": "E.g.: 75",
+ "Graphique des protéines des 7 derniers jours": "Chart of protein over the last 7 days",
+ "Illustration d'un cours de renforcement avec bandes de résistance, assis sur des chaises, pour des adultes de 58 à 78 ans": "Illustration of a strengthening class with resistance bands, seated on chairs, for adults aged 58 to 78",
+ "Intérieur d'un frigidaire ouvert et bien rempli : œufs, fromage, lait, poivrons, laitue et légumes frais": "Inside of an open, well-stocked fridge: eggs, cheese, milk, peppers, lettuce and fresh vegetables",
+ "Jauge de protéines": "Protein gauge",
+ "Jauge de votre objectif de protéines": "Gauge of your protein goal",
+ "Le Coach Strong 55": "The Strong 55 Coach",
+ "Les deux produits du Kit Hommes 55+ Strong 55": "The two products of the Strong 55 Men's 55+ Kit",
+ "Les deux produits du Kit Hommes 55+ Strong 55, dans une salle de bain élégante": "The two products of the Strong 55 Men's 55+ Kit, in an elegant bathroom",
+ "Les produits du Kit Articulations Strong 55": "The products of the Strong 55 Joints Kit",
+ "Les produits du Kit Articulations Strong 55, avec curcuma et gingembre frais": "The products of the Strong 55 Joints Kit, with fresh turmeric and ginger",
+ "Les produits du Kit Immunité et santé cellulaire Strong 55": "The products of the Strong 55 Immunity & Cellular Health Kit",
+ "Les produits du Kit Immunité et santé cellulaire Strong 55, avec des citrons frais": "The products of the Strong 55 Immunity & Cellular Health Kit, with fresh lemons",
+ "Les produits du Kit Muscle 55+ Strong 55 et le shaker Strong 55": "The products of the Strong 55 Muscle 55+ Kit and the Strong 55 shaker",
+ "Les produits du Kit Muscle 55+ Strong 55 et le shaker Strong 55, sur un comptoir de cuisine": "The products of the Strong 55 Muscle 55+ Kit and the Strong 55 shaker, on a kitchen counter",
+ "Les produits du Kit Muscle 55+ Strong 55 et le shaker Strong 55, sur un comptoir de cuisine — copie": "The products of the Strong 55 Muscle 55+ Kit and the Strong 55 shaker, on a kitchen counter",
+ "Les produits du Kit Mémoire Strong 55": "The products of the Strong 55 Memory Kit",
+ "Les produits du Kit Mémoire Strong 55, sur un bureau avec un carnet et un thé": "The products of the Strong 55 Memory Kit, on a desk with a notebook and a tea",
+ "Les produits du Kit Post-GLP-1 (Ozempic) Strong 55": "The products of the Strong 55 Post-GLP-1 (Ozempic) Kit",
+ "Les produits du Kit Post-GLP-1 (Ozempic) Strong 55, sur un comptoir de cuisine": "The products of the Strong 55 Post-GLP-1 (Ozempic) Kit, on a kitchen counter",
+ "Les produits du Kit Récupération 55+ Strong 55 : magnésium, oméga-3 et collagène": "The products of the Strong 55 Recovery 55+ Kit: magnesium, omega-3 and collagen",
+ "Les produits du Kit Sommeil Strong 55": "The products of the Strong 55 Sleep Kit",
+ "Les produits du Kit Sommeil Strong 55, sur une table de chevet": "The products of the Strong 55 Sleep Kit, on a nightstand",
+ "Menu": "Menu",
+ "Menu — tous les onglets": "Menu — all tabs",
+ "Navigation principale": "Main navigation",
+ "Niveau d'activité": "Activity level",
+ "Obtenez la liste d'épicerie et la recette": "Get the grocery list and the recipe",
+ "Photo : analyser mon frigo ou mon assiette": "Photo: analyze my fridge or my plate",
+ "Tranche d'âge": "Age group",
+ "Un couple dans la soixantaine, souriant, prépare le déjeuner dans sa cuisine; à l'avant-plan, les pots bleu nuit Strong 55": "A smiling couple in their sixties prepares lunch in their kitchen; in the foreground, the Strong 55 midnight-blue jars",
+ "Une question? Parler au Coach Strong 55": "A question? Talk to the Strong 55 Coach",
+ "Votre journée en un coup d'œil": "Your day at a glance",
+ "Votre poids en kilogrammes": "Your weight in kilograms",
+ "1 chanson (environ 4 minutes)": "1 song (about 4 minutes)",
+ "1 fois le circuit complet": "Full circuit × 1",
+ "1 × 1 minute": "1 × 1 minute",
+ "1 × 6 cercles par sens": "1 × 6 circles each direction",
+ "1 × 6 mouvements lents": "1 × 6 slow movements",
+ "1 × 6 répétitions": "1 × 6 repetitions",
+ "1 × 6 répétitions par jambe": "1 × 6 repetitions per leg",
+ "1 × 8 répétitions": "1 × 8 repetitions",
+ "10 minutes": "10 minutes",
+ "10 respirations lentes": "10 slow breaths",
+ "12 cercles par pied et par sens": "12 circles per foot, each direction",
+ "15 minutes": "15 minutes",
+ "2 chansons (environ 7 minutes)": "2 songs (about 7 minutes)",
+ "2 fois le circuit complet": "Full circuit × 2",
+ "2 × 1 minute": "2 × 1 minute",
+ "2 × 10 pas lents": "2 × 10 slow steps",
+ "2 × 10 répétitions": "2 × 10 repetitions",
+ "2 × 12 cercles par sens": "2 × 12 circles each direction",
+ "2 × 12 mouvements lents": "2 × 12 slow movements",
+ "2 × 12 répétitions": "2 × 12 repetitions",
+ "2 × 12 répétitions par jambe": "2 × 12 repetitions per leg",
+ "2 × 15 répétitions": "2 × 15 repetitions",
+ "2 × 30 secondes": "2 × 30 seconds",
+ "2 × 4 répétitions par pied": "2 × 4 repetitions per foot",
+ "2 × 6 pas lents": "2 × 6 slow steps",
+ "2 × 6 pas par direction": "2 × 6 steps per direction",
+ "2 × 6 répétitions par pied": "2 × 6 repetitions per foot",
+ "2 × 8 cercles par sens": "2 × 8 circles each direction",
+ "2 × 8 mouvements lents": "2 × 8 slow movements",
+ "2 × 8 pas par direction": "2 × 8 steps per direction",
+ "2 × 8 répétitions": "2 × 8 repetitions",
+ "2 × 8 répétitions par jambe": "2 × 8 repetitions per leg",
+ "3 chansons (environ 10 minutes)": "3 songs (about 10 minutes)",
+ "3 fois le circuit complet": "Full circuit × 3",
+ "3 inclinaisons lentes par côté": "3 slow tilts per side",
+ "3 minutes": "3 minutes",
+ "3 × 1 minute": "3 × 1 minute",
+ "3 × 10 pas par direction": "3 × 10 steps per direction",
+ "3 × 10 secondes par pied": "3 × 10 seconds per foot",
+ "3 × 12 pas lents": "3 × 12 slow steps",
+ "3 × 12 répétitions": "3 × 12 repetitions",
+ "3 × 15 répétitions": "3 × 15 repetitions",
+ "3 × 20 secondes par pied": "3 × 20 seconds per foot",
+ "3 × 30 secondes par pied": "3 × 30 seconds per foot",
+ "3 × 8 répétitions par pied": "3 × 8 repetitions per foot",
+ "5 inclinaisons lentes par côté": "5 slow tilts per side",
+ "5 minutes": "5 minutes",
+ "5 respirations lentes": "5 slow breaths",
+ "6 cercles par pied et par sens": "6 circles per foot, each direction",
+ "6 inclinaisons lentes par côté": "6 slow tilts per side",
+ "8 cercles par pied et par sens": "8 circles per foot, each direction",
+ "8 minutes": "8 minutes",
+ "8 respirations lentes": "8 slow breaths",
+ "Assis au bord d'une chaise, mains sur les cuisses. Arrondissez doucement le dos en expirant, puis redressez-vous en inspirant, le regard devant. Un mouvement fluide, jamais brusque.": "Seated on the edge of a chair, hands on your thighs. Gently round your back as you exhale, then straighten up as you inhale, looking forward. One fluid movement, never abrupt.",
+ "Assis confortablement, dos droit, mains sur les cuisses. Inspirez lentement par le nez en ouvrant la poitrine, puis expirez doucement par la bouche, deux fois plus lentement. Restez assis un moment avant de vous lever, pour éviter les étourdissements.": "Seated comfortably, back straight, hands on your thighs. Inhale slowly through your nose, opening your chest, then exhale gently through your mouth, twice as slowly. Stay seated a moment before standing up, to avoid dizziness.",
+ "Assis ou debout, bras relâchés le long du corps. Faites de grands cercles lents avec les épaules, vers l'avant puis vers l'arrière, sans jamais forcer l'amplitude.": "Seated or standing, arms relaxed at your sides. Make large, slow circles with your shoulders, forward then backward, never forcing the range.",
+ "Assis sur une chaise stable : levez doucement les épaules vers les oreilles, puis relâchez; inclinez lentement la tête d'un côté puis de l'autre, sans jamais forcer; terminez par de petits cercles avec chaque cheville. Tout se fait assis, à votre rythme.": "Seated on a stable chair: gently lift your shoulders toward your ears, then release; slowly tilt your head from one side to the other, never forcing; finish with small circles with each ankle. Everything is done seated, at your pace.",
+ "Assis sur une chaise stable, le dos bien appuyé. Dépliez lentement une jambe jusqu'à l'horizontale, tenez 2 secondes, puis redescendez en contrôlant. Alternez les jambes, à votre rythme.": "Seated on a stable chair, back well supported. Slowly straighten one leg until it's horizontal, hold for 2 seconds, then lower it back down with control. Alternate legs, at your own pace.",
+ "Assis sur une chaise stable, pieds bien à plat. Levez-vous lentement, puis rasseyez-vous en contrôlant la descente. Utilisez les accoudoirs au besoin — c'est permis et c'est prudent.": "Seated on a stable chair, feet flat on the floor. Stand up slowly, then sit back down while controlling the descent. Use the armrests if needed — it's allowed and it's wise.",
+ "Assis, dos droit. Inclinez doucement l'oreille vers l'épaule, sans tourner la tête et sans forcer, tenez quelques secondes, puis changez de côté. Arrêtez en cas d'étourdissement.": "Seated, back straight. Gently tilt your ear toward your shoulder, without turning your head and without forcing, hold a few seconds, then switch sides. Stop if you feel dizzy.",
+ "Assis, un pied légèrement soulevé ou la pointe au sol. Dessinez de petits cercles lents avec la pointe du pied, dans un sens puis dans l'autre. Changez de pied.": "Seated, one foot slightly lifted or with the toe on the floor. Draw small, slow circles with the tip of your foot, one direction then the other. Switch feet.",
+ "Cardio doux": "Gentle cardio",
+ "Cercles d'épaules lents": "Slow shoulder circles",
+ "Cercles de chevilles, assis": "Seated ankle circles",
+ "Danse douce sur vos chansons préférées": "Gentle dancing to your favourite songs",
+ "Debout derrière une chaise stable, une main sur le dossier. Levez un pied de quelques centimètres et tenez la position, puis changez de pied. Regardez un point fixe devant vous.": "Standing behind a stable chair, one hand on its back. Lift one foot a few centimetres and hold the position, then switch feet. Look at a fixed point in front of you.",
+ "Debout derrière une chaise, les mains sur le dossier. Montez lentement sur la pointe des pieds, tenez 2 secondes, puis redescendez en douceur. Renforce les mollets et la stabilité de la cheville.": "Standing behind a chair, hands on its back. Rise slowly onto your toes, hold for 2 seconds, then lower back down gently. Strengthens the calves and ankle stability.",
+ "Debout derrière une chaise, une main sur le dossier. Levez un genou à la fois, à hauteur confortable, en alternant lentement. Restez bien droit et ne retenez pas votre souffle.": "Standing behind a chair, one hand on its back. Lift one knee at a time, to a comfortable height, alternating slowly. Stay upright and don't hold your breath.",
+ "Debout près d'une chaise stable, marchez sur place à un rythme où vous pouvez encore tenir une conversation. Balancez les bras naturellement. Augmentez la durée d'une minute par semaine si tout va bien.": "Standing near a stable chair, march in place at a pace where you can still hold a conversation. Swing your arms naturally. Increase the duration by one minute per week if all goes well.",
+ "Debout, pieds à la largeur des hanches, une main sur le dossier d'une chaise. Basculez doucement votre poids d'un pied à l'autre, sans précipitation, en gardant le dos droit.": "Standing with your feet hip-width apart, one hand on the back of a chair. Slowly shift your weight from one foot to the other, without rushing, keeping your back straight.",
+ "Devant une marche basse et stable, une main sur la rampe ou le mur. Montez un pied, puis l'autre; redescendez dans le même ordre, lentement. Arrêtez si le genou fait mal.": "In front of a low, stable step, one hand on the rail or the wall. Step up with one foot, then the other; step back down in the same order, slowly. Stop if your knee hurts.",
+ "Dos rond, dos creux — assis": "Rounded back, arched back — seated",
+ "Extensions de genoux, assis": "Seated knee extensions",
+ "Face au comptoir, les deux mains dessus au besoin. Faites des pas de côté lents et contrôlés, puis revenez dans l'autre direction, sans croiser les pieds.": "Facing the counter, both hands on it if needed. Take slow, controlled side steps, then come back in the other direction, without crossing your feet.",
+ "Face à un mur, mains à plat à la hauteur des épaules, pieds un peu reculés. Pliez les coudes pour approcher le haut du corps du mur, puis repoussez doucement. Gardez le corps bien droit.": "Facing a wall, hands flat at shoulder height, feet stepped back a little. Bend your elbows to bring your upper body toward the wall, then push back gently. Keep your body straight.",
+ "Fait ✓": "Done ✓",
+ "Fait ✓ — touchez pour retirer": "Done ✓ — tap to remove",
+ "Force douce": "Gentle strength",
+ "Le long d'un comptoir, une main toujours en contact avec le bord. Posez le talon d'un pied juste devant les orteils de l'autre et avancez lentement, comme sur une ligne.": "Along a counter, one hand always in contact with the edge. Place the heel of one foot right in front of the other foot's toes and walk slowly forward, as if on a line.",
+ "Marche active, maison ou extérieur": "Brisk walking, at home or outside",
+ "Marche sur place à rythme confortable": "Marching in place at a comfortable pace",
+ "Marche talon-pointe le long d'un comptoir": "Heel-to-toe walking along a counter",
+ "Marchez d'un bon pas — dans la maison, au parc ou au centre commercial — en gardant une respiration confortable. Chaussures fermées et sol dégagé : c'est tout ce qu'il faut.": "Walk at a good pace — around the house, at the park or at the mall — keeping your breathing comfortable. Closed shoes and a clear floor: that's all it takes.",
+ "Mettez une musique que vous aimez et bougez librement : pas de côté, petits transferts de poids, bras qui suivent le rythme. Gardez un meuble stable à portée de main, et souriez — ça compte double.": "Put on music you love and move freely: side steps, small weight shifts, arms following the rhythm. Keep a stable piece of furniture within reach, and smile — it counts double.",
+ "Mobilité": "Mobility",
+ "Mobilité assise en douceur": "Gentle seated mobility",
+ "Mobilité douce du cou": "Gentle neck mobility",
+ "Montées de genoux douces, avec appui": "Gentle knee lifts, with support",
+ "Montées sur la pointe des pieds": "Calf raises",
+ "Montées sur une marche basse, avec rampe": "Step-ups on a low step, with a rail",
+ "Niveau Actif et +": "Active level and up",
+ "Niveau Avancé et +": "Advanced level and up",
+ "Niveau Débutant et +": "Beginner level and up",
+ "Pas de côté le long du comptoir": "Side steps along the counter",
+ "Pompes au mur": "Wall push-ups",
+ "Respiration profonde, assis": "Deep breathing, seated",
+ "Se lever d'une chaise": "Standing up from a chair",
+ "Transferts de poids d'un pied à l'autre": "Weight shifts from one foot to the other",
+ "dim.": "Sun.",
+ "jeu.": "Thu.",
+ "lun.": "Mon.",
+ "mar.": "Tue.",
+ "mer.": "Wed.",
+ "sam.": "Sat.",
+ "ven.": "Fri.",
+ "Équilibre": "Balance",
+ "Équilibre sur un pied, avec appui": "Single-leg balance, with support",
+ "Asperges": "Asparagus",
+ "Assiette avec un œuf dur coupé en deux, bâtonnets de légumes et petit bol de houmous": "A plate with a hard-boiled egg cut in half, vegetable sticks and a small bowl of hummus",
+ "Assiette d'œufs brouillés moelleux, pain de grains entiers grillé, fraises et bleuets": "A plate of fluffy scrambled eggs, toasted whole-grain bread, strawberries and blueberries",
+ "Assiette de poulet rôti doré, quartiers de patates douces rôties et brocoli": "A plate of golden roast chicken, roasted sweet potato wedges and broccoli",
+ "Beurre d'arachide": "Peanut butter",
+ "Bleuets": "Blueberries",
+ "Bol de chili de bœuf et haricots rouges servi avec du riz brun": "A bowl of beef and red bean chili served with brown rice",
+ "Bol de fromage cottage garni de tranches de pêche fraîche": "A bowl of cottage cheese topped with fresh peach slices",
+ "Bol de gruau chaud garni de tranches de pomme, de cannelle et d'un filet de sirop d'érable": "A bowl of warm oatmeal topped with apple slices, cinnamon and a drizzle of maple syrup",
+ "Bol de pâtes au pesto vert, garni de tranches de poulet grillé et de basilic": "A bowl of green pesto pasta, topped with slices of grilled chicken and basil",
+ "Bol de salade de quinoa avec pois chiches rôtis, feta, tomates cerises et concombre": "A bowl of quinoa salad with roasted chickpeas, feta, cherry tomatoes and cucumber",
+ "Bol de sauté de porc et légumes colorés sur nouilles de riz": "A bowl of pork and colourful vegetable stir-fry on rice noodles",
+ "Bol de soupe au poulet et légumes fumante, avec une tranche de pain croûté": "A steaming bowl of chicken and vegetable soup, with a slice of crusty bread",
+ "Bol de yaourt grec garni de granola, de bleuets et de noix de Grenoble": "A bowl of Greek yogurt topped with granola, blueberries and walnuts",
+ "Bol de yaourt grec nappé de miel et parsemé de graines de citrouille": "A bowl of Greek yogurt drizzled with honey and sprinkled with pumpkin seeds",
+ "Bouillon de poulet": "Chicken broth",
+ "Brocoli": "Broccoli",
+ "Bœuf haché maigre": "Lean ground beef",
+ "Carottes": "Carrots",
+ "Chapelure": "Breadcrumbs",
+ "Chili de bœuf et haricots, riz brun": "Beef and bean chili, brown rice",
+ "Citron": "Lemon",
+ "Collation": "Snack",
+ "Collation · cible ≈": "Snack · target ≈",
+ "Concombre": "Cucumber",
+ "Courgettes": "Zucchini",
+ "Crêpes au fromage cottage et petits fruits": "Cottage cheese pancakes with berries",
+ "Cuisses de poulet": "Chicken thighs",
+ "Céleri": "Celery",
+ "Dinde en tranches": "Sliced turkey",
+ "Déjeuner": "Breakfast",
+ "Déjeuner · cible ≈": "Breakfast · target ≈",
+ "Dîner": "Lunch",
+ "Dîner · cible ≈": "Lunch · target ≈",
+ "Farine": "Flour",
+ "Feta": "Feta",
+ "Filet de morue en croûte d'herbes, riz blanc et asperges vertes, quartiers de citron": "An herb-crusted cod fillet, white rice and green asparagus, lemon wedges",
+ "Filet de porc": "Pork tenderloin",
+ "Filet de saumon grillé sur un lit de quinoa, courgettes et poivrons rôtis, quartier de citron": "A grilled salmon fillet on a bed of quinoa, roasted zucchini and peppers, lemon wedge",
+ "Filets de morue": "Cod fillets",
+ "Filets de saumon": "Salmon fillets",
+ "Flocons d'avoine": "Rolled oats",
+ "Fraises": "Strawberries",
+ "Fromage cottage": "Cottage cheese",
+ "Fromage cottage et tranches de pêche": "Cottage cheese and peach slices",
+ "Fromage en tranches": "Sliced cheese",
+ "Fromage râpé": "Grated cheese",
+ "Graines de citrouille": "Pumpkin seeds",
+ "Grand verre de smoothie rose aux framboises et bleuets, fruits frais autour": "A tall glass of pink smoothie with raspberries and blueberries, fresh fruit around it",
+ "Granola": "Granola",
+ "Gruau chaud aux pommes, cannelle et érable": "Warm oatmeal with apples, cinnamon and maple",
+ "Haricots blancs en boîte": "Canned white beans",
+ "Haricots rouges en boîte": "Canned red kidney beans",
+ "Houmous": "Hummus",
+ "J'ai mangé ceci ✓": "I ate this ✓",
+ "Jambon en tranches": "Sliced ham",
+ "Le raccourci des journées chargées : quand l'appétit ne suit pas, un shake couvre la collation d'un coup.": "The shortcut for busy days: when your appetite lags, a shake covers the snack in one go.",
+ "Mangé ✓ — touchez pour retirer": "Eaten ✓ — tap to remove",
+ "Maïs en crème (boîte)": "Creamed corn (canned)",
+ "Miel": "Honey",
+ "Morue en croûte d'herbes, riz et asperges": "Herb-crusted cod, rice and asparagus",
+ "Muffins anglais": "English muffins",
+ "Noix de Grenoble": "Walnuts",
+ "Noix mélangées non salées": "Unsalted mixed nuts",
+ "Nouilles de riz": "Rice noodles",
+ "Oignon": "Onion",
+ "Oignon rouge": "Red onion",
+ "Omelette aux légumes et au fromage": "Vegetable and cheese omelette",
+ "Omelette pliée aux poivrons, aux épinards et au fromage fondant": "A folded omelette with peppers, spinach and melted cheese",
+ "Pain croûté": "Crusty bread",
+ "Pain de grains entiers": "Whole-grain bread",
+ "Parmesan": "Parmesan",
+ "Patates douces": "Sweet potatoes",
+ "Pesto": "Pesto",
+ "Petit bol de noix mélangées à côté d'un verre de lait": "A small bowl of mixed nuts next to a glass of milk",
+ "Petits fruits mélangés": "Mixed berries",
+ "Petits fruits surgelés": "Frozen berries",
+ "Pile de crêpes dorées garnies de framboises, de mûres et de bleuets": "A stack of golden pancakes topped with raspberries, blackberries and blueberries",
+ "Poignée de noix mélangées et un verre de lait": "A handful of mixed nuts and a glass of milk",
+ "Pois chiches en boîte": "Canned chickpeas",
+ "Pois mange-tout": "Snow peas",
+ "Poitrines de poulet": "Chicken breasts",
+ "Pommes": "Apples",
+ "Pommes de terre": "Potatoes",
+ "Poulet rôti, patates douces et brocoli": "Roast chicken, sweet potatoes and broccoli",
+ "Protéine Strong 55 (si vous en avez)": "Strong 55 protein (if you have some)",
+ "Pâtes au poulet et au pesto": "Chicken pesto pasta",
+ "Pâtes courtes": "Short pasta",
+ "Pâté chinois dans son plat de cuisson : bœuf haché, couche de maïs et purée de pommes de terre gratinée": "Shepherd's pie in its baking dish: ground beef, a layer of corn and gratinéed mashed potatoes",
+ "Pâté chinois maison — bœuf, maïs, pommes de terre": "Homemade shepherd's pie — beef, corn, potatoes",
+ "Pêches": "Peaches",
+ "Quinoa": "Quinoa",
+ "Riz": "Rice",
+ "Riz brun": "Brown rice",
+ "Salade de quinoa, pois chiches rôtis et feta": "Quinoa salad, roasted chickpeas and feta",
+ "Salade de thon sur laitue, avec un œuf dur coupé en deux et des haricots blancs": "Tuna salad on lettuce, with a hard-boiled egg cut in half and white beans",
+ "Salade de thon, œuf dur et haricots blancs": "Tuna salad, hard-boiled egg and white beans",
+ "Sandwich au poulet grillé dans un pain de grains entiers, bâtonnets de carotte et de céleri à côté": "A grilled chicken sandwich in whole-grain bread, carrot and celery sticks on the side",
+ "Sandwich au poulet grillé et crudités": "Grilled chicken sandwich and raw vegetables",
+ "Sauce soya": "Soy sauce",
+ "Saumon grillé, quinoa et légumes rôtis": "Grilled salmon, quinoa and roasted vegetables",
+ "Sauté de porc et légumes sur nouilles de riz": "Pork and vegetable stir-fry on rice noodles",
+ "Shake Strong 55 aux petits fruits": "Strong 55 berry shake",
+ "Sirop d'érable": "Maple syrup",
+ "Soupe au poulet et légumes, pain croûté": "Chicken and vegetable soup, crusty bread",
+ "Souper": "Dinner",
+ "Souper · cible ≈": "Dinner · target ≈",
+ "Thon en boîte": "Canned tuna",
+ "Thym": "Thyme",
+ "Tomates": "Tomatoes",
+ "Tomates en dés": "Diced tomatoes",
+ "Tortillas de blé": "Wheat tortillas",
+ "Tranches de pomme en éventail avec un petit bol de beurre d'arachide": "Apple slices fanned out with a small bowl of peanut butter",
+ "Tranches de pomme et beurre d'arachide": "Apple slices and peanut butter",
+ "Une autre idée": "Another idea",
+ "Wrap à la dinde et au fromage coupé en deux, avec des bâtonnets de carotte et de concombre": "A turkey and cheese wrap cut in half, with carrot and cucumber sticks",
+ "Wrap à la dinde et au fromage, bâtonnets de légumes": "Turkey and cheese wrap, vegetable sticks",
+ "Yaourt grec nature": "Plain Greek yogurt",
+ "Yaourt grec, granola, bleuets et noix": "Greek yogurt, granola, blueberries and walnuts",
+ "Yaourt grec, miel et graines de citrouille": "Greek yogurt, honey and pumpkin seeds",
+ "Épinards": "Spinach",
+ "Œuf dur, crudités et houmous": "Hard-boiled egg, raw vegetables and hummus",
+ "Œufs (douzaine)": "Eggs (dozen)",
+ "Œufs brouillés, pain de grains entiers et petits fruits": "Scrambled eggs, whole-grain bread and berries",
+ "Œufs bénédictine au jambon sur muffins anglais, nappés de sauce hollandaise": "Eggs Benedict with ham on English muffins, covered in hollandaise sauce",
+ "Œufs bénédictine au jambon, sur muffin anglais": "Eggs Benedict with ham, on an English muffin",
+ "1 boîte de thon (142 g), égoutté": "1 can of tuna (142 g), drained",
+ "1 c. à soupe d'huile d'olive": "1 tbsp of olive oil",
+ "1 c. à soupe d'huile d'olive, sel et poivre": "1 tbsp of olive oil, salt and pepper",
+ "1 c. à soupe de graines de citrouille": "1 tbsp of pumpkin seeds",
+ "1 c. à soupe de miel": "1 tbsp of honey",
+ "1 c. à soupe de parmesan râpé": "1 tbsp of grated parmesan",
+ "1 c. à soupe de sauce soya": "1 tbsp of soy sauce",
+ "1 c. à soupe de sirop d'érable": "1 tbsp of maple syrup",
+ "1 c. à thé d'huile": "1 tsp of oil",
+ "1 c. à thé d'huile d'olive": "1 tsp of olive oil",
+ "1 c. à thé d'huile pour la cuisson": "1 tsp of oil for cooking",
+ "1 c. à thé de beurre": "1 tsp of butter",
+ "1 c. à thé de jus de citron": "1 tsp of lemon juice",
+ "1 c. à thé de poudre de chili": "1 tsp of chili powder",
+ "1 carotte en bâtonnets": "1 carrot, in sticks",
+ "1 courgette en rondelles": "1 zucchini, sliced into rounds",
+ "1 filet de morue (environ 170 g)": "1 cod fillet (about 170 g)",
+ "1 filet de saumon (environ 150 g)": "1 salmon fillet (about 150 g)",
+ "1 grande tortilla de blé": "1 large wheat tortilla",
+ "1 muffin anglais coupé en deux": "1 English muffin, cut in half",
+ "1 patate douce en quartiers": "1 sweet potato, in wedges",
+ "1 poitrine de poulet (environ 150 g)": "1 chicken breast (about 150 g)",
+ "1 poivron en lanières": "1 pepper, in strips",
+ "1 pomme": "1 apple",
+ "1 pomme en dés": "1 apple, diced",
+ "1 portion de protéine Strong 55": "1 serving of Strong 55 protein",
+ "1 pêche en tranches": "1 peach, sliced",
+ "1 tasse d'épinards frais": "1 cup of fresh spinach",
+ "1 tasse de lait": "1 cup of milk",
+ "1 tasse de petits fruits surgelés": "1 cup of frozen berries",
+ "1 tasse de pois mange-tout": "1 cup of snow peas",
+ "1 tasse de pâtes courtes (environ 85 g, sèches)": "1 cup of short pasta (about 85 g, dry)",
+ "1 tasse de tomates en dés (en boîte)": "1 cup of diced tomatoes (canned)",
+ "1 tranche de fromage": "1 slice of cheese",
+ "1 tranche de pain croûté": "1 slice of crusty bread",
+ "1 tranche de pain de grains entiers": "1 slice of whole-grain bread",
+ "1 œuf": "1 egg",
+ "1 œuf dur": "1 hard-boiled egg",
+ "150 g de bœuf haché maigre": "150 g of lean ground beef",
+ "150 g de filet de porc en lanières": "150 g of pork tenderloin, in strips",
+ "2 branches de céleri en dés": "2 celery stalks, diced",
+ "2 c. à soupe de beurre d'arachide": "2 tbsp of peanut butter",
+ "2 c. à soupe de beurre fondu": "2 tbsp of melted butter",
+ "2 c. à soupe de chapelure": "2 tbsp of breadcrumbs",
+ "2 c. à soupe de lait, pour la purée": "2 tbsp of milk, for the mash",
+ "2 c. à soupe de noix de Grenoble hachées": "2 tbsp of chopped walnuts",
+ "2 c. à soupe de pesto": "2 tbsp of pesto",
+ "2 carottes en rondelles": "2 carrots, sliced into rounds",
+ "2 cuisses de poulet": "2 chicken thighs",
+ "2 feuilles de laitue": "2 lettuce leaves",
+ "2 pommes de terre": "2 potatoes",
+ "2 tasses de bouillon de poulet": "2 cups of chicken broth",
+ "2 tasses de fleurons de brocoli": "2 cups of broccoli florets",
+ "2 tasses de laitue": "2 cups of lettuce",
+ "2 tranches de jambon": "2 slices of ham",
+ "2 tranches de pain de grains entiers": "2 slices of whole-grain bread",
+ "2 tranches de tomate": "2 tomato slices",
+ "2 œufs": "2 eggs",
+ "2 œufs, plus 1 jaune pour la sauce": "2 eggs, plus 1 yolk for the sauce",
+ "3 tranches de dinde": "3 slices of turkey",
+ "3 œufs": "3 eggs",
+ "30 g de feta émiettée": "30 g of crumbled feta",
+ "8 asperges": "8 asparagus spears",
+ "85 g de nouilles de riz": "85 g of rice noodles",
+ "Ajoutez l'oignon et la poudre de chili, 2 minutes de plus.": "Add the onion and chili powder, 2 more minutes.",
+ "Ajoutez la cannelle et versez dans un bol.": "Add the cinnamon and pour into a bowl.",
+ "Ajoutez la laitue et quelques bâtonnets de concombre.": "Add the lettuce and a few cucumber sticks.",
+ "Ajoutez le brocoli pour les 10 dernières minutes.": "Add the broccoli for the last 10 minutes.",
+ "Ajoutez le granola et les bleuets.": "Add the granola and blueberries.",
+ "Ajoutez le poivron et les pois mange-tout, 3 minutes — encore croquants.": "Add the pepper and snow peas, 3 minutes — still crisp.",
+ "Ajoutez les cuisses de poulet assaisonnées sur la plaque. Poursuivez 25 minutes.": "Add the seasoned chicken thighs to the tray. Continue for 25 minutes.",
+ "Ajoutez les flocons d'avoine et la pomme, laissez mijoter 5 minutes en remuant.": "Add the rolled oats and the apple, simmer for 5 minutes, stirring.",
+ "Ajoutez les nouilles et la sauce soya, mélangez 1 minute. Servez aussitôt.": "Add the noodles and soy sauce, toss for 1 minute. Serve right away.",
+ "Ajoutez les pois chiches chauds et la feta sur le dessus.": "Add the warm chickpeas and the feta on top.",
+ "Ajoutez les tomates et les haricots, laissez mijoter 20 minutes à feu doux.": "Add the tomatoes and beans, simmer for 20 minutes over low heat.",
+ "Arrosez de miel.": "Drizzle with honey.",
+ "Arrosez de sirop d'érable et servez chaud.": "Drizzle with maple syrup and serve hot.",
+ "Au four, 12 à 15 minutes, avec les asperges à côté sur la plaque.": "Into the oven, 12 to 15 minutes, with the asparagus alongside on the tray.",
+ "Au four, 20 minutes, jusqu'à ce que le dessus soit doré.": "Into the oven, 20 minutes, until the top is golden.",
+ "Battez les œufs avec du sel et du poivre.": "Beat the eggs with salt and pepper.",
+ "Battez les œufs avec une pincée de sel et de poivre.": "Beat the eggs with a pinch of salt and pepper.",
+ "Coupez la pomme en tranches fines.": "Cut the apple into thin slices.",
+ "Coupez-le en deux.": "Cut it in half.",
+ "Cuisez le riz selon l'emballage.": "Cook the rice according to the package.",
+ "Dans un petit plat allant au four : le bœuf, le maïs en crème, puis la purée sur le dessus.": "In a small oven dish: the beef, the creamed corn, then the mash on top.",
+ "Disposez la laitue dans une assiette, ajoutez le thon, les haricots et l'oignon rouge.": "Arrange the lettuce on a plate, add the tuna, beans and red onion.",
+ "Disposez les tranches de pêche sur le dessus. C'est prêt.": "Arrange the peach slices on top. It's ready.",
+ "Disposez-les en éventail.": "Fan them out.",
+ "Déposez l'œuf sur le dessus, un filet d'huile d'olive, sel et poivre.": "Place the egg on top, a drizzle of olive oil, salt and pepper.",
+ "Déposez le poulet sur le dessus et parsemez de parmesan.": "Place the chicken on top and sprinkle with parmesan.",
+ "Faites bouillir les pommes de terre 15 minutes, puis réduisez-les en purée avec le lait.": "Boil the potatoes for 15 minutes, then mash them with the milk.",
+ "Faites chauffer le lait dans une petite casserole.": "Heat the milk in a small saucepan.",
+ "Faites cuire de petites crêpes 2 minutes de chaque côté, dans un peu d'huile.": "Cook small pancakes for 2 minutes per side, in a little oil.",
+ "Faites cuire l'œuf 9 minutes dans l'eau bouillante, refroidissez-le et coupez-le en deux.": "Cook the egg for 9 minutes in boiling water, cool it and cut it in half.",
+ "Faites cuire l'œuf 9 minutes dans l'eau bouillante, refroidissez-le et écalez-le.": "Cook the egg for 9 minutes in boiling water, cool it and peel it.",
+ "Faites cuire les pâtes selon l'emballage. Gardez un peu d'eau de cuisson.": "Cook the pasta according to the package. Save some cooking water.",
+ "Faites fondre le beurre à feu doux, versez les œufs et remuez doucement 3 à 4 minutes, jusqu'à ce qu'ils soient crémeux.": "Melt the butter over low heat, pour in the eggs and stir gently for 3 to 4 minutes, until creamy.",
+ "Faites revenir le bœuf 6 minutes à feu moyen. Égouttez le gras.": "Brown the beef for 6 minutes over medium heat. Drain the fat.",
+ "Faites revenir le bœuf et l'oignon 6 minutes. Égouttez le gras.": "Brown the beef and onion for 6 minutes. Drain the fat.",
+ "Faites revenir le poivron 3 minutes dans l'huile, ajoutez les épinards 1 minute.": "Sauté the pepper for 3 minutes in the oil, add the spinach for 1 minute.",
+ "Faites rôtir les pois chiches à la poêle, 6 minutes, avec un peu d'huile, du sel et du poivre, jusqu'à ce qu'ils soient dorés.": "Roast the chickpeas in a pan for 6 minutes, with a little oil, salt and pepper, until golden.",
+ "Faites sauter le porc dans l'huile, 5 minutes, jusqu'à cuisson complète.": "Stir-fry the pork in the oil for 5 minutes, until fully cooked.",
+ "Faites tremper les nouilles de riz dans l'eau chaude 8 minutes, puis égouttez.": "Soak the rice noodles in hot water for 8 minutes, then drain.",
+ "Fouettez le jaune d'œuf avec le beurre fondu et le citron, au bain-marie, jusqu'à ce que la sauce épaississe.": "Whisk the egg yolk with the melted butter and lemon, over a double boiler, until the sauce thickens.",
+ "Grillez le muffin anglais et réchauffez le jambon à la poêle.": "Toast the English muffin and warm the ham in a pan.",
+ "Grillez le poulet 6 minutes de chaque côté, jusqu'à cuisson complète. Laissez reposer 3 minutes, puis tranchez-le.": "Grill the chicken 6 minutes per side, until fully cooked. Let it rest 3 minutes, then slice it.",
+ "Grillez le saumon à la poêle : 5 minutes côté peau, 2 minutes de l'autre côté.": "Grill the salmon in a pan: 5 minutes skin side, 2 minutes on the other side.",
+ "Grillez légèrement le pain.": "Lightly toast the bread.",
+ "Laissez reposer 5 minutes avant de servir.": "Let it rest 5 minutes before serving.",
+ "Mettez la courgette et le poivron au four avec un filet d'huile, 20 minutes.": "Put the zucchini and pepper in the oven with a drizzle of oil, 20 minutes.",
+ "Mettez les carottes et le céleri dans le bouillon, 8 minutes.": "Put the carrots and celery in the broth, 8 minutes.",
+ "Mettez tous les ingrédients dans le mélangeur.": "Put all the ingredients in the blender.",
+ "Montez : muffin, jambon, œuf poché, sauce sur le dessus.": "Assemble: muffin, ham, poached egg, sauce on top.",
+ "Montez le sandwich : laitue, tomate, poulet tranché.": "Build the sandwich: lettuce, tomato, sliced chicken.",
+ "Mélangez 60 secondes, jusqu'à ce que ce soit lisse.": "Blend for 60 seconds, until smooth.",
+ "Mélangez la chapelure avec un peu d'huile, du sel et du poivre; pressez-la sur le filet de morue.": "Mix the breadcrumbs with a little oil, salt and pepper; press onto the cod fillet.",
+ "Mélangez le fromage cottage, l'œuf et la farine jusqu'à une pâte lisse.": "Mix the cottage cheese, egg and flour into a smooth batter.",
+ "Mélangez le quinoa, les tomates et le concombre.": "Mix the quinoa, tomatoes and cucumber.",
+ "Mélangez les patates douces avec l'huile, le thym, du sel et du poivre. Au four, 15 minutes.": "Toss the sweet potatoes with the oil, thyme, salt and pepper. Into the oven, 15 minutes.",
+ "Mélangez les pâtes chaudes avec le pesto et un peu d'eau de cuisson.": "Toss the hot pasta with the pesto and a little cooking water.",
+ "Parsemez de fromage, pliez l'omelette en deux et servez.": "Sprinkle with cheese, fold the omelette in half and serve.",
+ "Parsemez de graines de citrouille. C'est prêt.": "Sprinkle with pumpkin seeds. It's ready.",
+ "Parsemez de noix de Grenoble. C'est prêt — aucune cuisson.": "Sprinkle with walnuts. It's ready — no cooking.",
+ "Pendant ce temps, cuisez le riz brun selon l'emballage.": "Meanwhile, cook the brown rice according to the package.",
+ "Pendant ce temps, grillez la tranche de pain.": "Meanwhile, toast the slice of bread.",
+ "Pendant ce temps, grillez le poulet 6 minutes de chaque côté, puis tranchez-le.": "Meanwhile, grill the chicken 6 minutes per side, then slice it.",
+ "Pochez les 2 œufs 3 minutes dans l'eau frémissante.": "Poach the 2 eggs for 3 minutes in simmering water.",
+ "Portez le bouillon à ébullition, ajoutez le poulet et laissez cuire 12 minutes.": "Bring the broth to a boil, add the chicken and cook for 12 minutes.",
+ "Préchauffez le four à 190 °C (375 °F).": "Preheat the oven to 190 °C (375 °F).",
+ "Préchauffez le four à 200 °C (400 °F).": "Preheat the oven to 200 °C (400 °F).",
+ "Remettez le poulet, réchauffez 2 minutes et servez avec le pain croûté.": "Return the chicken, heat for 2 minutes and serve with the crusty bread.",
+ "Retirez le poulet et effilochez-le à la fourchette.": "Remove the chicken and shred it with a fork.",
+ "Rincez le quinoa et cuisez-le 15 minutes dans 1 tasse d'eau salée.": "Rinse the quinoa and cook it for 15 minutes in 1 cup of salted water.",
+ "Rincez le quinoa et cuisez-le 15 minutes dans 1 tasse d'eau. Laissez tiédir.": "Rinse the quinoa and cook it for 15 minutes in 1 cup of water. Let it cool slightly.",
+ "Roulez serré et coupez en deux.": "Roll tightly and cut in half.",
+ "Sel et poivre": "Salt and pepper",
+ "Servez avec le beurre d'arachide pour tremper.": "Serve with the peanut butter for dipping.",
+ "Servez avec le reste des bâtonnets de légumes.": "Serve with the remaining vegetable sticks.",
+ "Servez avec le verre de lait bien froid. Aucune préparation.": "Serve with the glass of milk, nice and cold. No preparation.",
+ "Servez avec les bâtonnets de carotte.": "Serve with the carrot sticks.",
+ "Servez avec les bâtonnets de légumes et le houmous pour tremper.": "Serve with the vegetable sticks and the hummus for dipping.",
+ "Servez avec un quartier de citron.": "Serve with a lemon wedge.",
+ "Servez en pile, garnies de petits fruits.": "Serve in a stack, topped with berries.",
+ "Servez le chili sur le riz.": "Serve the chili over the rice.",
+ "Servez les œufs sur le pain, avec les petits fruits à côté.": "Serve the eggs on the toast, with the berries on the side.",
+ "Servez sur le quinoa, les légumes à côté, un filet de citron.": "Serve on the quinoa, vegetables on the side, a squeeze of lemon.",
+ "Versez dans un grand verre et buvez aussitôt.": "Pour into a tall glass and drink right away.",
+ "Versez le fromage cottage dans un bol.": "Pour the cottage cheese into a bowl.",
+ "Versez le yaourt dans un bol.": "Pour the yogurt into a bowl.",
+ "Versez le yaourt grec dans un bol.": "Pour the Greek yogurt into a bowl.",
+ "Versez les noix dans un petit bol.": "Pour the nuts into a small bowl.",
+ "Versez les œufs et laissez prendre environ 3 minutes à feu doux.": "Pour in the eggs and let them set for about 3 minutes over low heat.",
+ "¼ d'oignon rouge en fines tranches": "¼ red onion, thinly sliced",
+ "¼ de concombre en bâtonnets": "¼ cucumber, in sticks",
+ "¼ de concombre en dés": "¼ cucumber, diced",
+ "¼ tasse de fromage râpé": "¼ cup of grated cheese",
+ "¼ tasse de houmous": "¼ cup of hummus",
+ "¼ tasse de noix mélangées non salées": "¼ cup of unsalted mixed nuts",
+ "½ c. à thé de cannelle": "½ tsp of cinnamon",
+ "½ c. à thé de thym séché": "½ tsp of dried thyme",
+ "½ citron": "½ lemon",
+ "½ oignon en dés": "½ onion, diced",
+ "½ poivron en dés": "½ pepper, diced",
+ "½ tasse de bleuets": "½ cup of blueberries",
+ "½ tasse de farine": "½ cup of flour",
+ "½ tasse de flocons d'avoine": "½ cup of rolled oats",
+ "½ tasse de fraises et de bleuets": "½ cup of strawberries and blueberries",
+ "½ tasse de fromage cottage": "½ cup of cottage cheese",
+ "½ tasse de haricots blancs rincés": "½ cup of white beans, rinsed",
+ "½ tasse de haricots rouges rincés": "½ cup of red kidney beans, rinsed",
+ "½ tasse de maïs en crème (boîte)": "½ cup of creamed corn (canned)",
+ "½ tasse de petits fruits mélangés": "½ cup of mixed berries",
+ "½ tasse de pois chiches rincés": "½ cup of chickpeas, rinsed",
+ "½ tasse de quinoa": "½ cup of quinoa",
+ "½ tasse de riz": "½ cup of rice",
+ "½ tasse de riz brun": "½ cup of brown rice",
+ "½ tasse de tomates cerises coupées en deux": "½ cup of cherry tomatoes, halved",
+ "¾ tasse de fromage cottage": "¾ cup of cottage cheese",
+ "¾ tasse de yaourt grec nature": "¾ cup of plain Greek yogurt",
+ "Égouttez le thon et rincez les haricots blancs.": "Drain the tuna and rinse the white beans.",
+ "Étalez la tortilla et disposez la dinde et le fromage au centre.": "Lay out the tortilla and place the turkey and cheese in the centre.",
+ "⅓ tasse de granola": "⅓ cup of granola",
+ "Au restaurant ou à la maison, prenez votre plat en photo, vu du dessus : l'outil identifie les protéines présentes, estime les autres nutriments et vous dit si le plat couvre bien vos besoins — les protéines surtout.": "At the restaurant or at home, photograph your dish from above: the tool identifies the protein present, estimates the other nutrients and tells you whether the dish covers your needs well — protein above all.",
+ "Autres nutriments estimés": "Other estimated nutrients",
+ "Bonne voie": "On track",
+ "Copié! Collez-le où vous voulez.": "Copied! Paste it wherever you like.",
+ "D'ici là, la Jauge dans « Mes repas » calcule déjà votre cible de protéines du jour.": "In the meantime, the Gauge in “My meals” already calculates your daily protein target.",
+ "En démarrage": "Getting started",
+ "Entrez votre poids en kilogrammes (entre 40 et 200) pour voir votre cible.": "Enter your weight in kilograms (between 40 and 200) to see your target.",
+ "Excellente journée": "Excellent day",
+ "Idée de repas": "Meal idea",
+ "Idées de repas": "Meal ideas",
+ "J'ai mangé ceci ✓ — comptez ces protéines dans ma journée": "I ate this ✓ — count this protein in my day",
+ "Journée parfaite": "Perfect day",
+ "L'analyse arrive très bientôt.": "The analysis is coming very soon.",
+ "L'analyse n'a pas fonctionné.": "The analysis didn't work.",
+ "Lancez votre journée": "Start your day",
+ "Ma liste d'épicerie Strong 55": "My Strong 55 grocery list",
+ "Mangé ✓ — compté dans votre journée (touchez pour retirer)": "Eaten ✓ — counted in your day (tap to remove)",
+ "Photographiez votre assiette": "Photograph your plate",
+ "Pour l'instant, aucune analyse n'est faite et votre photo ne quitte pas votre téléphone.": "For now, no analysis is done and your photo never leaves your phone.",
+ "Protéines estimées": "Estimated protein",
+ "Reprenez-la en vous assurant qu'elle est nette et bien éclairée, puis relancez l'analyse.": "Retake it making sure it's clear and well lit, then run the analysis again.",
+ "Repéré dans votre frigo": "Spotted in your fridge",
+ "Rien d'utilisable dans cette photo.": "Nothing usable in this photo.",
+ "Votre cible « Protéger mes muscles » : assez pour protéger vos muscles, vos os et votre autonomie — sans excès.": "Your “Protect my muscles” target: enough to protect your muscles, your bones and your independence — without excess.",
+ "Votre cible « Rebâtir ma force » : le haut de la fourchette, pour reprendre du muscle — ou protéger celui que vous avez pendant une perte de poids avec un GLP-1 (Ozempic).": "Your “Rebuild my strength” target: the top of the range, to regain muscle — or protect the muscle you have during weight loss with a GLP-1 (Ozempic).",
+ "Votre cible « Rester en forme » : le plancher qui protège vos muscles au quotidien.": "Your “Stay in shape” target: the floor that protects your muscles every day.",
+ "Votre photo est prête et l'outil est en place : il ne manque que le branchement du service d'analyse, en cours de préparation.": "Your photo is ready and the tool is in place: all that's missing is connecting the analysis service, which is being prepared.",
+ "Vérifiez votre connexion, puis touchez « Analyser ma photo » pour réessayer.": "Check your connection, then tap “Analyze my photo” to try again.",
+ "✓ Copiée — collez-la dans vos notes ou votre application d'épicerie.": "✓ Copied — paste it into your notes or your grocery app.",
+ "✓ Merci ! Le guide « Protéger vos muscles pendant un GLP-1 (Ozempic) » est en route vers votre boîte courriel (démo de maquette).": "✓ Thank you! The guide “Protecting your muscles during a GLP-1 (Ozempic)” is on its way to your inbox (mockup demo).",
+ "✓ Portion Strong 55 prise — 25 g comptés (touchez pour retirer)": "✓ Strong 55 serving taken — 25 g counted (tap to remove)",
+ ", ≈ 3,25 $ CA par personne, 15 minutes.": ", ≈ US$3.25 per person, 15 minutes.",
+ "Dès 49 $ CA": "Over US$49",
+ "g de protéines dans cette assiette": "g of protein in this plate",
+ "— magnésium glycinate, oméga-3 EPA/DHA et collagène hydrolysé — accompagne la récupération après l'effort : confort musculaire et articulaire, raideurs. Il ne promet pas de traiter une douleur ni un mal de dos. Vous prenez un anticoagulant ou vous avez une maladie rénale? Parlez-en d'abord à votre pharmacien ou à votre médecin.": "— magnesium glycinate, omega-3 EPA/DHA and hydrolyzed collagen — supports recovery after exercise: muscle and joint comfort, stiffness. It does not promise to treat pain or back pain. Do you take a blood thinner or have kidney disease? Talk to your pharmacist or doctor first."
+};
+function s55Norm(s) { return String(s).replace(/\u2019/g, "'").replace(/\s+/g, " ").trim(); }
+function s55Tr(fr) {
+  if (S55_LANG !== "en") return fr;
+  var v = S55_DICT[s55Norm(fr)];
+  return v != null ? v : fr;
+}
+var s55OrigText = new WeakMap();
+var s55OrigAttr = new WeakMap();
+var S55_ATTRS = ["alt", "placeholder", "aria-label", "title"];
+function s55Appliquer() {
+  var racine = document.body;
+  if (!racine) return;
+  document.documentElement.lang = S55_LANG === "en" ? "en" : "fr-CA";
+  document.title = s55Tr("Strong 55 — Fort après 55 ans");
+  var bf = document.getElementById("lang-fr"), be = document.getElementById("lang-en");
+  if (bf) bf.setAttribute("aria-pressed", S55_LANG === "fr" ? "true" : "false");
+  if (be) be.setAttribute("aria-pressed", S55_LANG === "en" ? "true" : "false");
+  var walker = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      if (p.tagName === "SCRIPT" || p.tagName === "STYLE") return NodeFilter.FILTER_REJECT;
+      if (p.closest("svg") || p.closest(".lang-toggle")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var noeuds = [], n;
+  while ((n = walker.nextNode())) noeuds.push(n);
+  noeuds.forEach(function (node) {
+    if (!s55OrigText.has(node)) s55OrigText.set(node, node.nodeValue);
+    var orig = s55OrigText.get(node);
+    var cible = orig;
+    if (S55_LANG === "en") {
+      var en = S55_DICT[s55Norm(orig)];
+      if (en != null) {
+        var m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        cible = (m ? m[1] : "") + en + (m ? m[3] : "");
+      }
+    }
+    if (node.nodeValue !== cible) node.nodeValue = cible;
+  });
+  racine.querySelectorAll("[alt], [placeholder], [aria-label], [title]").forEach(function (el) {
+    if (el.closest(".lang-toggle")) return;
+    var store = s55OrigAttr.get(el);
+    if (!store) { store = {}; s55OrigAttr.set(el, store); }
+    S55_ATTRS.forEach(function (a) {
+      if (!el.hasAttribute(a)) return;
+      if (!(a in store)) store[a] = el.getAttribute(a);
+      var origA = store[a], cibleA = origA;
+      if (S55_LANG === "en") { var enA = S55_DICT[s55Norm(origA)]; if (enA != null) cibleA = enA; }
+      if (el.getAttribute(a) !== cibleA) el.setAttribute(a, cibleA);
+    });
+  });
+}
+function s55SetText(el, fr) {
+  if (!el) return;
+  el.textContent = fr;
+  var node = el.firstChild;
+  if (node && node.nodeType === 3) {
+    s55OrigText.set(node, fr);
+    if (S55_LANG === "en") { var en = S55_DICT[s55Norm(fr)]; if (en != null) node.nodeValue = en; }
+  }
+}
+function s55SetLang(l) {
+  if (l !== "en" && l !== "fr") return;
+  S55_LANG = l;
+  try { localStorage.setItem("s55_lang", l); } catch (e) {}
+  ["appliquerProfil", "rendreExercices", "rendreProteines", "rendreSemaine", "s55mBuildCards", "s55mRefresh"].forEach(function (f) {
+    if (typeof window[f] === "function") { try { window[f](); } catch (e) {} }
+  });
+  s55Appliquer();
+}
+var s55BtnFr = document.getElementById("lang-fr"), s55BtnEn = document.getElementById("lang-en");
+if (s55BtnFr) s55BtnFr.addEventListener("click", function () { s55SetLang("fr"); });
+if (s55BtnEn) s55BtnEn.addEventListener("click", function () { s55SetLang("en"); });
+s55Appliquer();
+</script>
+<script>
   // --- Navigation entre les vues ---
   function montrerVue(id) {
     document.querySelectorAll(".vue").forEach(function (v) {
@@ -1565,7 +2542,7 @@
     var message = document.getElementById("jauge-message");
     boite.classList.add("visible");
     if (!poids || poids < 40 || poids > 200) {
-      message.textContent = "Entrez votre poids en kilogrammes (entre 40 et 200) pour voir votre cible.";
+      s55SetText(message, "Entrez votre poids en kilogrammes (entre 40 et 200) pour voir votre cible.");
       return;
     }
     var cible = Math.round(poids * facteur);
@@ -1575,7 +2552,7 @@
     document.getElementById("jauge-nombre").textContent = cible;
     document.getElementById("jauge-par-repas").textContent = parRepas + " g";
     document.getElementById("jauge-restant").textContent = restant + " g";
-    message.textContent = messagesJauge[String(facteur)] || "";
+    s55SetText(message, messagesJauge[String(facteur)] || "");
     var deg = -80 + Math.max(0, Math.min(160, (cible - 40) / 160 * 160));
     document.getElementById("aiguille").style.transform = "rotate(" + deg + "deg)";
     document.getElementById("plan-cible").textContent = cible + " g";
@@ -1586,9 +2563,9 @@
   });
   document.getElementById("bouton-copier").addEventListener("click", function () {
     var nombre = document.getElementById("jauge-nombre").textContent;
-    var texte = "Ma cible Strong 55 : " + nombre + " g de protéines par jour.";
+    var texte = S55_LANG === "en" ? "My Strong 55 target: " + nombre + " g of protein per day." : "Ma cible Strong 55 : " + nombre + " g de protéines par jour.";
     var msg = document.getElementById("copie-msg");
-    function fait() { msg.textContent = "Copié! Collez-le où vous voulez."; }
+    function fait() { s55SetText(msg, "Copié! Collez-le où vous voulez."); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(texte).then(fait).catch(function () { msg.textContent = texte; });
     } else {
@@ -1649,8 +2626,8 @@
         x.classList.toggle("actif", actif);
         x.setAttribute("aria-pressed", actif ? "true" : "false");
       });
-      document.getElementById("photo-titre-mode").textContent = textesPhoto[modePhoto].titre;
-      document.getElementById("photo-desc-mode").textContent = textesPhoto[modePhoto].desc;
+      s55SetText(document.getElementById("photo-titre-mode"), textesPhoto[modePhoto].titre);
+      s55SetText(document.getElementById("photo-desc-mode"), textesPhoto[modePhoto].desc);
       reinitialiserPhoto();
     });
   });
@@ -1689,7 +2666,7 @@
         data.idees.forEach(function (idee) {
           html += "<div class=\"idee-repas\"><b>" + echapperHtml(idee.titre || "Idée de repas") + "</b>";
           if (idee.description) html += "<p>" + echapperHtml(idee.description) + "</p>";
-          if (idee.proteines_g) html += "<p class=\"prot\">" + echapperHtml(idee.proteines_g) + " g de protéines</p>";
+          if (idee.proteines_g) html += "<p class=\"prot\">" + echapperHtml(idee.proteines_g) + (S55_LANG === "en" ? " g of protein" : " g de protéines") + "</p>";
           html += "</div>";
         });
       }
@@ -1725,12 +2702,13 @@
         else { ajouterProteines(ajoutPhoto.g); ajoutPhoto.fait = true; }
         boutonMange.classList.toggle("fait", ajoutPhoto.fait);
         boutonMange.setAttribute("aria-pressed", ajoutPhoto.fait ? "true" : "false");
-        boutonMange.textContent = ajoutPhoto.fait
+        s55SetText(boutonMange, ajoutPhoto.fait
           ? "Mangé ✓ — compté dans votre journée (touchez pour retirer)"
-          : "J'ai mangé ceci ✓ — comptez ces protéines dans ma journée";
+          : "J'ai mangé ceci ✓ — comptez ces protéines dans ma journée");
       });
     }
-    boiteResultat.scrollIntoView({ behavior: "smooth", block: "center" });
+    s55Appliquer();
+      boiteResultat.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   document.getElementById("bouton-analyser").addEventListener("click", function () {
     if (!fichierPhoto) return;
@@ -1743,6 +2721,7 @@
         "Pour l'instant, aucune analyse n'est faite et votre photo ne quitte pas votre téléphone. " +
         "D'ici là, la Jauge dans « Mes repas » calcule déjà votre cible de protéines du jour.</div>";
       boiteResultat.classList.add("visible");
+      s55Appliquer();
       boiteResultat.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -1896,13 +2875,16 @@
       (score > 0 ? "En démarrage" : "Lancez votre journée")));
     remplissage.style.width = score + "%";
     remplissage.style.background = couleur;
+    var scoreEl = document.getElementById("jauge-jour-score");
+    if (scoreEl) scoreEl.textContent = score + " %";
+    var disqueEl = document.getElementById("jauge-jour");
+    if (disqueEl) disqueEl.style.background = "conic-gradient(" + couleur + " " + Math.round(score * 3.6) + "deg, rgba(255,255,255,.10) 0deg)";
     var motEl = document.getElementById("jauge-jour-mot");
-    motEl.textContent = mot + " · " + score + " %";
+    motEl.textContent = s55Tr(mot) + " · " + score + " %";
     motEl.style.color = couleur;
-    document.getElementById("jauge-jour-detail").textContent =
-      prot + " g / " + obj + " g de protéines · " + faits +
-      (faits > 1 ? " exercices faits" : " exercice fait") +
-      " (objectif : " + EXO_OBJECTIF_JOUR + ")";
+    document.getElementById("jauge-jour-detail").textContent = S55_LANG === "en"
+      ? prot + " g / " + obj + " g of protein · " + faits + (faits > 1 ? " exercises done" : " exercise done") + " (goal: " + EXO_OBJECTIF_JOUR + ")"
+      : prot + " g / " + obj + " g de protéines · " + faits + (faits > 1 ? " exercices faits" : " exercice fait") + " (objectif : " + EXO_OBJECTIF_JOUR + ")";
   }
 
   // --- Profil : pastilles âge et niveau ---
@@ -1913,9 +2895,14 @@
     document.querySelectorAll("[data-niveau]").forEach(function (b) {
       b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-niveau"), 10) === profilExo.niveau ? "true" : "false");
     });
-    document.getElementById("exo-resume-profil").textContent =
-      "Pour une personne de " + EXO_AGES[profilExo.age] + ", niveau " + EXO_NIVEAUX[profilExo.niveau].toLowerCase() +
-      " : la liste ET les doses s'ajustent à ce profil — les exercices trop exigeants sont retirés, et des exercices très doux pensés pour votre tranche d'âge s'ajoutent.";
+    var resumeProfilEl = document.getElementById("exo-resume-profil");
+    if (S55_LANG === "en") {
+      resumeProfilEl.textContent = "For a person aged " + s55Tr(EXO_AGES[profilExo.age]) + ", " + s55Tr(EXO_NIVEAUX[profilExo.niveau]).toLowerCase() + " level: the list AND the doses adjust to this profile — exercises that are too demanding are removed, and very gentle exercises designed for your age group are added.";
+    } else {
+      resumeProfilEl.textContent =
+        "Pour une personne de " + EXO_AGES[profilExo.age] + ", niveau " + EXO_NIVEAUX[profilExo.niveau].toLowerCase() +
+        " : la liste ET les doses s'ajustent à ce profil — les exercices trop exigeants sont retirés, et des exercices très doux pensés pour votre tranche d'âge s'ajoutent.";
+    }
   }
   document.querySelectorAll("[data-age]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1948,7 +2935,7 @@
     var liste = document.getElementById("exo-liste");
     var pourProfil = exercicesPourProfil();
     var compte = document.getElementById("exo-compte");
-    if (compte) compte.textContent = pourProfil.length + (pourProfil.length > 1 ? " exercices" : " exercice") + " pour votre profil";
+    if (compte) compte.textContent = S55_LANG === "en" ? pourProfil.length + (pourProfil.length > 1 ? " exercises" : " exercise") + " for your profile" : pourProfil.length + (pourProfil.length > 1 ? " exercices" : " exercice") + " pour votre profil";
     liste.innerHTML = pourProfil.map(function (ex) {
       var fait = faits.indexOf(ex.id) >= 0;
       return "<article class=\"exo-carte\">" +
@@ -1959,6 +2946,7 @@
         "<button type=\"button\" class=\"btn-fait" + (fait ? " fait" : "") + "\" data-fait=\"" + ex.id + "\" aria-pressed=\"" + (fait ? "true" : "false") + "\">" +
         (fait ? "Fait ✓ — touchez pour retirer" : "Fait ✓") + "</button></div></article>";
     }).join("");
+    s55Appliquer();
   }
   document.getElementById("exo-liste").addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-fait]");
@@ -1979,9 +2967,9 @@
     document.getElementById("exo-poids-out").textContent = poidsExo + " kg";
     document.getElementById("exo-cible").textContent = cible;
     document.getElementById("exo-cible-2").textContent = cible;
-    document.getElementById("exo-fourchette").textContent =
-      "Fourchette PROT-AGE pour " + poidsExo + " kg : " + Math.round(poidsExo * 1.0) + " à " + Math.round(poidsExo * 1.2) +
-      " g par jour — valeur retenue : " + cible + " g (1,2 g/kg).";
+    document.getElementById("exo-fourchette").textContent = S55_LANG === "en"
+      ? "PROT-AGE range for " + poidsExo + " kg: " + Math.round(poidsExo * 1.0) + " to " + Math.round(poidsExo * 1.2) + " g per day — value used: " + cible + " g (1.2 g/kg)."
+      : "Fourchette PROT-AGE pour " + poidsExo + " kg : " + Math.round(poidsExo * 1.0) + " à " + Math.round(poidsExo * 1.2) + " g par jour — valeur retenue : " + cible + " g (1,2 g/kg).";
     var deg = -80 + Math.max(0, Math.min(160, (cible - 40) / 160 * 160));
     document.getElementById("exo-aiguille").style.transform = "rotate(" + deg + "deg)";
     var entree = entreeJour();
@@ -1993,8 +2981,9 @@
     var remplissage = document.getElementById("exo-remplissage");
     remplissage.style.width = Math.min(100, pct) + "%";
     remplissage.classList.toggle("atteint", consomme >= cible);
-    document.getElementById("exo-pct").textContent =
-      pct + " % de l'objectif" + (consomme >= cible ? " — objectif atteint, bravo!" : "");
+    document.getElementById("exo-pct").textContent = S55_LANG === "en"
+      ? pct + "% of goal" + (consomme >= cible ? " — goal reached, well done!" : "")
+      : pct + " % de l'objectif" + (consomme >= cible ? " — objectif atteint, bravo!" : "");
   }
   curseurPoids.addEventListener("input", function () {
     poidsExo = parseInt(curseurPoids.value, 10) || 75;
@@ -2178,7 +3167,7 @@ var MEALS={
   };
   // --- Mes repas : plan de journée complet (système repris de la vitrine, v9) ---
   // La cible vient de la Jauge de l'application (#jauge-nombre), pas d'une deuxième jauge.
-  function s55mFmtCost(n) { return n.toFixed(2).replace(".", ",") + " $"; }
+  function s55mFmtCost(n) { return S55_LANG === "en" ? "US$" + n.toFixed(2) : n.toFixed(2).replace(".", ",") + " $ CA"; }
 
   var s55mIdx = { dej: 0, diner: 0, souper: 0, collation: 0 };
   var s55mGrid = document.getElementById("s55mGrid");
@@ -2198,12 +3187,12 @@ var MEALS={
       var mange = ((eJour.repas || []).indexOf(slot + ":" + s55mIdx[slot]) >= 0);
       var card = document.createElement("article");
       card.className = "s55m-card";
-      card.innerHTML = '<button type="button" class="s55m-photo" data-s55m-detail="' + slot + '" aria-label="Obtenez la liste d\u2019épicerie et la recette : ' + idea.name + '"><img src="' + idea.img + '" alt="' + idea.alt + '" /></button>' +
+      card.innerHTML = '<button type="button" class="s55m-photo" data-s55m-detail="' + slot + '" aria-label="' + s55Tr("Obtenez la liste d'épicerie et la recette") + " : " + s55Tr(idea.name) + '"><img src="' + idea.img + '" alt="' + idea.alt + '" /></button>' +
         '<div class="s55m-body"><span class="s55m-slot">' + m.label + ' · cible ≈ <span data-s55m-target="' + slot + '"></span> g</span>' +
         '<h3>' + idea.name + '</h3>' +
         (idea.note ? '<p class="s55m-note">' + idea.note + '</p>' : '') +
-        '<div class="s55m-foot"><span class="s55m-prot">' + idea.prot + ' g de protéines</span>' +
-        '<span class="s55m-cost">≈ ' + s55mFmtCost(idea.cost) + ' par personne</span>' +
+        '<div class="s55m-foot"><span class="s55m-prot">' + idea.prot + (S55_LANG === "en" ? ' g of protein' : ' g de protéines') + '</span>' +
+        '<span class="s55m-cost">≈ ' + s55mFmtCost(idea.cost) + (S55_LANG === "en" ? ' per person' : ' par personne') + '</span>' +
         '<button type="button" class="s55m-eaten' + (mange ? ' fait' : '') + '" data-s55m-eaten="' + slot + '" aria-pressed="' + (mange ? 'true' : 'false') + '">' + (mange ? 'Mangé ✓ — touchez pour retirer' : 'J\u2019ai mangé ceci ✓') + '</button>' +
         '<button type="button" class="btn btn-fantome s55m-btn-sm" data-s55m-another="' + slot + '">Une autre idée</button>' +
         '<button type="button" class="btn btn-cuivre s55m-detail-btn" data-s55m-detail="' + slot + '">Obtenez la liste d\u2019épicerie et la recette</button></div></div>';
@@ -2234,6 +3223,7 @@ var MEALS={
     s55mGrid.querySelectorAll("[data-s55m-detail]").forEach(function (b) {
       b.addEventListener("click", function () { s55mOpenDetail(b.getAttribute("data-s55m-detail")); });
     });
+    s55Appliquer();
     s55mBuilt = true;
   }
 
@@ -2257,9 +3247,13 @@ var MEALS={
     var avec = total + portion;
     rendrePortion();
     if (avec >= target) {
-      s55mTotalEl.innerHTML = "Total de la journée — Repas : <b>" + total + " g</b> + votre portion Strong 55 : <b>25 g</b> = <b>" + avec + " g</b> — cible " + target + " g : atteinte. ✓";
+      s55mTotalEl.innerHTML = S55_LANG === "en"
+      ? "Daily total — Meals: <b>" + total + " g</b> + your Strong 55 serving: <b>25 g</b> = <b>" + avec + " g</b> — target " + target + " g: reached. ✓"
+      : "Total de la journée — Repas : <b>" + total + " g</b> + votre portion Strong 55 : <b>25 g</b> = <b>" + avec + " g</b> — cible " + target + " g : atteinte. ✓";
     } else {
-      s55mTotalEl.innerHTML = "Total de la journée — Repas : <b>" + total + " g</b> + votre portion Strong 55 : <b>25 g</b> = <b>" + avec + " g</b> — cible " + target + " g : il manque environ " + (target - avec) + " g. Essayez « Une autre idée » sur un repas, ou ajoutez un œuf, un yaourt grec ou une poignée de noix.";
+      s55mTotalEl.innerHTML = S55_LANG === "en"
+      ? "Daily total — Meals: <b>" + total + " g</b> + your Strong 55 serving: <b>25 g</b> = <b>" + avec + " g</b> — target " + target + " g: about " + (target - avec) + " g missing. Try \u201cAnother idea\u201d on a meal, or add an egg, Greek yogurt or a handful of nuts."
+      : "Total de la journée — Repas : <b>" + total + " g</b> + votre portion Strong 55 : <b>25 g</b> = <b>" + avec + " g</b> — cible " + target + " g : il manque environ " + (target - avec) + " g. Essayez « Une autre idée » sur un repas, ou ajoutez un œuf, un yaourt grec ou une poignée de noix.";
     }
   }
 
@@ -2287,9 +3281,9 @@ var MEALS={
     var fait = !!entreeJour().portion55;
     boutonPortion.setAttribute("aria-pressed", fait ? "true" : "false");
     boutonPortion.classList.toggle("portion-faite", fait);
-    boutonPortion.textContent = fait
+    s55SetText(boutonPortion, fait
       ? "✓ Portion Strong 55 prise — 25 g comptés (touchez pour retirer)"
-      : "Ma portion Strong 55 du jour (≈ 25 g) — touchez quand c'est pris";
+      : "Ma portion Strong 55 du jour (≈ 25 g) — touchez quand c'est pris");
   }
   if (boutonPortion) {
     boutonPortion.addEventListener("click", function () {
@@ -2312,8 +3306,8 @@ var MEALS={
   });
   document.getElementById("s55mGroceryCopy").addEventListener("click", function () {
     var items = s55mBuildGrocery();
-    var txt = "Ma liste d\u2019épicerie Strong 55 (cible : " + s55mTarget() + " g de protéines)\n" + items.map(function (g) { return "• " + g; }).join("\n");
-    var done = function () { document.getElementById("s55mGroceryMsg").textContent = "✓ Copiée — collez-la dans vos notes ou votre application d\u2019épicerie."; };
+    var txt = (S55_LANG === "en" ? "My Strong 55 grocery list (target: " + s55mTarget() + " g of protein)" : "Ma liste d\u2019épicerie Strong 55 (cible : " + s55mTarget() + " g de protéines)") + "\n" + items.map(function (g) { return "• " + s55Tr(g); }).join("\n");
+    var done = function () { s55SetText(document.getElementById("s55mGroceryMsg"), "✓ Copiée — collez-la dans vos notes ou votre application d\u2019épicerie."); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done).catch(done);
     } else { done(); }
@@ -2325,9 +3319,9 @@ var MEALS={
   function s55mOpenDetail(slot) {
     var m = MEALS[slot], idea = m.ideas[s55mIdx[slot]], det = MEAL_DETAILS[slot][s55mIdx[slot]];
     var img = document.getElementById("s55mModalImg");
-    img.src = idea.img; img.alt = idea.alt;
-    document.getElementById("s55mModalSlot").textContent = m.label + " · recette et liste d\u2019épicerie";
-    document.getElementById("s55mModalTitle").textContent = idea.name;
+    img.src = idea.img; img.alt = s55Tr(idea.alt);
+    document.getElementById("s55mModalSlot").textContent = s55Tr(m.label) + (S55_LANG === "en" ? " · recipe and grocery list" : " · recette et liste d\u2019épicerie");
+    s55SetText(document.getElementById("s55mModalTitle"), idea.name);
     document.getElementById("s55mModalProt").textContent = idea.prot + " g";
     document.getElementById("s55mModalCost").textContent = "≈ " + s55mFmtCost(idea.cost);
     var ol = document.getElementById("s55mModalSteps");
@@ -2344,6 +3338,7 @@ var MEALS={
       li.textContent = s;
       ul.appendChild(li);
     });
+    s55Appliquer();
     s55mLastFocus = document.activeElement;
     s55mModal.hidden = false;
     s55mModal.querySelector(".s55m-modal-carte").scrollTop = 0;
@@ -2445,9 +3440,10 @@ var MEALS={
   // --- Guide gratuit (vue Apprendre) ---
   document.getElementById("guideForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    document.getElementById("guideMsg").textContent = "✓ Merci ! Le guide « Protéger vos muscles pendant un GLP-1 (Ozempic) » est en route vers votre boîte courriel (démo de maquette).";
+    s55SetText(document.getElementById("guideMsg"), "✓ Merci ! Le guide « Protéger vos muscles pendant un GLP-1 (Ozempic) » est en route vers votre boîte courriel (démo de maquette).");
     this.reset();
   });
+  s55Appliquer();
 </script>
 </body>
 </html>
