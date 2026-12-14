@@ -46,7 +46,7 @@
   /* ===== Barre du haut ===== */
   .appbar{
     position:sticky;top:0;z-index:20;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
     background:rgba(6,15,34,.92);backdrop-filter:blur(8px);
     border-bottom:1px solid rgba(255,255,255,.12);
     padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));
@@ -448,6 +448,16 @@
   nav.barre button.bar-photo.actif{color:var(--cuivre-2)}
   nav.barre button.bar-photo.actif .bar-photo-rond{background:var(--cuivre-2)}
 
+  /* ===== Jauge du jour (en haut, toutes les vues) ===== */
+  .jauge-jour{flex:1 1 100%;margin-top:2px}
+  .jauge-jour-haut{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .jauge-jour-titre{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--doux)}
+  .jauge-jour-mot{font-size:.95rem;font-weight:800}
+  .jauge-jour-piste{height:14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);overflow:hidden;margin-top:6px}
+  .jauge-jour-remplissage{height:100%;width:0%;border-radius:999px;background:#e05d4f;transition:width .6s ease,background-color .6s ease}
+  .jauge-jour-detail{font-size:.84rem;color:var(--doux);margin-top:5px}
+  .prot-ajout{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(87,178,106,.14);border:1px solid rgba(87,178,106,.45);color:var(--texte);font-size:.95rem}
+
   /* ===== Vue Photo ===== */
   .modes-photo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
   .mode-photo{
@@ -653,6 +663,11 @@
     <button class="btn-menu" id="btn-menu" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="panneau-menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
     </button>
+    <div class="jauge-jour" id="jauge-jour" aria-label="Votre journée en un coup d'œil">
+      <div class="jauge-jour-haut"><span class="jauge-jour-titre">Votre journée</span><span class="jauge-jour-mot" id="jauge-jour-mot">Lancez votre journée · 0 %</span></div>
+      <div class="jauge-jour-piste"><div class="jauge-jour-remplissage" id="jauge-jour-remplissage"></div></div>
+      <p class="jauge-jour-detail" id="jauge-jour-detail">0 g de protéines · 0 exercice fait</p>
+    </div>
   </header>
 
   <!-- Menu secondaire (en-tête) -->
@@ -1673,6 +1688,10 @@
       if (typeof data.proteines_g === "number") {
         html += "<h3>Protéines estimées</h3>" +
           "<p class=\"jauge-gros\"><span class=\"nombre\">" + data.proteines_g + "</span> g de protéines dans cette assiette</p>";
+        if (data.proteines_g > 0 && typeof ajouterProteines === "function") {
+          ajouterProteines(data.proteines_g);
+          html += "<p class=\"prot-ajout\">✓ " + data.proteines_g + " g ajoutés à votre journée — regardez la jauge en haut de l'application.</p>";
+        }
       }
       if (data.nutriments && data.nutriments.length) {
         html += "<h3>Autres nutriments estimés</h3><div class=\"nutriments\">" +
@@ -1833,6 +1852,37 @@
   }
   function sauverJournal() { s55Ecrire("s55_journal", journalExo); }
 
+  // --- Jauge du jour (en haut de l'application, toutes les vues) ---
+  // Score = moyenne de la progression protéines (consommées / objectif,
+  // plafonnée à 100 %) et de la progression exercices (faits / 3,
+  // plafonnée à 100 %). Rouge < 40 %, jaune 40-79 %, vert 80 % et +.
+  var EXO_OBJECTIF_JOUR = 3;
+  function rendreJaugeJour() {
+    var remplissage = document.getElementById("jauge-jour-remplissage");
+    if (!remplissage) return;
+    var e = entreeJour();
+    var obj = e.objectif || objectifExo();
+    var prot = e.proteines || 0;
+    var faits = (e.exercices || []).length;
+    var pctProt = obj > 0 ? Math.min(100, prot / obj * 100) : 0;
+    var pctExo = Math.min(100, faits / EXO_OBJECTIF_JOUR * 100);
+    var score = Math.round((pctProt + pctExo) / 2);
+    var couleur = score >= 80 ? "#57b26a" : (score >= 40 ? "#e8b93e" : "#e05d4f");
+    var mot = score >= 100 ? "Journée parfaite" :
+      (score >= 80 ? "Excellente journée" :
+      (score >= 40 ? "Bonne voie" :
+      (score > 0 ? "En démarrage" : "Lancez votre journée")));
+    remplissage.style.width = score + "%";
+    remplissage.style.background = couleur;
+    var motEl = document.getElementById("jauge-jour-mot");
+    motEl.textContent = mot + " · " + score + " %";
+    motEl.style.color = couleur;
+    document.getElementById("jauge-jour-detail").textContent =
+      prot + " g / " + obj + " g de protéines · " + faits +
+      (faits > 1 ? " exercices faits" : " exercice fait") +
+      " (objectif : " + EXO_OBJECTIF_JOUR + ")";
+  }
+
   // --- Profil : pastilles âge et niveau ---
   function appliquerProfil() {
     document.querySelectorAll("[data-age]").forEach(function (b) {
@@ -1953,6 +2003,7 @@
   // --- Rapport de la semaine (7 derniers jours, journal local) ---
   var JOURS_COURTS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
   function rendreSemaine() {
+    rendreJaugeJour();
     var jours = [];
     var totalExos = 0, totalProt = 0, joursActifs = 0, joursObjectif = 0, aDesDonnees = false;
     for (var i = 6; i >= 0; i--) {
