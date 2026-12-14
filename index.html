@@ -194,6 +194,17 @@
   .carte p{margin-top:8px;color:var(--doux);font-size:1.02rem}
   .carte p b{color:var(--creme)}
 
+  /* ===== Rappel d'achat — carte CTA vers la Boutique ===== */
+  .carte-cta{
+    background:linear-gradient(160deg,rgba(206,143,78,.22),rgba(206,143,78,.06));
+    border:2px solid var(--cuivre);border-radius:20px;
+    padding:22px 20px;margin-top:20px;text-align:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.28);
+  }
+  .carte-cta p{color:var(--creme);font-size:1.05rem}
+  .carte-cta p b{color:var(--or)}
+  .carte-cta .btn{margin-top:16px}
+
   /* ===== Bande visuelle de vue ===== */
   .bande-vue{position:relative;border-radius:20px;overflow:hidden;margin:18px 18px 0;box-shadow:0 14px 30px rgba(0,0,0,.35)}
   .bande-vue .bv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -251,6 +262,126 @@
     background:rgba(206,143,78,.14);border:1px solid rgba(206,143,78,.4);
     border-radius:999px;padding:6px 13px;font-size:.94rem;font-weight:600;
   }
+
+  /* ===== Mes repas — plan de journée complet (v9, système repris de la vitrine) ===== */
+  .s55m-target{color:var(--doux);margin-top:8px;font-size:1.02rem}
+  .s55m-target b{color:var(--or)}
+  .s55m-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  @media (max-width:359px){.s55m-grid{grid-template-columns:1fr}}
+  .s55m-card{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .s55m-photo{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;padding:0;border:0;background:none;cursor:pointer}
+  .s55m-photo img{width:100%;height:100%;object-fit:cover}
+  .s55m-photo:focus-visible{outline:3px solid var(--cuivre);outline-offset:-3px}
+  .s55m-body{padding:12px 13px 14px;display:flex;flex-direction:column;flex:1}
+  .s55m-slot{color:var(--cuivre-2);font-weight:800;font-size:.72rem;letter-spacing:1.1px;text-transform:uppercase}
+  .s55m-card h3{font-size:1rem;margin-top:5px;line-height:1.28}
+  .s55m-note{color:var(--doux);font-size:.88rem;margin-top:5px}
+  .s55m-foot{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  .s55m-prot{font-weight:900;font-size:1.12rem;color:var(--or)}
+  .s55m-cost{color:var(--pale);font-weight:700;font-size:.9rem}
+  .s55m-btn-sm{min-height:52px;padding:9px 12px;font-size:.95rem;border-radius:12px;width:100%}
+  .s55m-detail-btn{min-height:56px;padding:10px 12px;font-size:.98rem;border-radius:12px;width:100%}
+  .s55m-total{margin-top:16px;background:linear-gradient(120deg,var(--nuit-3),var(--nuit-profond));border:1px solid var(--ligne);border-radius:16px;padding:15px 17px;font-size:1rem}
+  .s55m-total b{color:var(--or);font-size:1.12rem}
+  .s55m-grocery{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:16px;padding:18px;margin-top:14px}
+  .s55m-grocery h3{font-size:1.15rem;margin-bottom:8px}
+  .s55m-grocery ul{margin:0 0 14px;padding-left:20px}
+  .s55m-grocery li{margin:4px 0}
+  .s55m-copie-msg{color:var(--vert);font-weight:700;font-size:.95rem;min-height:1.2em;margin-top:8px}
+
+  /* Panneau détail d'un repas — recette + liste d'épicerie de ce repas (plein écran mobile) */
+  .s55m-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+  .s55m-modal[hidden]{display:none}
+  .s55m-modal-fond{position:absolute;inset:0;background:rgba(4,9,20,.72)}
+  .s55m-modal-carte{position:relative;background:var(--nuit-2);color:var(--texte);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;border-top:1px solid var(--ligne);-webkit-overflow-scrolling:touch}
+  .s55m-modal-photo{aspect-ratio:16/9;overflow:hidden}
+  .s55m-modal-photo img{width:100%;height:100%;object-fit:cover}
+  .s55m-modal-corps{padding:18px 18px calc(26px + env(safe-area-inset-bottom))}
+  .s55m-modal-corps h3{font-size:1.35rem;line-height:1.2;margin-top:6px}
+  .s55m-modal-corps h4{font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin:24px 0 6px}
+  .s55m-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .s55m-stats div{background:var(--nuit-3);border:1px solid var(--ligne);border-radius:12px;padding:9px 14px}
+  .s55m-stats b{font-weight:900;font-size:1.25rem;display:block;color:var(--or);line-height:1.1}
+  .s55m-stats span{font-size:.8rem;color:var(--doux)}
+  .s55m-ing{margin:6px 0 0;padding-left:20px}
+  .s55m-ing li{margin:5px 0}
+  .s55m-steps{margin:6px 0 0;padding-left:22px}
+  .s55m-steps li{margin:9px 0;font-size:1.02rem}
+  .s55m-modal-fermer{position:absolute;top:12px;right:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:var(--cuivre);color:var(--nuit-profond);border:0;border-radius:999px;padding:12px 20px;min-height:52px;font-family:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .s55m-modal-fermer span{font-size:1.3rem;line-height:1}
+  .s55m-modal-fermer-bas{width:100%;margin-top:22px}
+
+  /* ===== Menu secondaire (en-tête, v9) ===== */
+  .btn-menu{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:52px;height:52px;border-radius:14px;cursor:pointer;
+    border:1.5px solid var(--cuivre);background:rgba(6,15,34,.35);color:var(--or);
+  }
+  .btn-menu svg{width:26px;height:26px}
+  .menu-fond{position:fixed;inset:0;z-index:40;background:rgba(4,9,20,.45)}
+  .menu-fond[hidden]{display:none}
+  .panneau-menu{
+    position:fixed;top:calc(72px + env(safe-area-inset-top));right:12px;z-index:41;
+    width:min(320px,calc(100vw - 24px));
+    max-height:calc(100dvh - 160px - env(safe-area-inset-top));overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:var(--nuit-2);border:1px solid var(--ligne);border-radius:18px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);padding:10px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .menu-soustitre{
+    color:var(--cuivre-2);font-weight:800;font-size:.74rem;letter-spacing:1.6px;
+    text-transform:uppercase;padding:10px 16px 2px;
+  }
+  .menu-kit{padding-left:30px;font-weight:600}
+  .menu-fleche{margin-left:auto;color:var(--or);font-size:1rem;line-height:1;transition:transform .2s ease}
+  .menu-sousmenu-toggle[aria-expanded="true"] .menu-fleche{transform:rotate(90deg)}
+  .menu-kits-liste{display:flex;flex-direction:column;gap:6px}
+  .menu-kits-liste[hidden]{display:none}
+  .panneau-menu[hidden]{display:none}
+  .menu-item{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    padding:15px 16px;border-radius:12px;border:1px solid transparent;
+    background:rgba(255,255,255,.04);color:var(--texte);
+    font-size:1.05rem;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;
+  }
+  .menu-item:active{background:rgba(206,143,78,.16)}
+  .menu-item .menu-ici{display:none;margin-left:auto;color:var(--or);font-size:.8rem;font-weight:800;letter-spacing:.4px}
+  .menu-item.actif{background:rgba(206,143,78,.16);border-color:var(--ligne)}
+  .menu-item.actif .menu-ici{display:inline}
+  .menu-fermer{background:var(--cuivre);color:var(--nuit-profond);justify-content:center;border-color:var(--cuivre)}
+
+  /* ===== Vue Apprendre (v9, contenu repris de la vitrine) ===== */
+  .s55a-carte{margin-top:14px}
+  .s55a-cat{color:var(--cuivre-2);font-weight:800;font-size:.74rem;letter-spacing:1.4px;text-transform:uppercase}
+  .s55a-carte h3{font-size:1.12rem;margin-top:6px;line-height:1.3}
+  .s55a-carte p{color:var(--doux);margin-top:6px;font-size:1rem}
+  .s55a-btn{margin-top:12px;min-height:52px;padding:9px 16px;font-size:.98rem;border-radius:12px}
+  .s55a-article{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:18px;padding:18px;margin-top:14px}
+  .s55a-article h3{font-size:1.2rem;line-height:1.3}
+  .s55a-article p{margin-top:10px;color:var(--creme)}
+  .s55a-article ul{margin-top:8px;padding-left:20px}
+  .s55a-article li{margin:7px 0}
+  .s55a-photo{border-radius:18px;overflow:hidden;border:1px solid var(--ligne);margin-top:14px}
+  .s55a-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .s55a-guide input{
+    width:100%;border:2px solid var(--cuivre);background:#fff;color:#14213A;margin:0 0 12px;
+    border-radius:12px;padding:13px 14px;font-size:1.05rem;font-family:inherit;min-height:52px;
+  }
+  .s55a-guide-msg{color:var(--vert);font-weight:700;min-height:1.2em;margin-top:10px}
+
+  /* ===== Vue Qualité & normes (v9, contenu repris de la vitrine) ===== */
+  .s55q-table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:14px;background:var(--nuit-2);border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
+  .s55q-table th,.s55q-table td{padding:10px 11px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+  .s55q-table tr:last-child th,.s55q-table tr:last-child td{border-bottom:0}
+  .s55q-table thead th{color:var(--or);font-size:.98rem}
+  .s55q-table tbody th{color:var(--creme);font-weight:800}
+  .s55q-nous{color:var(--or);font-weight:700}
+  .s55q-eux{color:var(--pale)}
+  .s55q-commit{display:grid;gap:12px;margin-top:14px}
+  .s55q-trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .s55q-trust div{flex:1 1 40%;background:var(--nuit-2);border:1px solid var(--ligne);border-radius:12px;padding:12px 14px}
+  .s55q-trust b{font-weight:900;font-size:1.2rem;display:block;color:var(--or);line-height:1.15}
+  .s55q-trust span{font-size:.84rem;color:var(--doux)}
 
   /* ===== Pied de page ===== */
   footer{margin:34px 18px 0;text-align:center;color:var(--pale);font-size:.9rem;line-height:1.5}
@@ -492,8 +623,36 @@
 
   <header class="appbar">
     <div class="logo">STRONG <span class="accent">55</span><small>FORT APRÈS 55 ANS</small></div>
-    <span class="badge-test">VERSION TEST</span>
+    <button class="btn-menu" id="btn-menu" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="panneau-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
   </header>
+
+  <!-- Menu secondaire (en-tête) -->
+  <div class="menu-fond" id="menu-fond" hidden></div>
+  <div class="panneau-menu" id="panneau-menu" hidden role="menu" aria-label="Menu — tous les onglets">
+    <button type="button" class="menu-item" data-menu-vue="vue-accueil"><span class="menu-lib">Accueil</span><span class="menu-ici">Vous êtes ici</span></button>
+    <button type="button" class="menu-item" data-menu-vue="vue-kits"><span class="menu-lib">Boutique</span><span class="menu-ici">Vous êtes ici</span></button>
+    <button type="button" class="menu-item menu-sousmenu-toggle" id="menu-kits-toggle" aria-expanded="false" aria-controls="menu-kits-liste"><span class="menu-lib">Les kits santé</span><span class="menu-fleche" aria-hidden="true">▸</span></button>
+    <div class="menu-kits-liste" id="menu-kits-liste" hidden>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-muscle"><span class="menu-lib">Kit Muscle 55+</span></button>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-post-glp1"><span class="menu-lib">Kit Post-GLP-1</span></button>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-sommeil"><span class="menu-lib">Kit Sommeil</span></button>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-articulations"><span class="menu-lib">Kit Articulations</span></button>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-memoire"><span class="menu-lib">Kit Mémoire</span></button>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-hommes"><span class="menu-lib">Kit Hommes</span></button>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-immunite"><span class="menu-lib">Kit Immunité</span></button>
+    </div>
+    <button type="button" class="menu-item" data-menu-vue="vue-photo"><span class="menu-lib">Photo</span><span class="menu-ici">Vous êtes ici</span></button>
+    <button type="button" class="menu-item" data-menu-vue="vue-exercices"><span class="menu-lib">Exercices</span><span class="menu-ici">Vous êtes ici</span></button>
+    <button type="button" class="menu-item" data-menu-vue="vue-repas"><span class="menu-lib">Mes repas</span><span class="menu-ici">Vous êtes ici</span></button>
+    <button type="button" class="menu-item" data-menu-vue="vue-repas" data-menu-ancre="jauge-ancre"><span class="menu-lib">La Jauge</span></button>
+    <button type="button" class="menu-item" data-menu-vue="vue-apprendre"><span class="menu-lib">Apprendre</span><span class="menu-ici">Vous êtes ici</span></button>
+    <button type="button" class="menu-item" data-menu-vue="vue-qualite"><span class="menu-lib">Qualité &amp; normes</span><span class="menu-ici">Vous êtes ici</span></button>
+    <button type="button" class="menu-item" data-menu-vue="vue-avis"><span class="menu-lib">Avis</span><span class="menu-ici">Vous êtes ici</span></button>
+    <a class="menu-item" href="mailto:info@strong55.com" id="menu-joindre"><span class="menu-lib">Nous joindre</span></a>
+    <button type="button" class="menu-item menu-fermer" id="menu-fermer">Fermer</button>
+  </div>
 
   <main>
     <!-- ===== Vue Accueil ===== -->
@@ -637,7 +796,7 @@
         <p class="intro-section">Nos 7 kits, et chaque produit. Chaque kit arrive en une seule boîte, un seul envoi. L'abonnement fait économiser 15 % sur l'achat unique — pause ou annulation en tout temps, sans engagement.</p>
 
         <div class="kits">
-          <article class="kit">
+          <article class="kit" id="kit-muscle">
             <div class="kit-photo"><img src="./assets/kit-muscle-v2.webp" alt="Les produits du Kit Muscle 55+ Strong 55 et le shaker Strong 55" loading="lazy"></div>
             <div class="kit-corps">
               <span class="pill pill-cuivre">Le pilier</span>
@@ -650,7 +809,7 @@
             </div>
           </article>
 
-          <article class="kit">
+          <article class="kit" id="kit-post-glp1">
             <div class="kit-photo"><img src="./assets/kit-post-glp1-v2.webp" alt="Les produits du Kit Post-GLP-1 Strong 55" loading="lazy"></div>
             <div class="kit-corps">
               <span class="pill pill-bleu">Pendant et après un GLP-1</span>
@@ -663,7 +822,7 @@
             </div>
           </article>
 
-          <article class="kit">
+          <article class="kit" id="kit-sommeil">
             <div class="kit-photo"><img src="./assets/kit-sommeil-v2.webp" alt="Les produits du Kit Sommeil Strong 55" loading="lazy"></div>
             <div class="kit-corps">
               <h3>Kit Sommeil</h3>
@@ -675,7 +834,7 @@
             </div>
           </article>
 
-          <article class="kit">
+          <article class="kit" id="kit-articulations">
             <div class="kit-photo"><img src="./assets/kit-articulations-v2.webp" alt="Les produits du Kit Articulations Strong 55" loading="lazy"></div>
             <div class="kit-corps">
               <h3>Kit Articulations</h3>
@@ -687,7 +846,7 @@
             </div>
           </article>
 
-          <article class="kit">
+          <article class="kit" id="kit-memoire">
             <div class="kit-photo"><img src="./assets/kit-memoire-v2.webp" alt="Les produits du Kit Mémoire Strong 55" loading="lazy"></div>
             <div class="kit-corps">
               <h3>Kit Mémoire</h3>
@@ -699,7 +858,7 @@
             </div>
           </article>
 
-          <article class="kit">
+          <article class="kit" id="kit-hommes">
             <div class="kit-photo"><img src="./assets/kit-hommes-v2.webp" alt="Les deux produits du Kit Hommes 55+ Strong 55" loading="lazy"></div>
             <div class="kit-corps">
               <h3>Kit Hommes 55+</h3>
@@ -711,7 +870,7 @@
             </div>
           </article>
 
-          <article class="kit">
+          <article class="kit" id="kit-immunite">
             <div class="kit-photo"><img src="./assets/kit-immunite-v2.webp" alt="Les produits du Kit Immunité et santé cellulaire Strong 55" loading="lazy"></div>
             <div class="kit-corps">
               <h3>Kit Immunité et santé cellulaire</h3>
@@ -755,7 +914,7 @@
         </div>
       </div>
 
-      <section class="bloc">
+      <section class="bloc" id="jauge-ancre">
         <div class="carte">
           <label for="poids">Votre poids (kg)</label>
           <input type="number" id="poids" inputmode="decimal" min="40" max="200" placeholder="Ex. : 75">
@@ -784,12 +943,13 @@
               <p class="jauge-sous" id="jauge-message">Entrez votre poids et touchez « Calculer ma cible » : votre cible s'affiche ici.</p>
             </div>
             <div class="jauge-repas">
-              <div><b id="jauge-par-repas">32 g</b><span>par repas (× 3)</span></div>
-              <div><b>≈ 25 g</b><span>apportés par 1 portion de protéine Strong 55</span></div>
+              <div><b id="jauge-par-repas">24 g</b><span>par repas, dans vos repas (× 3) — en plus de votre portion Strong 55</span></div>
+              <div><b>≈ 25 g</b><span>apportés par 1 portion de protéine Strong 55, comptés dans votre cible</span></div>
               <div><b id="jauge-restant">71 g</b><span>restants à trouver dans vos repas</span></div>
             </div>
             <button class="btn btn-fantome btn-bloc" type="button" id="bouton-copier" style="margin-top:16px">Copier mon résultat</button>
             <p class="copie-msg" id="copie-msg" aria-live="polite"></p>
+            <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits" style="margin-top:14px">Voir les kits santé</button>
           </div>
           <p class="note-fine">Repère éducatif général, basé sur les fourchettes couramment recommandées aux adultes de 55 ans et plus actifs (1,0 à 1,6 g par kg de poids corporel selon l'objectif). Ce n'est pas un avis médical : en cas de maladie rénale ou de condition particulière, parlez-en à votre médecin.</p>
         </div>
@@ -798,26 +958,20 @@
       <section class="bloc">
         <p class="kicker">Votre plan de journée</p>
         <h2 class="titre-section">La journée, <span class="or">repas par repas</span></h2>
-        <p class="intro-section">Cible du jour, selon votre Jauge : <b id="plan-cible" style="color:var(--or)">96 g</b> de protéines, réparties sur 3 repas et une collation. Calculez votre Jauge ci-dessus : le plan s'ajuste tout seul.</p>
-        <div class="plan">
-          <div class="plan-ligne">
-            <div class="moment"><b>Déjeuner</b><span>Omelette, yogourt grec, fruits — on part fort.</span></div>
-            <span class="grammes" data-plan-repas>32 g</span>
-          </div>
-          <div class="plan-ligne">
-            <div class="moment"><b>Dîner</b><span>Saumon ou poulet, grains entiers, légumes.</span></div>
-            <span class="grammes" data-plan-repas>32 g</span>
-          </div>
-          <div class="plan-ligne">
-            <div class="moment"><b>Collation</b><span>Le shake Strong 55 — simple, rapide, ≈ 25 g de protéines.</span></div>
-            <span class="grammes">≈ 25 g</span>
-          </div>
-          <div class="plan-ligne">
-            <div class="moment"><b>Souper</b><span>Soupe-repas, viande maigre ou poisson, légumes rôtis.</span></div>
-            <span class="grammes" data-plan-repas>32 g</span>
-          </div>
+        <p class="s55m-target">Cible du jour, selon votre Jauge : <b id="plan-cible">96 g</b> de protéines — dont <b>25 g</b> apportés par votre portion Strong 55; vos repas (3 repas et une collation) fournissent le reste, soit <b id="plan-repas-cible">71 g</b>. Touchez « Une autre idée » pour changer un repas — il y en a <b>6 différentes par moment de la journée</b>, chacune avec sa photo et son coût. <b>Touchez la photo d'un repas — ou le bouton orange « Obtenez la liste d'épicerie et la recette » — pour ouvrir sa recette et sa liste d'épicerie à lui.</b></p>
+        <div class="s55m-grid" id="s55mGrid"></div>
+        <div class="s55m-total" id="s55mTotal" aria-live="polite"></div>
+        <div class="carte-cta">
+          <p>Un repas vous laisse loin de votre cible? Une portion de protéine Strong 55 apporte <b>≈ 25 g</b> — le complément qui comble l'écart.</p>
+          <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits">Voir les kits santé</button>
         </div>
-        <p class="intro-section" style="margin-top:14px">Le plan complet — recettes simples, coût estimé par assiette et liste d'épicerie automatique — arrive avec le lancement de la boutique.</p>
+        <button class="btn btn-fantome btn-bloc" type="button" id="s55mGroceryBtn" style="margin-top:14px">Ma liste d'épicerie</button>
+        <div class="s55m-grocery" id="s55mGroceryPanel" hidden>
+          <h3>Liste d'épicerie — pour la journée</h3>
+          <ul id="s55mGroceryList"></ul>
+          <button class="btn btn-cuivre s55m-btn-sm" type="button" id="s55mGroceryCopy">Copier la liste</button>
+          <p class="s55m-copie-msg" id="s55mGroceryMsg" aria-live="polite"></p>
+        </div>
       </section>
 
       <section class="bloc">
@@ -925,6 +1079,13 @@
 
         <p class="note-fine" style="margin:22px 2px 0">Commencez doucement, à votre rythme, et arrêtez dès qu'un mouvement fait mal — la douleur n'est jamais un passage obligé. Gardez une chaise stable ou un comptoir à portée de main pour les exercices d'équilibre, et ne retenez jamais votre souffle pendant un effort. Si vous avez une condition particulière (cœur, tension artérielle, articulation remplacée, étourdissements), parlez à votre médecin avant de commencer. Ces exercices sont des suggestions générales de mise en forme, pas un programme médical.</p>
       </section>
+
+      <section class="bloc">
+        <div class="carte-cta" style="margin-top:0">
+          <p>Après l'effort, le muscle se reconstruit avec des <b>protéines</b>. Le Kit Muscle 55+ réunit la protéine whey et la créatine — <b>5 g</b>, la dose affichée — pour accompagner vos séances.</p>
+          <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits" data-vue-ancre="kit-muscle">Voir le Kit Muscle 55+</button>
+        </div>
+      </section>
     </section>
 
     <!-- ===== Vue Photo ===== -->
@@ -978,6 +1139,174 @@
       </section>
     </section>
 
+    <!-- ===== Vue Apprendre (menu secondaire) ===== -->
+    <section class="vue" id="vue-apprendre">
+      <section class="bloc">
+        <p class="kicker">Apprendre</p>
+        <h2 class="titre-section">Comprendre avant <span class="or">d'acheter</span></h2>
+        <p class="intro-section">La science en langage clair, et le programme d'entraînement qui va avec. Touchez un article pour le lire au complet.</p>
+
+        <article class="carte s55a-carte">
+          <span class="s55a-cat">GLP-1</span>
+          <h3>Pourquoi on perd du muscle sur un GLP-1 — et les 3 leviers pour l'éviter</h3>
+          <p>Protéines, créatine et résistance : ce que les études montrent.</p>
+          <button class="btn btn-fantome s55a-btn" type="button" data-article="art-glp1">Lire l'article →</button>
+        </article>
+        <article class="carte s55a-carte">
+          <span class="s55a-cat">Créatine</span>
+          <h3>La créatine après 55 ans, expliquée simplement</h3>
+          <p>Ce que c'est, la vraie dose (5 g), et les mythes à oublier.</p>
+          <button class="btn btn-fantome s55a-btn" type="button" data-article="art-creatine">Lire l'article →</button>
+        </article>
+        <article class="carte s55a-carte">
+          <span class="s55a-cat">Sommeil</span>
+          <h3>Mieux dormir après 55 ans : ce qui marche vraiment</h3>
+          <p>Basse dose plutôt que forte dose — et la routine qui change tout.</p>
+          <button class="btn btn-fantome s55a-btn" type="button" data-article="art-sommeil">Lire l'article →</button>
+        </article>
+
+        <div class="s55a-article" id="art-glp1" hidden>
+          <h3>Pourquoi on perd du muscle sur un GLP-1 — et les 3 leviers pour l'éviter</h3>
+          <p>Les médicaments GLP-1 (sémaglutide, tirzépatide) font perdre du poids en réduisant l'appétit. Mais le corps ne choisit pas que du gras : dans les grandes études, <strong>jusqu'à 30 à 40 % du poids perdu peut être de la masse maigre</strong> — du muscle. Après 55 ans, ce muscle-là est précieux : c'est lui qui vous fait monter les escaliers, vous relever d'une chute, rester autonome.</p>
+          <p>Les trois leviers documentés :</p>
+          <ul>
+            <li><strong>Les protéines, en quantité suffisante</strong> — visez la fourchette haute : 1,6 g par kg de poids corporel (calculez-la avec la Jauge Strong 55). Quand l'appétit est petit, les portions liquides aident.</li>
+            <li><strong>La créatine, 5 g par jour</strong> — elle soutient la force pendant la perte de poids, à condition d'être prise chaque jour.</li>
+            <li><strong>La résistance, 2 à 3 fois par semaine</strong> — le signal qui dit au corps « garde ce muscle ». Le programme ci-dessous est fait pour commencer.</li>
+          </ul>
+          <p>Ce que ce n'est pas : un avis sur votre médicament. La décision de le prendre, de l'ajuster ou de l'arrêter appartient à vous et votre médecin.</p>
+        </div>
+
+        <div class="s55a-article" id="art-creatine" hidden>
+          <h3>La créatine après 55 ans, expliquée simplement</h3>
+          <p>La créatine est une substance que votre corps fabrique déjà et qu'on trouve dans la viande et le poisson. En supplément, c'est l'un des produits les plus étudiés au monde — y compris, et surtout, chez les adultes de 55 ans et plus qui s'entraînent en résistance.</p>
+          <ul>
+            <li><strong>La vraie dose : 5 g par jour</strong>, tous les jours. Plusieurs marques en mettent 1 g dans un « mélange propriétaire » — insuffisant, et impossible à vérifier. Chez Strong 55, la dose est écrite en gros.</li>
+            <li><strong>Le délai :</strong> environ 4 semaines d'usage quotidien pour saturer les muscles; les gains de force se mesurent ensuite en 8 à 12 semaines avec l'entraînement.</li>
+            <li><strong>Les mythes :</strong> non, ce n'est pas un stéroïde; non, ça ne fait pas perdre les cheveux aux doses étudiées; oui, ça peut ajouter 1 à 2 kg d'eau <em>dans</em> les muscles au début — c'est normal.</li>
+            <li><strong>La prudence :</strong> reins en santé, aucun problème montré aux doses recommandées. Maladie rénale ou condition particulière : médecin d'abord.</li>
+          </ul>
+        </div>
+
+        <div class="s55a-article" id="art-sommeil" hidden>
+          <h3>Mieux dormir après 55 ans : ce qui marche vraiment</h3>
+          <p>Le sommeil change avec l'âge : il devient plus léger, plus fragmenté. La tentation est forte de prendre « quelque chose de fort » — mais pour la mélatonine, plus fort ne veut pas dire mieux.</p>
+          <ul>
+            <li><strong>Basse dose gagne :</strong> 1 mg de mélatonine aide l'endormissement; les formules à 10 mg n'améliorent pas le sommeil et laissent plus de somnolence le lendemain. C'est pour ça que notre formule est à 1 mg.</li>
+            <li><strong>Le magnésium</strong> soutient la détente; la forme glycinate est douce pour l'estomac.</li>
+            <li><strong>La routine bat tout :</strong> même heure de coucher, écrans éteints 30 minutes avant, chambre fraîche. Le supplément soutient la routine — il ne la remplace pas.</li>
+            <li><strong>Le signal d'alarme :</strong> ronflements forts, pauses respiratoires, somnolence dangereuse le jour — c'est un médecin qu'il faut, possiblement pour l'apnée du sommeil.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <p class="kicker">Entraînement 55+</p>
+        <h2 class="titre-section">Le produit fait la moitié. <span class="or">Le mouvement fait l'autre.</span></h2>
+        <div class="s55a-photo"><img src="./assets/training.webp" alt="Illustration d'un cours de renforcement avec bandes de résistance, assis sur des chaises, pour des adultes de 58 à 78 ans"></div>
+        <p class="intro-section">Deux à trois séances de résistance par semaine, charge progressive, articulations protégées. Aucun saut, aucun exercice au sol obligatoire — tout se fait debout ou assis, avec une chaise comme appui.</p>
+        <div class="plan" style="margin-top:14px">
+          <div class="plan-ligne">
+            <div class="moment"><b>Lundi — Force</b><span>Squats assistés, tirages avec bande, presse murale</span></div>
+          </div>
+          <div class="plan-ligne">
+            <div class="moment"><b>Mercredi — Équilibre</b><span>Marche talon-pointe, appuis unipodaux, transferts assis-debout</span></div>
+          </div>
+          <div class="plan-ligne">
+            <div class="moment"><b>Vendredi — Force +</b><span>Même séance que lundi, un cran plus lourd</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <div class="carte s55a-guide">
+          <h3 style="font-size:1.15rem;line-height:1.3">Guide gratuit : « Protéger vos muscles pendant un GLP-1 »</h3>
+          <p style="color:var(--doux);margin:8px 0 14px">Le protocole des 7 premiers jours, par courriel. Aucun achat requis.</p>
+          <form id="guideForm">
+            <input type="email" required placeholder="Votre courriel" aria-label="Votre courriel">
+            <button class="btn btn-cuivre btn-bloc" type="submit">Recevoir le guide</button>
+          </form>
+          <p class="s55a-guide-msg" id="guideMsg" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <div class="carte-cta" style="margin-top:0">
+          <p><b>Passez de la lecture à l'action :</b> les kits Strong 55 réunissent les doses dont parlent ces articles — affichées en gros, sans mélange caché.</p>
+          <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits">Voir les kits santé</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== Vue Qualité & normes (menu secondaire) ===== -->
+    <section class="vue" id="vue-qualite">
+      <div class="bande-vue">
+        <img class="bv-bg" src="./assets/scene-salle-de-bain.webp" alt="" aria-hidden="true">
+        <div class="bv-in">
+          <p class="kicker">Notre qualité</p>
+          <h2>Tout est écrit. <span class="or">Rien n'est caché.</span></h2>
+          <p>Notre promesse tient en une phrase : si une dose compte, elle est sur l'étiquette, en gros. Voici comment on la tient — et comment on se compare.</p>
+        </div>
+      </div>
+
+      <section class="bloc">
+        <h2 class="titre-section">Strong 55 contre <span class="or">les marques typiques</span></h2>
+        <table class="s55q-table">
+          <thead>
+            <tr><th></th><th>Strong 55</th><th>Marques GLP-1 typiques</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Créatine</th><td class="s55q-nous">5 g — la dose utile, affichée</td><td class="s55q-eux">1 g, ou cachée dans un mélange</td></tr>
+            <tr><th>Mélatonine</th><td class="s55q-nous">1 mg — la basse dose adaptée aux 55+</td><td class="s55q-eux">Jusqu'à 10 mg, sans explication</td></tr>
+            <tr><th>Livraison</th><td class="s55q-nous">Gratuite dès 49 $ — et pour les abonnés</td><td class="s55q-eux">Payante, ou seuils cachés</td></tr>
+            <tr><th>Kit complet</th><td class="s55q-nous">Protéine + créatine + fibres + électrolytes + multi</td><td class="s55q-eux">Toujours un morceau manquant</td></tr>
+            <tr><th>Délai</th><td class="s55q-nous">Affiché noir sur blanc dès le lancement</td><td class="s55q-eux">Presque jamais affiché</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="bloc">
+        <p class="kicker">Nos engagements</p>
+        <h2 class="titre-section">Comment on tient <span class="or">la promesse</span></h2>
+        <div class="s55q-commit">
+          <div class="carte"><b>Doses complètes, toujours</b><p>Chaque ingrédient actif est inscrit avec sa dose exacte sur l'étiquette et sur ce site. Zéro « mélange propriétaire ».</p></div>
+          <div class="carte"><b>Fabriqué en installations certifiées cGMP</b><p>Nos produits sont fabriqués aux États-Unis, dans des installations certifiées cGMP, avec numéro de lot et date d'expiration sur chaque bouteille.</p></div>
+          <div class="carte"><b>Livraison gratuite dès 49 $</b><p>Dès 49 $ de commande, la livraison est gratuite — et elle l'est en tout temps pour les abonnés. Les seuils sont écrits, jamais cachés.</p></div>
+          <div class="carte"><b>Délais écrits, pas devinés</b><p>Expédition visée en 24 h, livraison en 2 à 5 jours — écrit noir sur blanc (à confirmer avec le réseau retenu au lancement).</p></div>
+          <div class="carte"><b>Une boîte par kit</b><p>Chaque kit est assemblé et expédié d'une seule source : votre kit arrive complet, jamais en pièces détachées.</p></div>
+          <div class="carte"><b>Service en français et en anglais</b><p>Au téléphone, par des humains — et un Coach virtuel clairement identifié comme tel, jamais présenté comme un médecin.</p></div>
+        </div>
+        <div class="s55q-trust">
+          <div><b>cGMP</b><span>Installations certifiées, États-Unis</span></div>
+          <div><b>Dès 49 $</b><span>Livraison gratuite</span></div>
+          <div><b>0</b><span>Mélange propriétaire à doses cachées</span></div>
+          <div><b>FR + EN</b><span>Service bilingue, au téléphone</span></div>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <div class="carte-cta" style="margin-top:0">
+          <p>Chez Strong 55, chaque dose est <b>écrite sur l'étiquette, en gros</b> — créatine 5 g, vitamine D3 2 000 UI. Voyez par vous-même, kit par kit.</p>
+          <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits">Voir les kits santé</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== Vue Avis (menu secondaire) ===== -->
+    <section class="vue" id="vue-avis">
+      <section class="bloc">
+        <p class="kicker">Avis</p>
+        <h2 class="titre-section">Avis de <span class="or">nos clients</span></h2>
+        <div class="carte" style="margin-top:16px">
+          <p style="margin-top:0">Strong 55 est tout nouveau : nos premiers clients commencent à peine à recevoir leurs kits. Leurs avis apparaîtront ici, tels quels, dès qu'ils nous les enverront — aucun avis inventé, aucune note gonflée.</p>
+          <p>Vous avez essayé un kit Strong 55 ? Votre expérience compte, et elle aidera les prochains clients à choisir en confiance.</p>
+          <a class="btn btn-cuivre btn-bloc" style="margin-top:14px" href="mailto:info@strong55.com?subject=Avis%20Strong%2055">Laisser un avis</a>
+          <p style="margin-top:18px">Pas encore client? Découvrez les kits santé et leurs doses, affichées en gros.</p>
+          <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits" style="margin-top:10px">Découvrir les kits santé</button>
+        </div>
+      </section>
+    </section>
+
   </main>
 
   <footer>
@@ -1007,6 +1336,29 @@
   <p class="legal">Je suis un assistant virtuel, pas un médecin : aucun diagnostic, aucun conseil sur vos médicaments. Pour le médical, votre médecin et votre pharmacien restent la référence.</p>
 </div>
 
+<!-- Détail d'un repas — recette + liste d'épicerie de ce repas -->
+<div class="s55m-modal" id="s55mModal" hidden role="dialog" aria-modal="true" aria-labelledby="s55mModalTitle">
+  <div class="s55m-modal-fond" data-s55m-close></div>
+  <div class="s55m-modal-carte">
+    <button class="s55m-modal-fermer" id="s55mModalClose" type="button">Fermer <span aria-hidden="true">×</span></button>
+    <div class="s55m-modal-photo"><img id="s55mModalImg" alt=""></div>
+    <div class="s55m-modal-corps">
+      <span class="s55m-slot" id="s55mModalSlot"></span>
+      <h3 id="s55mModalTitle"></h3>
+      <div class="s55m-stats">
+        <div><b id="s55mModalProt"></b><span>de protéines</span></div>
+        <div><b id="s55mModalCost"></b><span>par personne (estimé)</span></div>
+      </div>
+      <h4>La recette, étape par étape</h4>
+      <ol class="s55m-steps" id="s55mModalSteps"></ol>
+      <h4>Liste d'épicerie — pour ce repas seulement</h4>
+      <p class="s55m-note">Quantités pour 1 personne. Doublez-les si vous cuisinez pour deux.</p>
+      <ul class="s55m-ing" id="s55mModalIng"></ul>
+      <button class="btn btn-fantome s55m-modal-fermer-bas" type="button" data-s55m-close>Fermer</button>
+    </div>
+  </div>
+</div>
+
 <!-- Barre de navigation du bas -->
 <nav class="barre" aria-label="Navigation principale">
   <button type="button" data-vue="vue-accueil" class="actif"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Accueil</button>
@@ -1030,6 +1382,20 @@
   document.querySelectorAll("[data-vue]").forEach(function (b) {
     b.addEventListener("click", function () { montrerVue(b.getAttribute("data-vue")); });
   });
+  // --- Boutons avec ancre (ex. CTA vers un kit précis de la Boutique) ---
+  document.querySelectorAll("[data-vue-ancre]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var vue = b.getAttribute("data-vue");
+      var ancre = b.getAttribute("data-vue-ancre");
+      if (vue) { montrerVue(vue); }
+      if (ancre) {
+        setTimeout(function () {
+          var el = document.getElementById(ancre);
+          if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        }, 60);
+      }
+    });
+  });
 
   // --- La Jauge (cible de protéines) ---
   var messagesJauge = {
@@ -1048,8 +1414,9 @@
       return;
     }
     var cible = Math.round(poids * facteur);
-    var parRepas = Math.round(cible / 3);
+    // La portion Strong 55 (≈ 25 g) compte DANS la cible : les repas fournissent le reste.
     var restant = Math.max(cible - 25, 0);
+    var parRepas = Math.max(Math.round(restant / 3), 0);
     document.getElementById("jauge-nombre").textContent = cible;
     document.getElementById("jauge-par-repas").textContent = parRepas + " g";
     document.getElementById("jauge-restant").textContent = restant + " g";
@@ -1503,6 +1870,337 @@
       navigator.serviceWorker.register("./sw.js").catch(function () { /* la coquille reste utilisable sans SW */ });
     });
   }
+</script>
+<script>
+var MEALS={
+    dej:{label:'Déjeuner',share:.25,ideas:[
+      {name:'Œufs brouillés, pain de grains entiers et petits fruits',prot:28,cost:4.50,img:'./assets/repas-dej-1.webp',alt:'Assiette d\u2019œufs brouillés moelleux, pain de grains entiers grillé, fraises et bleuets',groc:['Œufs (douzaine)','Pain de grains entiers','Fraises','Bleuets']},
+      {name:'Yaourt grec, granola, bleuets et noix',prot:24,cost:5.25,img:'./assets/repas-dej-2.webp',alt:'Bol de yaourt grec garni de granola, de bleuets et de noix de Grenoble',groc:['Yaourt grec nature','Granola','Bleuets','Noix de Grenoble']},
+      {name:'Omelette aux légumes et au fromage',prot:30,cost:5.00,img:'./assets/repas-dej-3.webp',alt:'Omelette pliée aux poivrons, aux épinards et au fromage fondant',groc:['Œufs (douzaine)','Poivrons','Épinards','Fromage râpé']},
+      {name:'Gruau chaud aux pommes, cannelle et érable',prot:21,cost:3.75,img:'./assets/repas-dej-4.webp',alt:'Bol de gruau chaud garni de tranches de pomme, de cannelle et d\u2019un filet de sirop d\u2019érable',groc:['Flocons d\u2019avoine','Pommes','Lait','Sirop d\u2019érable']},
+      {name:'Œufs bénédictine au jambon, sur muffin anglais',prot:26,cost:6.50,img:'./assets/repas-dej-5.webp',alt:'Œufs bénédictine au jambon sur muffins anglais, nappés de sauce hollandaise',groc:['Œufs (douzaine)','Muffins anglais','Jambon en tranches','Citron']},
+      {name:'Crêpes au fromage cottage et petits fruits',prot:23,cost:5.50,img:'./assets/repas-dej-6.webp',alt:'Pile de crêpes dorées garnies de framboises, de mûres et de bleuets',groc:['Fromage cottage','Farine','Œufs (douzaine)','Petits fruits mélangés']}
+    ]},
+    diner:{label:'Dîner',share:.30,ideas:[
+      {name:'Soupe au poulet et légumes, pain croûté',prot:32,cost:6.00,img:'./assets/repas-din-1.webp',alt:'Bol de soupe au poulet et légumes fumante, avec une tranche de pain croûté',groc:['Poitrines de poulet','Carottes','Céleri','Bouillon de poulet','Pain croûté']},
+      {name:'Salade de thon, œuf dur et haricots blancs',prot:35,cost:5.75,img:'./assets/repas-din-2.webp',alt:'Salade de thon sur laitue, avec un œuf dur coupé en deux et des haricots blancs',groc:['Thon en boîte','Œufs (douzaine)','Haricots blancs en boîte','Laitue','Oignon rouge']},
+      {name:'Sandwich au poulet grillé et crudités',prot:33,cost:6.50,img:'./assets/repas-din-3.webp',alt:'Sandwich au poulet grillé dans un pain de grains entiers, bâtonnets de carotte et de céleri à côté',groc:['Poitrines de poulet','Pain de grains entiers','Laitue','Tomates','Carottes']},
+      {name:'Wrap à la dinde et au fromage, bâtonnets de légumes',prot:31,cost:6.25,img:'./assets/repas-din-4.webp',alt:'Wrap à la dinde et au fromage coupé en deux, avec des bâtonnets de carotte et de concombre',groc:['Tortillas de blé','Dinde en tranches','Fromage en tranches','Laitue','Concombre']},
+      {name:'Pâtes au poulet et au pesto',prot:34,cost:7.00,img:'./assets/repas-din-5.webp',alt:'Bol de pâtes au pesto vert, garni de tranches de poulet grillé et de basilic',groc:['Pâtes courtes','Poitrines de poulet','Pesto','Parmesan']},
+      {name:'Salade de quinoa, pois chiches rôtis et feta',prot:24,cost:5.95,img:'./assets/repas-din-6.webp',alt:'Bol de salade de quinoa avec pois chiches rôtis, feta, tomates cerises et concombre',groc:['Quinoa','Pois chiches en boîte','Feta','Tomates cerises','Concombre']}
+    ]},
+    souper:{label:'Souper',share:.33,ideas:[
+      {name:'Poulet rôti, patates douces et brocoli',prot:45,cost:9.75,img:'./assets/repas-sou-1.webp',alt:'Assiette de poulet rôti doré, quartiers de patates douces rôties et brocoli',groc:['Cuisses de poulet','Patates douces','Brocoli','Thym']},
+      {name:'Saumon grillé, quinoa et légumes rôtis',prot:42,cost:11.50,img:'./assets/repas-sou-2.webp',alt:'Filet de saumon grillé sur un lit de quinoa, courgettes et poivrons rôtis, quartier de citron',groc:['Filets de saumon','Quinoa','Courgettes','Poivrons','Citron']},
+      {name:'Chili de bœuf et haricots, riz brun',prot:40,cost:9.50,img:'./assets/repas-sou-3.webp',alt:'Bol de chili de bœuf et haricots rouges servi avec du riz brun',groc:['Bœuf haché maigre','Haricots rouges en boîte','Tomates en dés','Riz brun','Oignon']},
+      {name:'Pâté chinois maison — bœuf, maïs, pommes de terre',prot:36,cost:7.50,img:'./assets/repas-sou-4.webp',alt:'Pâté chinois dans son plat de cuisson : bœuf haché, couche de maïs et purée de pommes de terre gratinée',groc:['Bœuf haché maigre','Maïs en crème (boîte)','Pommes de terre','Oignon']},
+      {name:'Morue en croûte d\u2019herbes, riz et asperges',prot:38,cost:10.50,img:'./assets/repas-sou-5.webp',alt:'Filet de morue en croûte d\u2019herbes, riz blanc et asperges vertes, quartiers de citron',groc:['Filets de morue','Riz','Asperges','Citron','Chapelure']},
+      {name:'Sauté de porc et légumes sur nouilles de riz',prot:37,cost:8.75,img:'./assets/repas-sou-6.webp',alt:'Bol de sauté de porc et légumes colorés sur nouilles de riz',groc:['Filet de porc','Nouilles de riz','Poivrons','Pois mange-tout','Sauce soya']}
+    ]},
+    collation:{label:'Collation',share:.12,ideas:[
+      {name:'Fromage cottage et tranches de pêche',prot:16,cost:3.25,img:'./assets/repas-col-1.webp',alt:'Bol de fromage cottage garni de tranches de pêche fraîche',groc:['Fromage cottage','Pêches']},
+      {name:'Poignée de noix mélangées et un verre de lait',prot:14,cost:3.00,img:'./assets/repas-col-2.webp',alt:'Petit bol de noix mélangées à côté d\u2019un verre de lait',groc:['Noix mélangées non salées','Lait']},
+      {name:'Shake Strong 55 aux petits fruits',prot:25,cost:4.50,img:'./assets/repas-col-3.webp',alt:'Grand verre de smoothie rose aux framboises et bleuets, fruits frais autour',note:'Le raccourci des journées chargées : quand l\u2019appétit ne suit pas, un shake couvre la collation d\u2019un coup.',groc:['Petits fruits surgelés','Lait','Protéine Strong 55 (si vous en avez)']},
+      {name:'Yaourt grec, miel et graines de citrouille',prot:19,cost:3.75,img:'./assets/repas-col-4.webp',alt:'Bol de yaourt grec nappé de miel et parsemé de graines de citrouille',groc:['Yaourt grec nature','Miel','Graines de citrouille']},
+      {name:'Œuf dur, crudités et houmous',prot:13,cost:2.95,img:'./assets/repas-col-5.webp',alt:'Assiette avec un œuf dur coupé en deux, bâtonnets de légumes et petit bol de houmous',groc:['Œufs (douzaine)','Houmous','Carottes','Concombre']},
+      {name:'Tranches de pomme et beurre d\u2019arachide',prot:15,cost:3.10,img:'./assets/repas-col-6.webp',alt:'Tranches de pomme en éventail avec un petit bol de beurre d\u2019arachide',groc:['Pommes','Beurre d\u2019arachide']}
+    ]}
+  };
+
+  /* Détail de chaque idée : recette simple + liste d'épicerie de ce repas seul (quantités pour 1 personne).
+     Même ordre que les idées de MEALS ci-dessus. La liste combinée de la journée continue d'utiliser « groc ». */
+  var MEAL_DETAILS={
+    dej:[
+      {ing:["2 œufs","1 tranche de pain de grains entiers","½ tasse de fraises et de bleuets","1 c. à thé de beurre","Sel et poivre"],
+       steps:["Battez les œufs avec une pincée de sel et de poivre.","Faites fondre le beurre à feu doux, versez les œufs et remuez doucement 3 à 4 minutes, jusqu’à ce qu’ils soient crémeux.","Pendant ce temps, grillez la tranche de pain.","Servez les œufs sur le pain, avec les petits fruits à côté."]},
+      {ing:["¾ tasse de yaourt grec nature","⅓ tasse de granola","½ tasse de bleuets","2 c. à soupe de noix de Grenoble hachées"],
+       steps:["Versez le yaourt grec dans un bol.","Ajoutez le granola et les bleuets.","Parsemez de noix de Grenoble. C’est prêt — aucune cuisson."]},
+      {ing:["3 œufs","½ poivron en dés","1 tasse d’épinards frais","¼ tasse de fromage râpé","1 c. à thé d’huile d’olive","Sel et poivre"],
+       steps:["Battez les œufs avec du sel et du poivre.","Faites revenir le poivron 3 minutes dans l’huile, ajoutez les épinards 1 minute.","Versez les œufs et laissez prendre environ 3 minutes à feu doux.","Parsemez de fromage, pliez l’omelette en deux et servez."]},
+      {ing:["½ tasse de flocons d’avoine","1 tasse de lait","1 pomme en dés","½ c. à thé de cannelle","1 c. à soupe de sirop d’érable"],
+       steps:["Faites chauffer le lait dans une petite casserole.","Ajoutez les flocons d’avoine et la pomme, laissez mijoter 5 minutes en remuant.","Ajoutez la cannelle et versez dans un bol.","Arrosez de sirop d’érable et servez chaud."]},
+      {ing:["2 œufs, plus 1 jaune pour la sauce","1 muffin anglais coupé en deux","2 tranches de jambon","2 c. à soupe de beurre fondu","1 c. à thé de jus de citron"],
+       steps:["Grillez le muffin anglais et réchauffez le jambon à la poêle.","Pochez les 2 œufs 3 minutes dans l’eau frémissante.","Fouettez le jaune d’œuf avec le beurre fondu et le citron, au bain-marie, jusqu’à ce que la sauce épaississe.","Montez : muffin, jambon, œuf poché, sauce sur le dessus."]},
+      {ing:["½ tasse de fromage cottage","½ tasse de farine","1 œuf","½ tasse de petits fruits mélangés","1 c. à thé d’huile pour la cuisson"],
+       steps:["Mélangez le fromage cottage, l’œuf et la farine jusqu’à une pâte lisse.","Faites cuire de petites crêpes 2 minutes de chaque côté, dans un peu d’huile.","Servez en pile, garnies de petits fruits."]}
+    ],
+    diner:[
+      {ing:["1 poitrine de poulet (environ 150 g)","2 carottes en rondelles","2 branches de céleri en dés","2 tasses de bouillon de poulet","1 tranche de pain croûté"],
+       steps:["Portez le bouillon à ébullition, ajoutez le poulet et laissez cuire 12 minutes.","Retirez le poulet et effilochez-le à la fourchette.","Mettez les carottes et le céleri dans le bouillon, 8 minutes.","Remettez le poulet, réchauffez 2 minutes et servez avec le pain croûté."]},
+      {ing:["1 boîte de thon (142 g), égoutté","1 œuf dur","½ tasse de haricots blancs rincés","2 tasses de laitue","¼ d’oignon rouge en fines tranches","1 c. à soupe d’huile d’olive, sel et poivre"],
+       steps:["Faites cuire l’œuf 9 minutes dans l’eau bouillante, refroidissez-le et coupez-le en deux.","Égouttez le thon et rincez les haricots blancs.","Disposez la laitue dans une assiette, ajoutez le thon, les haricots et l’oignon rouge.","Déposez l’œuf sur le dessus, un filet d’huile d’olive, sel et poivre."]},
+      {ing:["1 poitrine de poulet (environ 150 g)","2 tranches de pain de grains entiers","2 feuilles de laitue","2 tranches de tomate","1 carotte en bâtonnets"],
+       steps:["Grillez le poulet 6 minutes de chaque côté, jusqu’à cuisson complète. Laissez reposer 3 minutes, puis tranchez-le.","Grillez légèrement le pain.","Montez le sandwich : laitue, tomate, poulet tranché.","Servez avec les bâtonnets de carotte."]},
+      {ing:["1 grande tortilla de blé","3 tranches de dinde","1 tranche de fromage","2 feuilles de laitue","¼ de concombre en bâtonnets","1 carotte en bâtonnets"],
+       steps:["Étalez la tortilla et disposez la dinde et le fromage au centre.","Ajoutez la laitue et quelques bâtonnets de concombre.","Roulez serré et coupez en deux.","Servez avec le reste des bâtonnets de légumes."]},
+      {ing:["1 tasse de pâtes courtes (environ 85 g, sèches)","1 poitrine de poulet (environ 150 g)","2 c. à soupe de pesto","1 c. à soupe de parmesan râpé"],
+       steps:["Faites cuire les pâtes selon l’emballage. Gardez un peu d’eau de cuisson.","Pendant ce temps, grillez le poulet 6 minutes de chaque côté, puis tranchez-le.","Mélangez les pâtes chaudes avec le pesto et un peu d’eau de cuisson.","Déposez le poulet sur le dessus et parsemez de parmesan."]},
+      {ing:["½ tasse de quinoa","½ tasse de pois chiches rincés","30 g de feta émiettée","½ tasse de tomates cerises coupées en deux","¼ de concombre en dés","1 c. à soupe d’huile d’olive"],
+       steps:["Rincez le quinoa et cuisez-le 15 minutes dans 1 tasse d’eau. Laissez tiédir.","Faites rôtir les pois chiches à la poêle, 6 minutes, avec un peu d’huile, du sel et du poivre, jusqu’à ce qu’ils soient dorés.","Mélangez le quinoa, les tomates et le concombre.","Ajoutez les pois chiches chauds et la feta sur le dessus."]}
+    ],
+    souper:[
+      {ing:["2 cuisses de poulet","1 patate douce en quartiers","2 tasses de fleurons de brocoli","½ c. à thé de thym séché","1 c. à soupe d’huile d’olive, sel et poivre"],
+       steps:["Préchauffez le four à 200 °C (400 °F).","Mélangez les patates douces avec l’huile, le thym, du sel et du poivre. Au four, 15 minutes.","Ajoutez les cuisses de poulet assaisonnées sur la plaque. Poursuivez 25 minutes.","Ajoutez le brocoli pour les 10 dernières minutes.","Laissez reposer 5 minutes avant de servir."]},
+      {ing:["1 filet de saumon (environ 150 g)","½ tasse de quinoa","1 courgette en rondelles","1 poivron en lanières","½ citron","1 c. à soupe d’huile d’olive, sel et poivre"],
+       steps:["Préchauffez le four à 200 °C (400 °F).","Mettez la courgette et le poivron au four avec un filet d’huile, 20 minutes.","Rincez le quinoa et cuisez-le 15 minutes dans 1 tasse d’eau salée.","Grillez le saumon à la poêle : 5 minutes côté peau, 2 minutes de l’autre côté.","Servez sur le quinoa, les légumes à côté, un filet de citron."]},
+      {ing:["150 g de bœuf haché maigre","½ tasse de haricots rouges rincés","1 tasse de tomates en dés (en boîte)","½ tasse de riz brun","½ oignon en dés","1 c. à thé de poudre de chili"],
+       steps:["Faites revenir le bœuf 6 minutes à feu moyen. Égouttez le gras.","Ajoutez l’oignon et la poudre de chili, 2 minutes de plus.","Ajoutez les tomates et les haricots, laissez mijoter 20 minutes à feu doux.","Pendant ce temps, cuisez le riz brun selon l’emballage.","Servez le chili sur le riz."]},
+      {ing:["150 g de bœuf haché maigre","½ tasse de maïs en crème (boîte)","2 pommes de terre","½ oignon en dés","2 c. à soupe de lait, pour la purée"],
+       steps:["Préchauffez le four à 190 °C (375 °F).","Faites bouillir les pommes de terre 15 minutes, puis réduisez-les en purée avec le lait.","Faites revenir le bœuf et l’oignon 6 minutes. Égouttez le gras.","Dans un petit plat allant au four : le bœuf, le maïs en crème, puis la purée sur le dessus.","Au four, 20 minutes, jusqu’à ce que le dessus soit doré."]},
+      {ing:["1 filet de morue (environ 170 g)","½ tasse de riz","8 asperges","½ citron","2 c. à soupe de chapelure","1 c. à soupe d’huile d’olive, sel et poivre"],
+       steps:["Préchauffez le four à 200 °C (400 °F).","Cuisez le riz selon l’emballage.","Mélangez la chapelure avec un peu d’huile, du sel et du poivre; pressez-la sur le filet de morue.","Au four, 12 à 15 minutes, avec les asperges à côté sur la plaque.","Servez avec un quartier de citron."]},
+      {ing:["150 g de filet de porc en lanières","85 g de nouilles de riz","1 poivron en lanières","1 tasse de pois mange-tout","1 c. à soupe de sauce soya","1 c. à thé d’huile"],
+       steps:["Faites tremper les nouilles de riz dans l’eau chaude 8 minutes, puis égouttez.","Faites sauter le porc dans l’huile, 5 minutes, jusqu’à cuisson complète.","Ajoutez le poivron et les pois mange-tout, 3 minutes — encore croquants.","Ajoutez les nouilles et la sauce soya, mélangez 1 minute. Servez aussitôt."]}
+    ],
+    collation:[
+      {ing:["¾ tasse de fromage cottage","1 pêche en tranches"],
+       steps:["Versez le fromage cottage dans un bol.","Disposez les tranches de pêche sur le dessus. C’est prêt."]},
+      {ing:["¼ tasse de noix mélangées non salées","1 tasse de lait"],
+       steps:["Versez les noix dans un petit bol.","Servez avec le verre de lait bien froid. Aucune préparation."]},
+      {ing:["1 portion de protéine Strong 55","1 tasse de petits fruits surgelés","1 tasse de lait"],
+       steps:["Mettez tous les ingrédients dans le mélangeur.","Mélangez 60 secondes, jusqu’à ce que ce soit lisse.","Versez dans un grand verre et buvez aussitôt."]},
+      {ing:["¾ tasse de yaourt grec nature","1 c. à soupe de miel","1 c. à soupe de graines de citrouille"],
+       steps:["Versez le yaourt dans un bol.","Arrosez de miel.","Parsemez de graines de citrouille. C’est prêt."]},
+      {ing:["1 œuf","¼ tasse de houmous","1 carotte en bâtonnets","¼ de concombre en bâtonnets"],
+       steps:["Faites cuire l’œuf 9 minutes dans l’eau bouillante, refroidissez-le et écalez-le.","Coupez-le en deux.","Servez avec les bâtonnets de légumes et le houmous pour tremper."]},
+      {ing:["1 pomme","2 c. à soupe de beurre d’arachide"],
+       steps:["Coupez la pomme en tranches fines.","Disposez-les en éventail.","Servez avec le beurre d’arachide pour tremper."]}
+    ]
+  };
+  // --- Mes repas : plan de journée complet (système repris de la vitrine, v9) ---
+  // La cible vient de la Jauge de l'application (#jauge-nombre), pas d'une deuxième jauge.
+  function s55mFmtCost(n) { return n.toFixed(2).replace(".", ",") + " $"; }
+
+  var s55mIdx = { dej: 0, diner: 0, souper: 0, collation: 0 };
+  var s55mGrid = document.getElementById("s55mGrid");
+  var s55mTotalEl = document.getElementById("s55mTotal");
+  var s55mBuilt = false;
+
+  function s55mTarget() {
+    var g = parseInt(document.getElementById("jauge-nombre").textContent, 10);
+    return isNaN(g) ? 96 : g;
+  }
+
+  function s55mBuildCards() {
+    s55mGrid.innerHTML = "";
+    Object.keys(MEALS).forEach(function (slot) {
+      var m = MEALS[slot], idea = m.ideas[s55mIdx[slot]];
+      var card = document.createElement("article");
+      card.className = "s55m-card";
+      card.innerHTML = '<button type="button" class="s55m-photo" data-s55m-detail="' + slot + '" aria-label="Obtenez la liste d\u2019épicerie et la recette : ' + idea.name + '"><img src="' + idea.img + '" alt="' + idea.alt + '" /></button>' +
+        '<div class="s55m-body"><span class="s55m-slot">' + m.label + ' · cible ≈ <span data-s55m-target="' + slot + '"></span> g</span>' +
+        '<h3>' + idea.name + '</h3>' +
+        (idea.note ? '<p class="s55m-note">' + idea.note + '</p>' : '') +
+        '<div class="s55m-foot"><span class="s55m-prot">' + idea.prot + ' g de protéines</span>' +
+        '<span class="s55m-cost">≈ ' + s55mFmtCost(idea.cost) + ' par personne</span>' +
+        '<button type="button" class="btn btn-fantome s55m-btn-sm" data-s55m-another="' + slot + '">Une autre idée</button>' +
+        '<button type="button" class="btn btn-cuivre s55m-detail-btn" data-s55m-detail="' + slot + '">Obtenez la liste d\u2019épicerie et la recette</button></div></div>';
+      s55mGrid.appendChild(card);
+    });
+    s55mGrid.querySelectorAll("[data-s55m-another]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var s = b.getAttribute("data-s55m-another");
+        s55mIdx[s] = (s55mIdx[s] + 1) % MEALS[s].ideas.length;
+        s55mBuildCards(); s55mRefresh();
+        var gp = document.getElementById("s55mGroceryPanel");
+        if (!gp.hidden) { s55mBuildGrocery(); }
+      });
+    });
+    s55mGrid.querySelectorAll("[data-s55m-detail]").forEach(function (b) {
+      b.addEventListener("click", function () { s55mOpenDetail(b.getAttribute("data-s55m-detail")); });
+    });
+    s55mBuilt = true;
+  }
+
+  function s55mRefresh() {
+    if (!s55mGrid) return;
+    if (!s55mBuilt) s55mBuildCards();
+    var target = s55mTarget();
+    var cibleEl = document.getElementById("plan-cible");
+    if (cibleEl) cibleEl.textContent = target + " g";
+    // La portion Strong 55 (≈ 25 g) compte DANS la cible : les repas ne fournissent que le reste.
+    var portion = 25;
+    var foodTarget = Math.max(target - portion, 0);
+    var repasEl = document.getElementById("plan-repas-cible");
+    if (repasEl) repasEl.textContent = foodTarget + " g";
+    var total = 0;
+    Object.keys(MEALS).forEach(function (slot) {
+      total += MEALS[slot].ideas[s55mIdx[slot]].prot;
+      var el = s55mGrid.querySelector('[data-s55m-target="' + slot + '"]');
+      if (el) el.textContent = Math.round(foodTarget * MEALS[slot].share);
+    });
+    var avec = total + portion;
+    if (avec >= target) {
+      s55mTotalEl.innerHTML = "Total de la journée — Repas : <b>" + total + " g</b> + votre portion Strong 55 : <b>25 g</b> = <b>" + avec + " g</b> — cible " + target + " g : atteinte. ✓";
+    } else {
+      s55mTotalEl.innerHTML = "Total de la journée — Repas : <b>" + total + " g</b> + votre portion Strong 55 : <b>25 g</b> = <b>" + avec + " g</b> — cible " + target + " g : il manque environ " + (target - avec) + " g. Essayez « Une autre idée » sur un repas, ou ajoutez un œuf, un yaourt grec ou une poignée de noix.";
+    }
+  }
+
+  function s55mBuildGrocery() {
+    var seen = {}, items = [];
+    Object.keys(MEALS).forEach(function (slot) {
+      MEALS[slot].ideas[s55mIdx[slot]].groc.forEach(function (g) {
+        if (!seen[g]) { seen[g] = 1; items.push(g); }
+      });
+    });
+    var ul = document.getElementById("s55mGroceryList");
+    ul.innerHTML = "";
+    items.forEach(function (g) {
+      var li = document.createElement("li");
+      li.textContent = g;
+      ul.appendChild(li);
+    });
+    return items;
+  }
+
+  document.getElementById("s55mGroceryBtn").addEventListener("click", function () {
+    var p = document.getElementById("s55mGroceryPanel");
+    var show = p.hidden;
+    p.hidden = !show;
+    if (show) {
+      s55mBuildGrocery();
+      p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+  document.getElementById("s55mGroceryCopy").addEventListener("click", function () {
+    var items = s55mBuildGrocery();
+    var txt = "Ma liste d\u2019épicerie Strong 55 (cible : " + s55mTarget() + " g de protéines)\n" + items.map(function (g) { return "• " + g; }).join("\n");
+    var done = function () { document.getElementById("s55mGroceryMsg").textContent = "✓ Copiée — collez-la dans vos notes ou votre application d\u2019épicerie."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(done);
+    } else { done(); }
+  });
+
+  // --- Panneau détail d'un repas : ouverture / fermeture ---
+  var s55mModal = document.getElementById("s55mModal");
+  var s55mLastFocus = null;
+  function s55mOpenDetail(slot) {
+    var m = MEALS[slot], idea = m.ideas[s55mIdx[slot]], det = MEAL_DETAILS[slot][s55mIdx[slot]];
+    var img = document.getElementById("s55mModalImg");
+    img.src = idea.img; img.alt = idea.alt;
+    document.getElementById("s55mModalSlot").textContent = m.label + " · recette et liste d\u2019épicerie";
+    document.getElementById("s55mModalTitle").textContent = idea.name;
+    document.getElementById("s55mModalProt").textContent = idea.prot + " g";
+    document.getElementById("s55mModalCost").textContent = "≈ " + s55mFmtCost(idea.cost);
+    var ol = document.getElementById("s55mModalSteps");
+    ol.innerHTML = "";
+    det.steps.forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s;
+      ol.appendChild(li);
+    });
+    var ul = document.getElementById("s55mModalIng");
+    ul.innerHTML = "";
+    det.ing.forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s;
+      ul.appendChild(li);
+    });
+    s55mLastFocus = document.activeElement;
+    s55mModal.hidden = false;
+    s55mModal.querySelector(".s55m-modal-carte").scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    document.getElementById("s55mModalClose").focus();
+  }
+  function s55mCloseDetail() {
+    if (s55mModal.hidden) return;
+    s55mModal.hidden = true;
+    document.body.style.overflow = "";
+    if (s55mLastFocus && s55mLastFocus.focus) { s55mLastFocus.focus(); }
+  }
+  document.getElementById("s55mModalClose").addEventListener("click", s55mCloseDetail);
+  s55mModal.querySelectorAll("[data-s55m-close]").forEach(function (el) {
+    el.addEventListener("click", s55mCloseDetail);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { s55mCloseDetail(); }
+  });
+
+  // Branchement sur la Jauge de l'application : quand la cible est recalculée,
+  // le plan de journée se rafraîchit avec la nouvelle cible.
+  document.getElementById("bouton-jauge").addEventListener("click", function () { s55mRefresh(); });
+
+  s55mBuildCards();
+  s55mRefresh();
+</script>
+<script>
+  // --- Menu secondaire (en-tête, v9) ---
+  var panneauMenu = document.getElementById("panneau-menu");
+  var fondMenu = document.getElementById("menu-fond");
+  var btnMenu = document.getElementById("btn-menu");
+  // Sous-menu « Les kits santé » : replié par défaut, bascule au toucher.
+  var kitsToggle = document.getElementById("menu-kits-toggle");
+  var kitsListe = document.getElementById("menu-kits-liste");
+  function replierKits() {
+    kitsListe.hidden = true;
+    kitsToggle.setAttribute("aria-expanded", "false");
+  }
+  kitsToggle.addEventListener("click", function () {
+    var ouvert = kitsListe.hidden;
+    kitsListe.hidden = !ouvert;
+    kitsToggle.setAttribute("aria-expanded", ouvert ? "true" : "false");
+  });
+  function ouvrirMenu() {
+    replierKits();
+    // Marque l'entrée de la vue actuellement affichée (« Vous êtes ici »).
+    var vueActive = document.querySelector(".vue.actif");
+    var idActive = vueActive ? vueActive.id : "";
+    panneauMenu.querySelectorAll("[data-menu-vue]").forEach(function (b) {
+      var estIci = b.getAttribute("data-menu-vue") === idActive && !b.hasAttribute("data-menu-ancre");
+      b.classList.toggle("actif", estIci);
+    });
+    panneauMenu.hidden = false;
+    fondMenu.hidden = false;
+    btnMenu.setAttribute("aria-expanded", "true");
+  }
+  function fermerMenu() {
+    panneauMenu.hidden = true;
+    fondMenu.hidden = true;
+    btnMenu.setAttribute("aria-expanded", "false");
+  }
+  btnMenu.addEventListener("click", function () {
+    if (panneauMenu.hidden) { ouvrirMenu(); } else { fermerMenu(); }
+  });
+  document.getElementById("menu-fermer").addEventListener("click", fermerMenu);
+  fondMenu.addEventListener("click", fermerMenu);
+  document.getElementById("menu-joindre").addEventListener("click", fermerMenu);
+  panneauMenu.querySelectorAll("[data-menu-vue]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var vue = b.getAttribute("data-menu-vue");
+      var ancre = b.getAttribute("data-menu-ancre");
+      fermerMenu();
+      montrerVue(vue);
+      if (ancre) {
+        setTimeout(function () {
+          var el = document.getElementById(ancre);
+          if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        }, 60);
+      }
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { fermerMenu(); }
+  });
+
+  // --- Apprendre : articles dépliables (même comportement que la vitrine) ---
+  document.querySelectorAll("[data-article]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.getAttribute("data-article");
+      document.querySelectorAll(".s55a-article").forEach(function (a) { if (a.id !== id) { a.hidden = true; } });
+      var art = document.getElementById(id);
+      var willShow = art.hidden;
+      art.hidden = !willShow;
+      if (willShow) { art.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  });
+
+  // --- Guide gratuit (vue Apprendre) ---
+  document.getElementById("guideForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("guideMsg").textContent = "✓ Merci ! Le guide « Protéger vos muscles pendant un GLP-1 » est en route vers votre boîte courriel (démo de maquette).";
+    this.reset();
+  });
 </script>
 </body>
 </html>
