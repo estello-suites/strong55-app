@@ -205,6 +205,10 @@
   .carte-cta p b{color:var(--or)}
   .carte-cta .btn{margin-top:16px}
 
+  /* ===== Vue En chiffres — cartes de chiffres sourcés ===== */
+  .chiffres-grille{display:grid;grid-template-columns:1fr;gap:0;margin-top:2px}
+  .carte p.chiffre-nombre{font-size:2rem;font-weight:900;color:var(--or);line-height:1.05;margin-top:0}
+
   /* ===== Bande visuelle de vue ===== */
   .bande-vue{position:relative;border-radius:20px;overflow:hidden;margin:18px 18px 0;box-shadow:0 14px 30px rgba(0,0,0,.35)}
   .bande-vue .bv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -642,6 +646,7 @@
       <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-memoire"><span class="menu-lib">Kit Mémoire</span></button>
       <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-hommes"><span class="menu-lib">Kit Hommes</span></button>
       <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-immunite"><span class="menu-lib">Kit Immunité</span></button>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-recuperation"><span class="menu-lib">Kit Récupération</span></button>
     </div>
     <button type="button" class="menu-item" data-menu-vue="vue-photo"><span class="menu-lib">Photo</span><span class="menu-ici">Vous êtes ici</span></button>
     <button type="button" class="menu-item" data-menu-vue="vue-exercices"><span class="menu-lib">Exercices</span><span class="menu-ici">Vous êtes ici</span></button>
@@ -649,7 +654,7 @@
     <button type="button" class="menu-item" data-menu-vue="vue-repas" data-menu-ancre="jauge-ancre"><span class="menu-lib">La Jauge</span></button>
     <button type="button" class="menu-item" data-menu-vue="vue-apprendre"><span class="menu-lib">Apprendre</span><span class="menu-ici">Vous êtes ici</span></button>
     <button type="button" class="menu-item" data-menu-vue="vue-qualite"><span class="menu-lib">Qualité &amp; normes</span><span class="menu-ici">Vous êtes ici</span></button>
-    <button type="button" class="menu-item" data-menu-vue="vue-avis"><span class="menu-lib">Avis</span><span class="menu-ici">Vous êtes ici</span></button>
+    <button type="button" class="menu-item" data-menu-vue="vue-avis"><span class="menu-lib">En chiffres</span><span class="menu-ici">Vous êtes ici</span></button>
     <a class="menu-item" href="mailto:info@strong55.com" id="menu-joindre"><span class="menu-lib">Nous joindre</span></a>
     <button type="button" class="menu-item menu-fermer" id="menu-fermer">Fermer</button>
   </div>
@@ -749,6 +754,16 @@
               <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
             </div>
           </article>
+
+          <article class="kit">
+            <div class="kit-photo"><img src="./assets/kit-recuperation-v2.webp" alt="Les produits du Kit Récupération 55+ Strong 55 : magnésium, oméga-3 et collagène" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Récupération 55+</h3>
+              <p class="pour">Après l'effort : récupérer pour mieux repartir.</p>
+              <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
+              <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -793,7 +808,7 @@
       <section class="bloc">
         <p class="kicker">Boutique</p>
         <h2 class="titre-section">La boutique <span class="or">Strong 55</span></h2>
-        <p class="intro-section">Nos 7 kits, et chaque produit. Chaque kit arrive en une seule boîte, un seul envoi. L'abonnement fait économiser 15 % sur l'achat unique — pause ou annulation en tout temps, sans engagement.</p>
+        <p class="intro-section">Nos 8 kits, et chaque produit. Chaque kit arrive en une seule boîte, un seul envoi. L'abonnement fait économiser 15 % sur l'achat unique — pause ou annulation en tout temps, sans engagement.</p>
 
         <div class="kits">
           <article class="kit" id="kit-muscle">
@@ -878,6 +893,19 @@
               <p class="compo">Curcuma · Oméga-3 · Vitamine D3</p>
               <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
+            </div>
+          </article>
+
+          <article class="kit" id="kit-recuperation">
+            <div class="kit-photo"><img src="./assets/kit-recuperation-v2.webp" alt="Les produits du Kit Récupération 55+ Strong 55 : magnésium, oméga-3 et collagène" loading="lazy"></div>
+            <div class="kit-corps">
+              <h3>Kit Récupération 55+</h3>
+              <p class="pour">Après l'effort : confort musculaire et articulaire, raideurs apaisées — pour mieux repartir le lendemain.</p>
+              <p class="compo">Magnésium glycinate · Oméga-3 EPA/DHA · Collagène hydrolysé</p>
+              <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
+              <p class="prix-alt">Achat unique : <s>93 $</s> · <b>−15 % en abonnement</b></p>
+              <p class="note-fine">Le magnésium se prend le soir, pour la détente. Vous prenez un anticoagulant (oméga-3) ou vous avez une maladie rénale (magnésium)? Parlez-en d'abord à votre pharmacien ou à votre médecin.</p>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
@@ -1082,8 +1110,8 @@
 
       <section class="bloc">
         <div class="carte-cta" style="margin-top:0">
-          <p>Après l'effort, le muscle se reconstruit avec des <b>protéines</b>. Le Kit Muscle 55+ réunit la protéine whey et la créatine — <b>5 g</b>, la dose affichée — pour accompagner vos séances.</p>
-          <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits" data-vue-ancre="kit-muscle">Voir le Kit Muscle 55+</button>
+          <p>Après l'effort, vos muscles et vos articulations ont besoin de <b>récupérer</b>. Le Kit Récupération 55+ réunit le magnésium glycinate, l'oméga-3 et le collagène — pour le confort musculaire et articulaire, et des raideurs apaisées.</p>
+          <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits" data-vue-ancre="kit-recuperation">Voir le Kit Récupération 55+</button>
         </div>
       </section>
     </section>
@@ -1292,15 +1320,37 @@
       </section>
     </section>
 
-    <!-- ===== Vue Avis (menu secondaire) ===== -->
+    <!-- ===== Vue En chiffres (menu secondaire) — preuve sociale par les ingrédients ===== -->
     <section class="vue" id="vue-avis">
       <section class="bloc">
-        <p class="kicker">Avis</p>
-        <h2 class="titre-section">Avis de <span class="or">nos clients</span></h2>
-        <div class="carte" style="margin-top:16px">
-          <p style="margin-top:0">Strong 55 est tout nouveau : nos premiers clients commencent à peine à recevoir leurs kits. Leurs avis apparaîtront ici, tels quels, dès qu'ils nous les enverront — aucun avis inventé, aucune note gonflée.</p>
-          <p>Vous avez essayé un kit Strong 55 ? Votre expérience compte, et elle aidera les prochains clients à choisir en confiance.</p>
-          <a class="btn btn-cuivre btn-bloc" style="margin-top:14px" href="mailto:info@strong55.com?subject=Avis%20Strong%2055">Laisser un avis</a>
+        <p class="kicker">En chiffres</p>
+        <h2 class="titre-section">Des ingrédients que <span class="or">des millions de personnes</span> utilisent déjà</h2>
+        <p class="intro-section">Strong 55 est une marque toute nouvelle — mais ses ingrédients, eux, font partie du quotidien de millions de personnes depuis des années.</p>
+
+        <div class="chiffres-grille">
+          <div class="carte">
+            <p class="chiffre-nombre">75 %</p>
+            <p>des adultes américains prennent un supplément chaque jour — près de 200 millions de personnes, aux États-Unis seulement.</p>
+          </div>
+          <div class="carte">
+            <p class="chiffre-nombre">+40 millions</p>
+            <p>de personnes prennent du magnésium aux États-Unis.</p>
+          </div>
+          <div class="carte">
+            <p class="chiffre-nombre">30 à 40 millions</p>
+            <p>de personnes prennent de la créatine chaque jour, dans le monde.</p>
+          </div>
+          <div class="carte">
+            <p class="chiffre-nombre">76 %</p>
+            <p>de la population mondiale n'atteint pas les apports recommandés en oméga-3 (EPA et DHA) — c'est là que la supplémentation prend son sens.</p>
+          </div>
+        </div>
+
+        <p class="note-fine" style="margin-top:18px">Sources : sondage CRN/Ipsos 2024 (utilisation des suppléments et du magnésium); analyses du marché mondial de la créatine, 2025; Nutrition Research Reviews, 2025 (apports mondiaux en oméga-3).</p>
+
+        <div class="carte">
+          <p style="margin-top:0">Vous avez essayé un kit Strong 55? Votre expérience compte — les avis de nos clients apparaîtront ici dès qu'ils nous les enverront, sans rien d'inventé.</p>
+          <a class="btn btn-fantome btn-bloc" style="margin-top:14px" href="mailto:info@strong55.com?subject=Avis%20Strong%2055">Laisser un avis</a>
           <p style="margin-top:18px">Pas encore client? Découvrez les kits santé et leurs doses, affichées en gros.</p>
           <button class="btn btn-fantome btn-bloc" type="button" data-vue="vue-kits" style="margin-top:10px">Découvrir les kits santé</button>
         </div>
@@ -1331,7 +1381,8 @@
     </div>
     <button class="fermer" id="fermer-coach" type="button" aria-label="Fermer">×</button>
   </div>
-  <p>Bonjour! Je suis le <strong>Coach Strong 55</strong>, votre agent virtuel. Je connais chaque kit en détail — composition, doses, comment le prendre, délais réalistes — et ce que les études disent sur le muscle après 55 ans, les GLP-1, le sommeil, les articulations, la mémoire, la testostérone et l'immunité.</p>
+  <p>Bonjour! Je suis le <strong>Coach Strong 55</strong>, votre agent virtuel. Je connais chaque kit en détail — composition, doses, comment le prendre, délais réalistes — et ce que les études disent sur le muscle après 55 ans, les GLP-1, le sommeil, les articulations, la mémoire, la testostérone, la récupération après l'effort et l'immunité.</p>
+  <p>Nouveau : le <strong>Kit Récupération 55+</strong> — magnésium glycinate, oméga-3 EPA/DHA et collagène hydrolysé — accompagne la récupération après l'effort : confort musculaire et articulaire, raideurs. Il ne promet pas de traiter une douleur ni un mal de dos. Vous prenez un anticoagulant ou vous avez une maladie rénale? Parlez-en d'abord à votre pharmacien ou à votre médecin.</p>
   <p class="doux">Le Coach complet arrive avec le lancement de la boutique. D'ici là, écrivez-nous à <a class="lien" href="mailto:info@strong55.com">info@strong55.com</a>.</p>
   <p class="legal">Je suis un assistant virtuel, pas un médecin : aucun diagnostic, aucun conseil sur vos médicaments. Pour le médical, votre médecin et votre pharmacien restent la référence.</p>
 </div>
