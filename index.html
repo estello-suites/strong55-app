@@ -362,6 +362,7 @@
     font-weight:800;font-size:.96rem;transition:background .15s ease,color .15s ease;
   }
   .pastille[aria-pressed="true"]{background:var(--cuivre);color:var(--nuit-profond);border-color:var(--cuivre)}
+  .exo-compte{color:var(--or);font-weight:900;font-size:1.08rem;margin-top:6px}
   .exo-liste{display:grid;gap:12px;margin-top:16px}
   .exo-carte{
     background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
@@ -864,6 +865,7 @@
         <div class="carte">
           <h3>Aujourd'hui, pour vous</h3>
           <p id="exo-resume-profil" style="margin-top:4px"></p>
+          <p class="exo-compte" id="exo-compte" aria-live="polite"></p>
           <div class="exo-liste" id="exo-liste"></div>
         </div>
 
@@ -1222,63 +1224,81 @@
   });
 
   // --- Vue Exercices : profil, suggestions du jour, protéines, semaine ---
-  // Banque d'exercices doux et sécuritaires (aucun exercice au sol).
+  // Banque d'exercices doux et sécuritaires (aucun exercice au sol), RÉÉQUILIBRÉE
+  // pour que chaque profil voie une liste visiblement différente :
   // niveauMin : 0 = Débutant, 1 = Actif, 2 = Avancé.
-  // ageMax : rang maximal de tranche d'âge à qui l'exercice est proposé
-  //          (0 = 55-64, 1 = 65-74, 2 = 75 ans et plus).
+  // ageMin / ageMax : rangs de tranche d'âge entre lesquels l'exercice est proposé
+  //          (0 = 55-64, 1 = 65-74, 2 = 75 ans et plus). Quelques exercices très
+  //          doux sont RÉSERVÉS aux profils plus âgés (ageMin 1 ou 2 : travail
+  //          assis, respiration) — la différence joue dans les deux sens.
+  //          Au niveau Avancé, l'âge minimal ne s'applique plus : le profil le
+  //          plus avancé a accès à toute la banque permise par son âge.
+  // durees : [débutant, actif, avancé] — la carte affiche la dose du niveau de
+  //          l'utilisateur, donc même un exercice commun change avec le niveau.
+  // Comptes visés : 75 + Débutant 9 · 65-74 Débutant 12 · 55-64 Débutant 11 ·
+  //          Actif 12 à 15 selon l'âge · 55-64 Avancé : la banque complète (19).
   var EXERCICES = [
     // Équilibre — toujours avec un appui à portée de main
-    { id: "eq-un-pied", cat: "Équilibre", nom: "Équilibre sur un pied, avec appui", duree: "3 × 20 secondes par pied",
-      inst: "Debout derrière une chaise stable, une main sur le dossier. Levez un pied de quelques centimètres et tenez la position, puis changez de pied. Regardez un point fixe devant vous.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "eq-talon-pointe", cat: "Équilibre", nom: "Marche talon-pointe le long d'un comptoir", duree: "2 × 10 pas lents",
-      inst: "Le long d'un comptoir, une main toujours en contact avec le bord. Posez le talon d'un pied juste devant les orteils de l'autre et avancez lentement, comme sur une ligne.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "eq-transferts", cat: "Équilibre", nom: "Transferts de poids d'un pied à l'autre", duree: "2 × 1 minute",
+    { id: "eq-transferts", cat: "Équilibre", nom: "Transferts de poids d'un pied à l'autre", durees: ["2 × 30 secondes", "2 × 1 minute", "3 × 1 minute"],
       inst: "Debout, pieds à la largeur des hanches, une main sur le dossier d'une chaise. Basculez doucement votre poids d'un pied à l'autre, sans précipitation, en gardant le dos droit.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "eq-pas-cote", cat: "Équilibre", nom: "Pas de côté le long du comptoir", duree: "2 × 8 pas dans chaque direction",
+      niveauMin: 0, ageMin: 0, ageMax: 2 },
+    { id: "eq-un-pied", cat: "Équilibre", nom: "Équilibre sur un pied, avec appui", durees: ["3 × 10 secondes par pied", "3 × 20 secondes par pied", "3 × 30 secondes par pied"],
+      inst: "Debout derrière une chaise stable, une main sur le dossier. Levez un pied de quelques centimètres et tenez la position, puis changez de pied. Regardez un point fixe devant vous.",
+      niveauMin: 0, ageMin: 0, ageMax: 1 },
+    { id: "eq-talon-pointe", cat: "Équilibre", nom: "Marche talon-pointe le long d'un comptoir", durees: ["2 × 6 pas lents", "2 × 10 pas lents", "3 × 12 pas lents"],
+      inst: "Le long d'un comptoir, une main toujours en contact avec le bord. Posez le talon d'un pied juste devant les orteils de l'autre et avancez lentement, comme sur une ligne.",
+      niveauMin: 1, ageMin: 0, ageMax: 2 },
+    { id: "eq-pas-cote", cat: "Équilibre", nom: "Pas de côté le long du comptoir", durees: ["2 × 6 pas par direction", "2 × 8 pas par direction", "3 × 10 pas par direction"],
       inst: "Face au comptoir, les deux mains dessus au besoin. Faites des pas de côté lents et contrôlés, puis revenez dans l'autre direction, sans croiser les pieds.",
-      niveauMin: 1, ageMax: 2 },
+      niveauMin: 1, ageMin: 0, ageMax: 2 },
     // Force douce
-    { id: "fo-chaise", cat: "Force douce", nom: "Se lever d'une chaise", duree: "2 × 8 répétitions",
+    { id: "fo-chaise", cat: "Force douce", nom: "Se lever d'une chaise", durees: ["1 × 6 répétitions", "2 × 8 répétitions", "3 × 12 répétitions"],
       inst: "Assis sur une chaise stable, pieds bien à plat. Levez-vous lentement, puis rasseyez-vous en contrôlant la descente. Utilisez les accoudoirs au besoin — c'est permis et c'est prudent.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "fo-mur", cat: "Force douce", nom: "Pompes au mur", duree: "2 × 10 répétitions",
+      niveauMin: 0, ageMin: 0, ageMax: 2 },
+    { id: "fo-mur", cat: "Force douce", nom: "Pompes au mur", durees: ["1 × 8 répétitions", "2 × 10 répétitions", "2 × 15 répétitions"],
       inst: "Face à un mur, mains à plat à la hauteur des épaules, pieds un peu reculés. Pliez les coudes pour approcher le haut du corps du mur, puis repoussez doucement. Gardez le corps bien droit.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "fo-mollets", cat: "Force douce", nom: "Montées sur la pointe des pieds", duree: "2 × 12 répétitions",
+      niveauMin: 0, ageMin: 0, ageMax: 2 },
+    { id: "fo-mollets", cat: "Force douce", nom: "Montées sur la pointe des pieds", durees: ["2 × 8 répétitions", "2 × 12 répétitions", "3 × 15 répétitions"],
       inst: "Debout derrière une chaise, les mains sur le dossier. Montez lentement sur la pointe des pieds, tenez 2 secondes, puis redescendez en douceur. Renforce les mollets et la stabilité de la cheville.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "fo-marche-basse", cat: "Force douce", nom: "Montées sur une marche basse, avec rampe", duree: "2 × 6 répétitions par pied",
+      niveauMin: 0, ageMin: 0, ageMax: 0 },
+    { id: "fo-genoux-assis", cat: "Force douce", nom: "Extensions de genoux, assis", durees: ["1 × 6 répétitions par jambe", "2 × 8 répétitions par jambe", "2 × 12 répétitions par jambe"],
+      inst: "Assis sur une chaise stable, le dos bien appuyé. Dépliez lentement une jambe jusqu'à l'horizontale, tenez 2 secondes, puis redescendez en contrôlant. Alternez les jambes, à votre rythme.",
+      niveauMin: 0, ageMin: 1, ageMax: 2 },
+    { id: "fo-marche-basse", cat: "Force douce", nom: "Montées sur une marche basse, avec rampe", durees: ["2 × 4 répétitions par pied", "2 × 6 répétitions par pied", "3 × 8 répétitions par pied"],
       inst: "Devant une marche basse et stable, une main sur la rampe ou le mur. Montez un pied, puis l'autre; redescendez dans le même ordre, lentement. Arrêtez si le genou fait mal.",
-      niveauMin: 1, ageMax: 1 },
+      niveauMin: 2, ageMin: 0, ageMax: 1 },
     // Mobilité
-    { id: "mo-epaules", cat: "Mobilité", nom: "Cercles d'épaules lents", duree: "2 × 8 cercles dans chaque sens",
+    { id: "mo-epaules", cat: "Mobilité", nom: "Cercles d'épaules lents", durees: ["1 × 6 cercles par sens", "2 × 8 cercles par sens", "2 × 12 cercles par sens"],
       inst: "Assis ou debout, bras relâchés le long du corps. Faites de grands cercles lents avec les épaules, vers l'avant puis vers l'arrière, sans jamais forcer l'amplitude.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "mo-cou", cat: "Mobilité", nom: "Mobilité douce du cou", duree: "5 inclinaisons lentes de chaque côté",
+      niveauMin: 0, ageMin: 0, ageMax: 2 },
+    { id: "mo-cou", cat: "Mobilité", nom: "Mobilité douce du cou", durees: ["3 inclinaisons lentes par côté", "5 inclinaisons lentes par côté", "6 inclinaisons lentes par côté"],
       inst: "Assis, dos droit. Inclinez doucement l'oreille vers l'épaule, sans tourner la tête et sans forcer, tenez quelques secondes, puis changez de côté. Arrêtez en cas d'étourdissement.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "mo-dos-assis", cat: "Mobilité", nom: "Dos rond, dos creux — assis", duree: "2 × 8 mouvements lents",
+      niveauMin: 0, ageMin: 0, ageMax: 1 },
+    { id: "mo-dos-assis", cat: "Mobilité", nom: "Dos rond, dos creux — assis", durees: ["1 × 6 mouvements lents", "2 × 8 mouvements lents", "2 × 12 mouvements lents"],
       inst: "Assis au bord d'une chaise, mains sur les cuisses. Arrondissez doucement le dos en expirant, puis redressez-vous en inspirant, le regard devant. Un mouvement fluide, jamais brusque.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "mo-chevilles", cat: "Mobilité", nom: "Cercles de chevilles, assis", duree: "8 cercles par pied, dans chaque sens",
+      niveauMin: 0, ageMin: 0, ageMax: 1 },
+    { id: "mo-chevilles", cat: "Mobilité", nom: "Cercles de chevilles, assis", durees: ["6 cercles par pied et par sens", "8 cercles par pied et par sens", "12 cercles par pied et par sens"],
       inst: "Assis, un pied légèrement soulevé ou la pointe au sol. Dessinez de petits cercles lents avec la pointe du pied, dans un sens puis dans l'autre. Changez de pied.",
-      niveauMin: 0, ageMax: 2 },
+      niveauMin: 0, ageMin: 0, ageMax: 2 },
+    { id: "mo-assise", cat: "Mobilité", nom: "Mobilité assise en douceur", durees: ["1 fois le circuit complet", "2 fois le circuit complet", "3 fois le circuit complet"],
+      inst: "Assis sur une chaise stable : levez doucement les épaules vers les oreilles, puis relâchez; inclinez lentement la tête d'un côté puis de l'autre, sans jamais forcer; terminez par de petits cercles avec chaque cheville. Tout se fait assis, à votre rythme.",
+      niveauMin: 0, ageMin: 1, ageMax: 2 },
+    { id: "mo-respiration", cat: "Mobilité", nom: "Respiration profonde, assis", durees: ["5 respirations lentes", "8 respirations lentes", "10 respirations lentes"],
+      inst: "Assis confortablement, dos droit, mains sur les cuisses. Inspirez lentement par le nez en ouvrant la poitrine, puis expirez doucement par la bouche, deux fois plus lentement. Restez assis un moment avant de vous lever, pour éviter les étourdissements.",
+      niveauMin: 0, ageMin: 2, ageMax: 2 },
     // Cardio doux
-    { id: "ca-marche-place", cat: "Cardio doux", nom: "Marche sur place à rythme confortable", duree: "5 minutes",
+    { id: "ca-marche-place", cat: "Cardio doux", nom: "Marche sur place à rythme confortable", durees: ["3 minutes", "5 minutes", "8 minutes"],
       inst: "Debout près d'une chaise stable, marchez sur place à un rythme où vous pouvez encore tenir une conversation. Balancez les bras naturellement. Augmentez la durée d'une minute par semaine si tout va bien.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "ca-marche-active", cat: "Cardio doux", nom: "Marche active, maison ou extérieur", duree: "10 minutes",
+      niveauMin: 0, ageMin: 0, ageMax: 2 },
+    { id: "ca-marche-active", cat: "Cardio doux", nom: "Marche active, maison ou extérieur", durees: ["8 minutes", "10 minutes", "15 minutes"],
       inst: "Marchez d'un bon pas — dans la maison, au parc ou au centre commercial — en gardant une respiration confortable. Chaussures fermées et sol dégagé : c'est tout ce qu'il faut.",
-      niveauMin: 0, ageMax: 2 },
-    { id: "ca-genoux", cat: "Cardio doux", nom: "Montées de genoux douces, avec appui", duree: "2 × 1 minute",
+      niveauMin: 0, ageMin: 0, ageMax: 1 },
+    { id: "ca-genoux", cat: "Cardio doux", nom: "Montées de genoux douces, avec appui", durees: ["1 × 1 minute", "2 × 1 minute", "3 × 1 minute"],
       inst: "Debout derrière une chaise, une main sur le dossier. Levez un genou à la fois, à hauteur confortable, en alternant lentement. Restez bien droit et ne retenez pas votre souffle.",
-      niveauMin: 1, ageMax: 2 },
-    { id: "ca-danse", cat: "Cardio doux", nom: "Danse douce sur vos chansons préférées", duree: "2 chansons (environ 7 minutes)",
+      niveauMin: 1, ageMin: 0, ageMax: 2 },
+    { id: "ca-danse", cat: "Cardio doux", nom: "Danse douce sur vos chansons préférées", durees: ["1 chanson (environ 4 minutes)", "2 chansons (environ 7 minutes)", "3 chansons (environ 10 minutes)"],
       inst: "Mettez une musique que vous aimez et bougez librement : pas de côté, petits transferts de poids, bras qui suivent le rythme. Gardez un meuble stable à portée de main, et souriez — ça compte double.",
-      niveauMin: 1, ageMax: 1 }
+      niveauMin: 2, ageMin: 0, ageMax: 2 }
   ];
   var EXO_NIVEAUX = ["Débutant", "Actif", "Avancé"];
   var EXO_AGES = { "55-64": "55 à 64 ans", "65-74": "65 à 74 ans", "75+": "75 ans et plus" };
@@ -1320,7 +1340,7 @@
     });
     document.getElementById("exo-resume-profil").textContent =
       "Pour une personne de " + EXO_AGES[profilExo.age] + ", niveau " + EXO_NIVEAUX[profilExo.niveau].toLowerCase() +
-      " : les exercices trop exigeants pour ce profil sont retirés de la liste.";
+      " : la liste ET les doses s'ajustent à ce profil — les exercices trop exigeants sont retirés, et des exercices très doux pensés pour votre tranche d'âge s'ajoutent.";
   }
   document.querySelectorAll("[data-age]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1341,17 +1361,24 @@
   function exercicesPourProfil() {
     var rangAge = EXO_AGE_RANG[profilExo.age];
     return EXERCICES.filter(function (ex) {
-      return profilExo.niveau >= ex.niveauMin && rangAge <= ex.ageMax;
+      var ageMin = ex.ageMin || 0;
+      // Au niveau Avancé, l'âge minimal ne s'applique plus (banque complète
+      // permise par l'âge); l'âge maximal, lui, s'applique toujours.
+      var ageOk = rangAge <= ex.ageMax && (profilExo.niveau >= 2 || rangAge >= ageMin);
+      return profilExo.niveau >= ex.niveauMin && ageOk;
     });
   }
   function rendreExercices() {
     var faits = entreeJour().exercices;
     var liste = document.getElementById("exo-liste");
-    liste.innerHTML = exercicesPourProfil().map(function (ex) {
+    var pourProfil = exercicesPourProfil();
+    var compte = document.getElementById("exo-compte");
+    if (compte) compte.textContent = pourProfil.length + (pourProfil.length > 1 ? " exercices" : " exercice") + " pour votre profil";
+    liste.innerHTML = pourProfil.map(function (ex) {
       var fait = faits.indexOf(ex.id) >= 0;
       return "<article class=\"exo-carte\">" +
         "<div class=\"exo-haut\"><h4>" + echapperHtml(ex.nom) + "</h4><span class=\"exo-cat\">" + echapperHtml(ex.cat) + "</span></div>" +
-        "<p class=\"exo-duree\">" + echapperHtml(ex.duree) + "</p>" +
+        "<p class=\"exo-duree\">" + echapperHtml(ex.durees[profilExo.niveau]) + "</p>" +
         "<p class=\"exo-inst\">" + echapperHtml(ex.inst) + "</p>" +
         "<div class=\"exo-bas\"><span class=\"exo-niveau\">Niveau " + EXO_NIVEAUX[ex.niveauMin] + " et +</span>" +
         "<button type=\"button\" class=\"btn-fait" + (fait ? " fait" : "") + "\" data-fait=\"" + ex.id + "\" aria-pressed=\"" + (fait ? "true" : "false") + "\">" +
