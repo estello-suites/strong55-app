@@ -296,6 +296,9 @@
   .s55m-card h3{font-size:1rem;margin-top:5px;line-height:1.28}
   .s55m-note{color:var(--doux);font-size:.88rem;margin-top:5px}
   .s55m-foot{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  .s55m-eaten{background:transparent;border:1.5px solid rgba(255,255,255,.25);color:var(--texte);border-radius:12px;padding:10px;font-weight:700;cursor:pointer;font-family:inherit}
+  .s55m-eaten.fait{background:rgba(87,178,106,.16);border-color:#57b26a;color:#7fd79a}
+  #s55m-portion.portion-faite{background:rgba(87,178,106,.16);border-color:#57b26a;color:#7fd79a}
   .s55m-prot{font-weight:900;font-size:1.12rem;color:var(--or)}
   .s55m-cost{color:var(--pale);font-weight:700;font-size:.9rem}
   .s55m-btn-sm{min-height:52px;padding:9px 12px;font-size:.95rem;border-radius:12px;width:100%}
@@ -1090,6 +1093,7 @@
         <h2 class="titre-section">La journée, <span class="or">repas par repas</span></h2>
         <p class="s55m-target">Cible du jour, selon votre Jauge : <b id="plan-cible">96 g</b> de protéines — dont <b>25 g</b> apportés par votre portion Strong 55; vos repas (3 repas et une collation) fournissent le reste, soit <b id="plan-repas-cible">71 g</b>. Touchez « Une autre idée » pour changer un repas — il y en a <b>6 différentes par moment de la journée</b>, chacune avec sa photo et son coût. <b>Touchez la photo d'un repas — ou le bouton orange « Obtenez la liste d'épicerie et la recette » — pour ouvrir sa recette et sa liste d'épicerie à lui.</b></p>
         <div class="s55m-grid" id="s55mGrid"></div>
+        <button class="btn btn-fantome btn-bloc" type="button" id="s55m-portion" aria-pressed="false" style="margin-top:14px">Ma portion Strong 55 du jour (≈ 25 g) — touchez quand c'est pris</button>
         <div class="s55m-total" id="s55mTotal" aria-live="polite"></div>
         <div class="carte-cta">
           <p>Un repas vous laisse loin de votre cible? Une portion de protéine Strong 55 apporte <b>≈ 25 g</b> — le complément qui comble l'écart.</p>
@@ -2172,6 +2176,8 @@ var MEALS={
     s55mGrid.innerHTML = "";
     Object.keys(MEALS).forEach(function (slot) {
       var m = MEALS[slot], idea = m.ideas[s55mIdx[slot]];
+      var eJour = (typeof entreeJour === "function") ? entreeJour() : { repas: [] };
+      var mange = ((eJour.repas || []).indexOf(slot + ":" + s55mIdx[slot]) >= 0);
       var card = document.createElement("article");
       card.className = "s55m-card";
       card.innerHTML = '<button type="button" class="s55m-photo" data-s55m-detail="' + slot + '" aria-label="Obtenez la liste d\u2019épicerie et la recette : ' + idea.name + '"><img src="' + idea.img + '" alt="' + idea.alt + '" /></button>' +
@@ -2180,9 +2186,23 @@ var MEALS={
         (idea.note ? '<p class="s55m-note">' + idea.note + '</p>' : '') +
         '<div class="s55m-foot"><span class="s55m-prot">' + idea.prot + ' g de protéines</span>' +
         '<span class="s55m-cost">≈ ' + s55mFmtCost(idea.cost) + ' par personne</span>' +
+        '<button type="button" class="s55m-eaten' + (mange ? ' fait' : '') + '" data-s55m-eaten="' + slot + '" aria-pressed="' + (mange ? 'true' : 'false') + '">' + (mange ? 'Mangé ✓ — touchez pour retirer' : 'J\u2019ai mangé ceci ✓') + '</button>' +
         '<button type="button" class="btn btn-fantome s55m-btn-sm" data-s55m-another="' + slot + '">Une autre idée</button>' +
         '<button type="button" class="btn btn-cuivre s55m-detail-btn" data-s55m-detail="' + slot + '">Obtenez la liste d\u2019épicerie et la recette</button></div></div>';
       s55mGrid.appendChild(card);
+    });
+    s55mGrid.querySelectorAll("[data-s55m-eaten]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var s = b.getAttribute("data-s55m-eaten");
+        var cle = s + ":" + s55mIdx[s];
+        var e = entreeJour();
+        if (!e.repas) e.repas = [];
+        var i = e.repas.indexOf(cle);
+        if (i >= 0) { e.repas.splice(i, 1); ajouterProteines(-MEALS[s].ideas[s55mIdx[s]].prot); }
+        else { e.repas.push(cle); ajouterProteines(MEALS[s].ideas[s55mIdx[s]].prot); }
+        sauverJournal();
+        s55mBuildCards(); s55mRefresh();
+      });
     });
     s55mGrid.querySelectorAll("[data-s55m-another]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -2217,6 +2237,7 @@ var MEALS={
       if (el) el.textContent = Math.round(foodTarget * MEALS[slot].share);
     });
     var avec = total + portion;
+    rendrePortion();
     if (avec >= target) {
       s55mTotalEl.innerHTML = "Total de la journée — Repas : <b>" + total + " g</b> + votre portion Strong 55 : <b>25 g</b> = <b>" + avec + " g</b> — cible " + target + " g : atteinte. ✓";
     } else {
@@ -2239,6 +2260,27 @@ var MEALS={
       ul.appendChild(li);
     });
     return items;
+  }
+
+  // --- Portion Strong 55 du jour : un toucher, 25 g comptés dans la jauge ---
+  var boutonPortion = document.getElementById("s55m-portion");
+  function rendrePortion() {
+    if (!boutonPortion || typeof entreeJour !== "function") return;
+    var fait = !!entreeJour().portion55;
+    boutonPortion.setAttribute("aria-pressed", fait ? "true" : "false");
+    boutonPortion.classList.toggle("portion-faite", fait);
+    boutonPortion.textContent = fait
+      ? "✓ Portion Strong 55 prise — 25 g comptés (touchez pour retirer)"
+      : "Ma portion Strong 55 du jour (≈ 25 g) — touchez quand c'est pris";
+  }
+  if (boutonPortion) {
+    boutonPortion.addEventListener("click", function () {
+      var e = entreeJour();
+      if (e.portion55) { e.portion55 = false; ajouterProteines(-25); }
+      else { e.portion55 = true; ajouterProteines(25); }
+      sauverJournal();
+      rendrePortion();
+    });
   }
 
   document.getElementById("s55mGroceryBtn").addEventListener("click", function () {
