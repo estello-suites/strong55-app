@@ -1614,6 +1614,10 @@
 
   var modePhoto = "frigo";
   var fichierPhoto = null;
+  // Analyse d'assiette : les protéines ne sont JAMAIS ajoutées toutes
+  // seules — la personne doit toucher « J'ai mangé ceci » (elle peut
+  // photographier l'assiette d'un ami juste pour montrer l'outil).
+  var ajoutPhoto = { g: 0, fait: false };
   var textesPhoto = {
     frigo: {
       titre: "Photographiez votre frigo",
@@ -1635,6 +1639,7 @@
     boiteAnalyse.classList.remove("visible");
     boiteResultat.classList.remove("visible");
     boiteResultat.innerHTML = "";
+    ajoutPhoto = { g: 0, fait: false };
   }
   document.querySelectorAll("[data-mode-photo]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1692,9 +1697,9 @@
       if (typeof data.proteines_g === "number") {
         html += "<h3>Protéines estimées</h3>" +
           "<p class=\"jauge-gros\"><span class=\"nombre\">" + data.proteines_g + "</span> g de protéines dans cette assiette</p>";
-        if (data.proteines_g > 0 && typeof ajouterProteines === "function") {
-          ajouterProteines(data.proteines_g);
-          html += "<p class=\"prot-ajout\">✓ " + data.proteines_g + " g ajoutés à votre journée — regardez la jauge en haut de l'application.</p>";
+        if (data.proteines_g > 0) {
+          ajoutPhoto = { g: data.proteines_g, fait: false };
+          html += "<button type=\"button\" class=\"s55m-eaten\" id=\"photo-mange\" aria-pressed=\"false\" style=\"width:100%;margin-top:14px\">J'ai mangé ceci ✓ — comptez ces protéines dans ma journée</button>";
         }
       }
       if (data.nutriments && data.nutriments.length) {
@@ -1712,6 +1717,19 @@
     }
     boiteResultat.innerHTML = html;
     boiteResultat.classList.add("visible");
+    var boutonMange = document.getElementById("photo-mange");
+    if (boutonMange) {
+      boutonMange.addEventListener("click", function () {
+        if (typeof ajouterProteines !== "function") return;
+        if (ajoutPhoto.fait) { ajouterProteines(-ajoutPhoto.g); ajoutPhoto.fait = false; }
+        else { ajouterProteines(ajoutPhoto.g); ajoutPhoto.fait = true; }
+        boutonMange.classList.toggle("fait", ajoutPhoto.fait);
+        boutonMange.setAttribute("aria-pressed", ajoutPhoto.fait ? "true" : "false");
+        boutonMange.textContent = ajoutPhoto.fait
+          ? "Mangé ✓ — compté dans votre journée (touchez pour retirer)"
+          : "J'ai mangé ceci ✓ — comptez ces protéines dans ma journée";
+      });
+    }
     boiteResultat.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   document.getElementById("bouton-analyser").addEventListener("click", function () {
