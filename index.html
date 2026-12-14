@@ -160,6 +160,21 @@
   .prix-alt s{color:var(--pale)}
   .prix-alt b{color:var(--vert)}
   .kit .btn{margin-top:16px}
+  .bandeau-cred{
+    margin-top:16px;background:rgba(206,143,78,.1);
+    border:1px solid rgba(206,143,78,.45);border-left:4px solid var(--cuivre);
+    border-radius:12px;padding:13px 15px;
+  }
+  .bandeau-cred .bc-titre{
+    font-size:.72rem;font-weight:800;letter-spacing:1.6px;
+    text-transform:uppercase;color:var(--cuivre-2);
+  }
+  .bandeau-cred .bc-stat{margin-top:6px;font-size:.98rem;font-weight:600;color:var(--creme);line-height:1.45}
+  .bandeau-cred .bc-source{margin-top:6px;font-size:.78rem;color:var(--pale)}
+  .bandeau-cred .bc-benef{margin-top:10px;font-size:.95rem;color:var(--doux);line-height:1.5}
+  .bandeau-cred .bc-benef b{color:var(--or)}
+  .bandeau-cred .bc-cta{margin-top:10px;font-size:.95rem;color:var(--doux);line-height:1.5}
+  .bandeau-cred .bc-cta b{color:var(--or)}
 
   /* ===== Parcours en 3 étapes ===== */
   .etapes{display:grid;gap:14px;margin-top:20px}
@@ -640,7 +655,7 @@
     <button type="button" class="menu-item menu-sousmenu-toggle" id="menu-kits-toggle" aria-expanded="false" aria-controls="menu-kits-liste"><span class="menu-lib">Les kits santé</span><span class="menu-fleche" aria-hidden="true">▸</span></button>
     <div class="menu-kits-liste" id="menu-kits-liste" hidden>
       <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-muscle"><span class="menu-lib">Kit Muscle 55+</span></button>
-      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-post-glp1"><span class="menu-lib">Kit Post-GLP-1</span></button>
+      <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-post-glp1"><span class="menu-lib">Kit Post-GLP-1 (Ozempic)</span></button>
       <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-sommeil"><span class="menu-lib">Kit Sommeil</span></button>
       <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-articulations"><span class="menu-lib">Kit Articulations</span></button>
       <button type="button" class="menu-item menu-kit" data-menu-vue="vue-kits" data-menu-ancre="kit-memoire"><span class="menu-lib">Kit Mémoire</span></button>
@@ -695,10 +710,10 @@
           </article>
 
           <article class="kit">
-            <div class="kit-photo"><img src="./assets/kit-post-glp1-v2.webp" alt="Les produits du Kit Post-GLP-1 Strong 55, sur un comptoir de cuisine" loading="lazy"></div>
+            <div class="kit-photo"><img src="./assets/kit-post-glp1-v2.webp" alt="Les produits du Kit Post-GLP-1 (Ozempic) Strong 55, sur un comptoir de cuisine" loading="lazy"></div>
             <div class="kit-corps">
-              <span class="pill pill-bleu">Pendant et après un GLP-1</span>
-              <h3>Kit Post-GLP-1</h3>
+              <span class="pill pill-bleu">Pendant et après un GLP-1 (Ozempic)</span>
+              <h3>Kit Post-GLP-1 (Ozempic)</h3>
               <p class="pour">Vous perdez du poids — ne perdez pas vos muscles avec.</p>
               <div class="ligne-prix"><span class="prix-jour">5,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 169 $ par mois</span></div>
               <button class="btn btn-cuivre btn-bloc" type="button" data-vue="vue-kits">Voir ce kit</button>
@@ -820,19 +835,33 @@
               <p class="compo">Créatine 5 g · Protéine whey · Collagène · Vitamine D3</p>
               <div class="ligne-prix"><span class="prix-jour">4,30 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 129 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>152 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="bandeau-cred">
+                <p class="bc-titre">Le saviez-vous?</p>
+                <p class="bc-stat">71 % des aînés n’atteignent pas l’apport en protéines recommandé pour protéger leurs muscles.</p>
+                <p class="bc-source">Source : méta-analyse PROMISS, Journal of Cachexia, Sarcopenia and Muscle, 2020.</p>
+                <p class="bc-benef"><b>Ce que ça change pour vous :</b> Une portion simple par jour vous apporte vos protéines et votre créatine — exactement ce qu’il faut pour soutenir votre masse musculaire et votre force.</p>
+                <p class="bc-cta"><b>Arrêtez d’acheter des suppléments qui ne travaillent pas ensemble.</b> Passez directement à l’abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.</p>
+              </div>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
 
           <article class="kit" id="kit-post-glp1">
-            <div class="kit-photo"><img src="./assets/kit-post-glp1-v2.webp" alt="Les produits du Kit Post-GLP-1 Strong 55" loading="lazy"></div>
+            <div class="kit-photo"><img src="./assets/kit-post-glp1-v2.webp" alt="Les produits du Kit Post-GLP-1 (Ozempic) Strong 55" loading="lazy"></div>
             <div class="kit-corps">
-              <span class="pill pill-bleu">Pendant et après un GLP-1</span>
-              <h3>Kit Post-GLP-1</h3>
+              <span class="pill pill-bleu">Pendant et après un GLP-1 (Ozempic)</span>
+              <h3>Kit Post-GLP-1 (Ozempic)</h3>
               <p class="pour">Vous perdez du poids — ne perdez pas vos muscles avec.</p>
               <p class="compo">Protéine whey · Électrolytes · Probiotique · Santé digestive · Multivitamine</p>
               <div class="ligne-prix"><span class="prix-jour">5,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 169 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>199 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="bandeau-cred">
+                <p class="bc-titre">Le saviez-vous?</p>
+                <p class="bc-stat">22 % des 50 à 64 ans prennent un médicament GLP-1 (comme Ozempic) — c’est le groupe d’âge qui en prend le plus.</p>
+                <p class="bc-source">Source : sondage KFF, 2025.</p>
+                <p class="bc-benef"><b>Ce que ça change pour vous :</b> Pendant et après le traitement : quand on mange moins, chaque bouchée compte — le kit soutient votre masse musculaire et vos apports pendant le traitement, et vous aide à garder vos résultats après.</p>
+                <p class="bc-cta"><b>Arrêtez d’acheter des suppléments qui ne travaillent pas ensemble.</b> Passez directement à l’abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.</p>
+              </div>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
@@ -845,6 +874,13 @@
               <p class="compo">Formule sommeil · Magnésium glycinate</p>
               <div class="ligne-prix"><span class="prix-jour">2,13 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 64 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>75 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="bandeau-cred">
+                <p class="bc-titre">Le saviez-vous?</p>
+                <p class="bc-stat">59 % des femmes de 65 à 79 ans — et 40 % des hommes — ont de la difficulté à s’endormir ou à rester endormis.</p>
+                <p class="bc-source">Source : Statistique Canada.</p>
+                <p class="bc-benef"><b>Ce que ça change pour vous :</b> Notre rituel du soir vous aide à vous détendre et à retrouver un sommeil plus réparateur, nuit après nuit.</p>
+                <p class="bc-cta"><b>Arrêtez d’acheter des suppléments qui ne travaillent pas ensemble.</b> Passez directement à l’abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.</p>
+              </div>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
@@ -857,6 +893,13 @@
               <p class="compo">Soutien articulations · Curcuma platine</p>
               <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="bandeau-cred">
+                <p class="bc-titre">Le saviez-vous?</p>
+                <p class="bc-stat">L’arthrose touche 65 % des personnes de plus de 65 ans.</p>
+                <p class="bc-source">Source : Inserm.</p>
+                <p class="bc-benef"><b>Ce que ça change pour vous :</b> Curcuma et soutien articulaire au quotidien, pour garder vos articulations souples et rester actif.</p>
+                <p class="bc-cta"><b>Arrêtez d’acheter des suppléments qui ne travaillent pas ensemble.</b> Passez directement à l’abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.</p>
+              </div>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
@@ -869,6 +912,13 @@
               <p class="compo">Lion's mane · Oméga-3</p>
               <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="bandeau-cred">
+                <p class="bc-titre">Le saviez-vous?</p>
+                <p class="bc-stat">1 adulte sur 6 de 45 ans et plus remarque un déclin de sa mémoire ou de sa concentration.</p>
+                <p class="bc-source">Source : CDC, 2023.</p>
+                <p class="bc-benef"><b>Ce que ça change pour vous :</b> Des nutriments choisis pour soutenir votre mémoire, votre concentration et votre clarté d’esprit.</p>
+                <p class="bc-cta"><b>Arrêtez d’acheter des suppléments qui ne travaillent pas ensemble.</b> Passez directement à l’abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.</p>
+              </div>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
@@ -881,6 +931,13 @@
               <p class="compo">Ashwagandha Plus (KSM-66®) · Men's Vitality (tongkat ali)</p>
               <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>93 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="bandeau-cred">
+                <p class="bc-titre">Le saviez-vous?</p>
+                <p class="bc-stat">Après 40 ans, la testostérone biodisponible baisse de 2 à 3 % par année.</p>
+                <p class="bc-source">Source : Massachusetts Male Aging Study.</p>
+                <p class="bc-benef"><b>Ce que ça change pour vous :</b> Ashwagandha et nutriments essentiels pour soutenir votre énergie, votre vitalité et votre équilibre hormonal naturel.</p>
+                <p class="bc-cta"><b>Arrêtez d’acheter des suppléments qui ne travaillent pas ensemble.</b> Passez directement à l’abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.</p>
+              </div>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
@@ -893,6 +950,13 @@
               <p class="compo">Curcuma · Oméga-3 · Vitamine D3</p>
               <div class="ligne-prix"><span class="prix-jour">2,47 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 74 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>87 $</s> · <b>−15 % en abonnement</b></p>
+              <div class="bandeau-cred">
+                <p class="bc-titre">Le saviez-vous?</p>
+                <p class="bc-stat">Près de 3 adultes sur 4 n’atteignent pas le niveau de vitamine D jugé adéquat.</p>
+                <p class="bc-source">Source : étude Esteban, Santé publique France.</p>
+                <p class="bc-benef"><b>Ce que ça change pour vous :</b> Vitamine D3 et nutriments de défense pour soutenir votre système immunitaire à longueur d’année.</p>
+                <p class="bc-cta"><b>Arrêtez d’acheter des suppléments qui ne travaillent pas ensemble.</b> Passez directement à l’abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.</p>
+              </div>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
@@ -906,6 +970,13 @@
               <div class="ligne-prix"><span class="prix-jour">2,63 $ <small>/ jour</small></span><span class="prix-per">en abonnement de 79 $ par mois</span></div>
               <p class="prix-alt">Achat unique : <s>93 $</s> · <b>−15 % en abonnement</b></p>
               <p class="note-fine">Le magnésium se prend le soir, pour la détente. Vous prenez un anticoagulant (oméga-3) ou vous avez une maladie rénale (magnésium)? Parlez-en d'abord à votre pharmacien ou à votre médecin.</p>
+              <div class="bandeau-cred">
+                <p class="bc-titre">Le saviez-vous?</p>
+                <p class="bc-stat">Plus de 40 millions de personnes prennent du magnésium aux États-Unis.</p>
+                <p class="bc-source">Source : CRN, 2024.</p>
+                <p class="bc-benef"><b>Ce que ça change pour vous :</b> Magnésium, oméga-3 et collagène pour soutenir vos muscles et vos articulations après l’effort — et mieux repartir le lendemain.</p>
+                <p class="bc-cta"><b>Arrêtez d’acheter des suppléments qui ne travaillent pas ensemble.</b> Passez directement à l’abonnement à nos kits mensuels : des ingrédients choisis pour travailler en synergie.</p>
+              </div>
               <a class="btn btn-cuivre btn-bloc" href="https://r59c84-f6.myshopify.com/collections/kits" target="_blank" rel="noopener">Choisir ce kit</a>
             </div>
           </article>
@@ -1175,8 +1246,8 @@
         <p class="intro-section">La science en langage clair, et le programme d'entraînement qui va avec. Touchez un article pour le lire au complet.</p>
 
         <article class="carte s55a-carte">
-          <span class="s55a-cat">GLP-1</span>
-          <h3>Pourquoi on perd du muscle sur un GLP-1 — et les 3 leviers pour l'éviter</h3>
+          <span class="s55a-cat">GLP-1 (Ozempic)</span>
+          <h3>Pourquoi on perd du muscle sur un GLP-1 (Ozempic) — et les 3 leviers pour l'éviter</h3>
           <p>Protéines, créatine et résistance : ce que les études montrent.</p>
           <button class="btn btn-fantome s55a-btn" type="button" data-article="art-glp1">Lire l'article →</button>
         </article>
@@ -1194,8 +1265,8 @@
         </article>
 
         <div class="s55a-article" id="art-glp1" hidden>
-          <h3>Pourquoi on perd du muscle sur un GLP-1 — et les 3 leviers pour l'éviter</h3>
-          <p>Les médicaments GLP-1 (sémaglutide, tirzépatide) font perdre du poids en réduisant l'appétit. Mais le corps ne choisit pas que du gras : dans les grandes études, <strong>jusqu'à 30 à 40 % du poids perdu peut être de la masse maigre</strong> — du muscle. Après 55 ans, ce muscle-là est précieux : c'est lui qui vous fait monter les escaliers, vous relever d'une chute, rester autonome.</p>
+          <h3>Pourquoi on perd du muscle sur un GLP-1 (Ozempic) — et les 3 leviers pour l'éviter</h3>
+          <p>Les médicaments GLP-1 (comme Ozempic) font perdre du poids en réduisant l'appétit. Mais le corps ne choisit pas que du gras : dans les grandes études, <strong>jusqu'à 30 à 40 % du poids perdu peut être de la masse maigre</strong> — du muscle. Après 55 ans, ce muscle-là est précieux : c'est lui qui vous fait monter les escaliers, vous relever d'une chute, rester autonome.</p>
           <p>Les trois leviers documentés :</p>
           <ul>
             <li><strong>Les protéines, en quantité suffisante</strong> — visez la fourchette haute : 1,6 g par kg de poids corporel (calculez-la avec la Jauge Strong 55). Quand l'appétit est petit, les portions liquides aident.</li>
@@ -1248,7 +1319,7 @@
 
       <section class="bloc">
         <div class="carte s55a-guide">
-          <h3 style="font-size:1.15rem;line-height:1.3">Guide gratuit : « Protéger vos muscles pendant un GLP-1 »</h3>
+          <h3 style="font-size:1.15rem;line-height:1.3">Guide gratuit : « Protéger vos muscles pendant un GLP-1 (Ozempic) »</h3>
           <p style="color:var(--doux);margin:8px 0 14px">Le protocole des 7 premiers jours, par courriel. Aucun achat requis.</p>
           <form id="guideForm">
             <input type="email" required placeholder="Votre courriel" aria-label="Votre courriel">
@@ -1281,7 +1352,7 @@
         <h2 class="titre-section">Strong 55 contre <span class="or">les marques typiques</span></h2>
         <table class="s55q-table">
           <thead>
-            <tr><th></th><th>Strong 55</th><th>Marques GLP-1 typiques</th></tr>
+            <tr><th></th><th>Strong 55</th><th>Marques typiques de GLP-1 (Ozempic)</th></tr>
           </thead>
           <tbody>
             <tr><th>Créatine</th><td class="s55q-nous">5 g — la dose utile, affichée</td><td class="s55q-eux">1 g, ou cachée dans un mélange</td></tr>
@@ -1381,7 +1452,7 @@
     </div>
     <button class="fermer" id="fermer-coach" type="button" aria-label="Fermer">×</button>
   </div>
-  <p>Bonjour! Je suis le <strong>Coach Strong 55</strong>, votre agent virtuel. Je connais chaque kit en détail — composition, doses, comment le prendre, délais réalistes — et ce que les études disent sur le muscle après 55 ans, les GLP-1, le sommeil, les articulations, la mémoire, la testostérone, la récupération après l'effort et l'immunité.</p>
+  <p>Bonjour! Je suis le <strong>Coach Strong 55</strong>, votre agent virtuel. Je connais chaque kit en détail — composition, doses, comment le prendre, délais réalistes — et ce que les études disent sur le muscle après 55 ans, les GLP-1 (Ozempic), le sommeil, les articulations, la mémoire, la testostérone, la récupération après l'effort et l'immunité.</p>
   <p>Nouveau : le <strong>Kit Récupération 55+</strong> — magnésium glycinate, oméga-3 EPA/DHA et collagène hydrolysé — accompagne la récupération après l'effort : confort musculaire et articulaire, raideurs. Il ne promet pas de traiter une douleur ni un mal de dos. Vous prenez un anticoagulant ou vous avez une maladie rénale? Parlez-en d'abord à votre pharmacien ou à votre médecin.</p>
   <p class="doux">Le Coach complet arrive avec le lancement de la boutique. D'ici là, écrivez-nous à <a class="lien" href="mailto:info@strong55.com">info@strong55.com</a>.</p>
   <p class="legal">Je suis un assistant virtuel, pas un médecin : aucun diagnostic, aucun conseil sur vos médicaments. Pour le médical, votre médecin et votre pharmacien restent la référence.</p>
@@ -1452,7 +1523,7 @@
   var messagesJauge = {
     "1.0": "Votre cible « Rester en forme » : le plancher qui protège vos muscles au quotidien.",
     "1.2": "Votre cible « Protéger mes muscles » : assez pour protéger vos muscles, vos os et votre autonomie — sans excès.",
-    "1.6": "Votre cible « Rebâtir ma force » : le haut de la fourchette, pour reprendre du muscle — ou protéger celui que vous avez pendant une perte de poids (GLP-1)."
+    "1.6": "Votre cible « Rebâtir ma force » : le haut de la fourchette, pour reprendre du muscle — ou protéger celui que vous avez pendant une perte de poids avec un GLP-1 (Ozempic)."
   };
   document.getElementById("bouton-jauge").addEventListener("click", function () {
     var poids = parseFloat(document.getElementById("poids").value);
@@ -2249,7 +2320,7 @@ var MEALS={
   // --- Guide gratuit (vue Apprendre) ---
   document.getElementById("guideForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    document.getElementById("guideMsg").textContent = "✓ Merci ! Le guide « Protéger vos muscles pendant un GLP-1 » est en route vers votre boîte courriel (démo de maquette).";
+    document.getElementById("guideMsg").textContent = "✓ Merci ! Le guide « Protéger vos muscles pendant un GLP-1 (Ozempic) » est en route vers votre boîte courriel (démo de maquette).";
     this.reset();
   });
 </script>
