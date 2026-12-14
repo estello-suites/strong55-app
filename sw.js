@@ -1,7 +1,7 @@
-/* Strong 55 — service worker (version TEST v8)
+/* Strong 55 — service worker (version TEST v9)
    Rend l'application installable et fait fonctionner la coquille hors ligne.
    Stratégie : cache d'abord pour la coquille et les visuels, réseau d'abord pour les navigations. */
-const CACHE = "strong55-test-v8";
+const CACHE = "strong55-test-v9";
 const COQUILLE = [
   "./",
   "./index.html",
@@ -20,7 +20,33 @@ const COQUILLE = [
   "./assets/kit-immunite-v2.webp",
   "./assets/repas-saumon.webp",
   "./assets/repas-dejeuner.webp",
-  "./assets/frigo.webp"
+  "./assets/frigo.webp",
+  "./assets/repas-dej-1.webp",
+  "./assets/repas-dej-2.webp",
+  "./assets/repas-dej-3.webp",
+  "./assets/repas-dej-4.webp",
+  "./assets/repas-dej-5.webp",
+  "./assets/repas-dej-6.webp",
+  "./assets/repas-din-1.webp",
+  "./assets/repas-din-2.webp",
+  "./assets/repas-din-3.webp",
+  "./assets/repas-din-4.webp",
+  "./assets/repas-din-5.webp",
+  "./assets/repas-din-6.webp",
+  "./assets/repas-sou-1.webp",
+  "./assets/repas-sou-2.webp",
+  "./assets/repas-sou-3.webp",
+  "./assets/repas-sou-4.webp",
+  "./assets/repas-sou-5.webp",
+  "./assets/repas-sou-6.webp",
+  "./assets/repas-col-1.webp",
+  "./assets/repas-col-2.webp",
+  "./assets/repas-col-3.webp",
+  "./assets/repas-col-4.webp",
+  "./assets/repas-col-5.webp",
+  "./assets/repas-col-6.webp",
+  "./assets/training.webp",
+  "./assets/scene-salle-de-bain.webp"
 ];
 
 self.addEventListener("install", (event) => {
