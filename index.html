@@ -47,14 +47,14 @@
   .appbar{
     position:sticky;top:0;z-index:20;
     display:flex;flex-wrap:nowrap;align-items:center;gap:10px;
-    background:rgba(6,15,34,.92);backdrop-filter:blur(8px);
+    background:rgb(6,15,34);
     border-bottom:1px solid rgba(255,255,255,.12);
-    padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));
+    padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));
   }
-  .appbar-droite{flex:none;margin-left:auto;display:flex;align-items:center;gap:9px}
-  .logo{font-size:1.38rem;font-weight:900;letter-spacing:.05em;line-height:1;white-space:nowrap}
+  .appbar-droite{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px}
+  .logo{font-size:1.5rem;font-weight:900;letter-spacing:.05em;line-height:1;white-space:nowrap}
   .logo .accent{color:var(--cuivre)}
-  .logo small{display:block;font-size:.55rem;font-weight:700;letter-spacing:2.6px;color:var(--pale);margin-top:3px}
+  .logo small{display:block;font-size:.56rem;font-weight:700;letter-spacing:2.6px;color:var(--pale);margin-top:3px}
   .badge-test{
     flex:none;padding:5px 12px;border:1.5px solid var(--cuivre);border-radius:999px;
     color:var(--or);font-size:.78rem;font-weight:800;letter-spacing:1px;
@@ -64,8 +64,8 @@
   }
   .lang-toggle button{
     appearance:none;border:0;background:transparent;color:var(--or);
-    font-family:inherit;font-size:.8rem;font-weight:800;letter-spacing:1px;
-    padding:6px 11px;cursor:pointer;min-height:38px;
+    font-family:inherit;font-size:.84rem;font-weight:800;letter-spacing:1px;
+    padding:6px 11px;cursor:pointer;min-height:42px;
   }
   .lang-toggle button[aria-pressed="true"]{background:var(--cuivre);color:var(--nuit-profond)}
 
@@ -346,14 +346,14 @@
   /* ===== Menu secondaire (en-tête, v9) ===== */
   .btn-menu{
     flex:none;display:inline-flex;align-items:center;justify-content:center;
-    width:46px;height:46px;border-radius:13px;cursor:pointer;
+    width:50px;height:50px;border-radius:14px;cursor:pointer;
     border:1.5px solid var(--cuivre);background:rgba(6,15,34,.35);color:var(--or);
   }
-  .btn-menu svg{width:24px;height:24px}
+  .btn-menu svg{width:25px;height:25px}
   .menu-fond{position:fixed;inset:0;z-index:40;background:rgba(4,9,20,.45)}
   .menu-fond[hidden]{display:none}
   .panneau-menu{
-    position:fixed;top:calc(68px + env(safe-area-inset-top));right:12px;z-index:41;
+    position:fixed;top:calc(78px + env(safe-area-inset-top));right:12px;z-index:41;
     width:min(320px,calc(100vw - 24px));
     max-height:calc(100dvh - 160px - env(safe-area-inset-top));overflow-y:auto;-webkit-overflow-scrolling:touch;
     background:var(--nuit-2);border:1px solid var(--ligne);border-radius:18px;
@@ -464,14 +464,14 @@
   /* ===== Jauge du jour (en haut, toutes les vues) ===== */
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .jauge-jour{
-    flex:none;width:42px;height:42px;border-radius:50%;cursor:pointer;
+    flex:none;width:48px;height:48px;border-radius:50%;cursor:pointer;
     display:flex;align-items:center;justify-content:center;
     background:conic-gradient(#e05d4f 0deg, rgba(255,255,255,.10) 0deg);
   }
   .jauge-jour-score{
-    width:33px;height:33px;border-radius:50%;background:var(--nuit-profond);
+    width:38px;height:38px;border-radius:50%;background:var(--nuit-profond);
     display:flex;align-items:center;justify-content:center;
-    font-size:.68rem;font-weight:800;color:var(--texte);pointer-events:none;
+    font-size:.76rem;font-weight:800;color:var(--texte);pointer-events:none;
   }
   .jauge-jour-carte{margin-bottom:16px}
   .jauge-jour-haut{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
