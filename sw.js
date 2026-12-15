@@ -1,7 +1,7 @@
-/* Strong 55 — service worker (version TEST v22)
+/* Strong 55 — service worker (version TEST v23)
    Rend l'application installable et fait fonctionner la coquille hors ligne.
    Stratégie : cache d'abord pour la coquille et les visuels, réseau d'abord pour les navigations. */
-const CACHE = "strong55-test-v22";
+const CACHE = "strong55-test-v23";
 const COQUILLE = [
   "./",
   "./index.html",

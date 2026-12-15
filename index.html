@@ -562,6 +562,7 @@
     background-size:cover;background-position:center;
   }
   .exo-haut{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+  .exo-carte h4,.exo-carte .exo-duree,.exo-carte p.exo-inst,.exo-carte .exo-niveau{text-shadow:0 1px 7px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
   .exo-carte h4{font-size:1.12rem;font-weight:900;line-height:1.2}
   .exo-cat{
     flex:none;font-size:.66rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
@@ -2942,7 +2943,7 @@ s55Appliquer();
     if (compte) compte.textContent = S55_LANG === "en" ? pourProfil.length + (pourProfil.length > 1 ? " exercises" : " exercise") + " for your profile" : pourProfil.length + (pourProfil.length > 1 ? " exercices" : " exercice") + " pour votre profil";
     liste.innerHTML = pourProfil.map(function (ex) {
       var fait = faits.indexOf(ex.id) >= 0;
-      return "<article class=\"exo-carte\" style=\"background-image:linear-gradient(rgba(8,18,40,.89),rgba(8,18,40,.95)),url('assets/exo-" + ex.id + ".webp')\">" +
+      return "<article class=\"exo-carte\" style=\"background-image:linear-gradient(rgba(8,18,40,.52),rgba(8,18,40,.82)),url('assets/exo-" + ex.id + ".webp')\">" +
         "<div class=\"exo-haut\"><h4>" + echapperHtml(ex.nom) + "</h4><span class=\"exo-cat\">" + echapperHtml(ex.cat) + "</span></div>" +
         "<p class=\"exo-duree\">" + echapperHtml(ex.durees[profilExo.niveau]) + "</p>" +
         "<p class=\"exo-inst\">" + echapperHtml(ex.inst) + "</p>" +
