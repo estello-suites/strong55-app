@@ -1,7 +1,7 @@
-/* Strong 55 — service worker (version TEST v21)
+/* Strong 55 — service worker (version TEST v22)
    Rend l'application installable et fait fonctionner la coquille hors ligne.
    Stratégie : cache d'abord pour la coquille et les visuels, réseau d'abord pour les navigations. */
-const CACHE = "strong55-test-v21";
+const CACHE = "strong55-test-v22";
 const COQUILLE = [
   "./",
   "./index.html",
@@ -47,6 +47,25 @@ const COQUILLE = [
   "./assets/repas-col-5.webp",
   "./assets/repas-col-6.webp",
   "./assets/training.webp",
+  "./assets/exo-eq-transferts.webp",
+  "./assets/exo-eq-un-pied.webp",
+  "./assets/exo-eq-talon-pointe.webp",
+  "./assets/exo-eq-pas-cote.webp",
+  "./assets/exo-fo-chaise.webp",
+  "./assets/exo-fo-mur.webp",
+  "./assets/exo-fo-mollets.webp",
+  "./assets/exo-fo-genoux-assis.webp",
+  "./assets/exo-fo-marche-basse.webp",
+  "./assets/exo-mo-epaules.webp",
+  "./assets/exo-mo-cou.webp",
+  "./assets/exo-mo-dos-assis.webp",
+  "./assets/exo-mo-chevilles.webp",
+  "./assets/exo-mo-assise.webp",
+  "./assets/exo-mo-respiration.webp",
+  "./assets/exo-ca-marche-place.webp",
+  "./assets/exo-ca-marche-active.webp",
+  "./assets/exo-ca-genoux.webp",
+  "./assets/exo-ca-danse.webp",
   "./assets/scene-salle-de-bain.webp"
 ];
 
