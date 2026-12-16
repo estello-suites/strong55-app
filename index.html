@@ -78,6 +78,7 @@
   .jauge-hero{position:absolute;top:12px;right:12px;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.45)}
   .hero-photo{position:absolute;inset:0}
   .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero-photo video{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
   .hero::after{
     content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(10,26,54,.20) 0%,rgba(10,26,54,.06) 34%,rgba(10,26,54,.72) 72%,var(--nuit) 100%);
@@ -561,7 +562,11 @@
     background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
     border-radius:15px;padding:14px 16px;
     background-size:cover;background-position:center;
+    position:relative;overflow:hidden;
   }
+  .exo-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .exo-voile{position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(8,18,40,.52),rgba(8,18,40,.82))}
+  .exo-carte .exo-haut,.exo-carte .exo-duree,.exo-carte .exo-inst,.exo-carte .exo-bas{position:relative;z-index:2}
   .exo-haut{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
   .exo-carte h4,.exo-carte .exo-duree,.exo-carte p.exo-inst,.exo-carte .exo-niveau{text-shadow:0 1px 7px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
   .exo-carte h4{font-size:1.12rem;font-weight:900;line-height:1.2}
@@ -737,7 +742,7 @@ gtag('config', 'G-QCT5G7XWQ1');
     <!-- ===== Vue Accueil ===== -->
     <section class="vue actif" id="vue-accueil">
       <div class="hero">
-        <div class="hero-photo"><img src="./assets/hero-cuisine.webp" alt="Un couple dans la soixantaine, souriant, prépare le déjeuner dans sa cuisine; à l'avant-plan, les pots bleu nuit Strong 55"></div>
+        <div class="hero-photo"><video src="./assets/video-entete.mp4" poster="./assets/hero-cuisine.webp" autoplay muted loop playsinline aria-label="Un couple dans la soixantaine, souriant, prépare le déjeuner dans sa cuisine; à l'avant-plan, les pots bleu nuit Strong 55"></video></div>
         <div class="jauge-jour jauge-hero" id="jauge-jour" data-vue="vue-repas" data-vue-ancre="jauge-ancre" role="button" tabindex="0" title="Votre journée en un coup d'œil" aria-label="Votre journée en un coup d'œil">
           <span class="jauge-jour-score" id="jauge-jour-score">0 %</span>
         </div>
@@ -2953,6 +2958,7 @@ s55Appliquer();
     liste.innerHTML = pourProfil.map(function (ex) {
       var fait = faits.indexOf(ex.id) >= 0;
       return "<article class=\"exo-carte\" style=\"background-image:linear-gradient(rgba(8,18,40,.52),rgba(8,18,40,.82)),url('assets/exo-" + ex.id + ".webp')\">" +
+        "<video class=\"exo-video\" src=\"assets/exo-video-" + ex.id + (profilExo.age === "65-74" ? "-65-74" : (profilExo.age === "75+" ? "-75" : "")) + ".mp4\" poster=\"assets/exo-" + ex.id + ".webp\" autoplay muted loop playsinline preload=\"metadata\" aria-hidden=\"true\" onerror=\"if(!this.dataset.repli){this.dataset.repli=1;this.src='assets/exo-video-" + ex.id + ".mp4';}\"></video><div class=\"exo-voile\"></div>" +
         "<div class=\"exo-haut\"><h4>" + echapperHtml(ex.nom) + "</h4><span class=\"exo-cat\">" + echapperHtml(ex.cat) + "</span></div>" +
         "<p class=\"exo-duree\">" + echapperHtml(ex.durees[profilExo.niveau]) + "</p>" +
         "<p class=\"exo-inst\">" + echapperHtml(ex.inst) + "</p>" +
