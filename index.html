@@ -2811,6 +2811,7 @@ s55Appliquer();
     var corps = new FormData();
     corps.append("photo", fichierPhoto);
     corps.append("mode", "frigo");
+    corps.append("langue", S55_LANG);
     if (titres.length) corps.append("exclure", titres.join(" | "));
     fetch(ANALYZE_ENDPOINT, { method: "POST", body: corps })
       .then(function (reponse) {
@@ -2902,6 +2903,7 @@ s55Appliquer();
     var corps = new FormData();
     corps.append("photo", fichierPhoto);
     corps.append("mode", modePhoto);
+    corps.append("langue", S55_LANG);
     fetch(ANALYZE_ENDPOINT, { method: "POST", body: corps })
       .then(function (reponse) {
         if (!reponse.ok) throw new Error("HTTP " + reponse.status);
