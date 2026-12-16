@@ -541,6 +541,13 @@
   .idee-repas b{font-size:1.08rem}
   .idee-repas p{color:var(--doux);font-size:.96rem;margin-top:4px}
   .idee-repas p.prot{color:var(--or);font-weight:800}
+  /* Idée de repas touchable (photo du frigo) : ouvre sa recette complète */
+  button.idee-repas{display:block;width:100%;text-align:left;font-family:inherit;color:var(--texte);cursor:pointer}
+  button.idee-repas:active{border-color:var(--cuivre)}
+  .idee-repas .idee-desc{display:block;color:var(--doux);font-size:.96rem;margin-top:4px}
+  .idee-repas .idee-prot{display:block;color:var(--or);font-weight:800;margin-top:4px}
+  .idee-repas .idee-voir{display:block;margin-top:9px;color:var(--cuivre-2);font-weight:800;font-size:.94rem}
+  #photo-autres-idees{margin-top:14px}
   .bientot{
     background:rgba(232,178,106,.1);border:1px solid rgba(232,178,106,.45);
     border-radius:16px;padding:18px;font-size:1rem;color:var(--creme);line-height:1.5;
@@ -1560,6 +1567,29 @@ gtag('config', 'G-QCT5G7XWQ1');
   </div>
 </div>
 
+<!-- Détail d'une idée de repas de la photo du frigo — sa recette complète -->
+<div class="s55m-modal" id="photoModal" hidden role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+  <div class="s55m-modal-fond" data-photo-close></div>
+  <div class="s55m-modal-carte">
+    <button class="s55m-modal-fermer" id="photoModalClose" type="button">Fermer <span aria-hidden="true">×</span></button>
+    <div class="s55m-modal-corps">
+      <span class="s55m-slot">Recette de votre frigo</span>
+      <h3 id="photoModalTitle"></h3>
+      <p class="s55m-note" id="photoModalDesc"></p>
+      <div class="s55m-stats">
+        <div><b id="photoModalProt"></b><span>de protéines</span></div>
+      </div>
+      <h4>Ingrédients</h4>
+      <p class="s55m-note">Quantités pour 1 personne. Doublez-les si vous cuisinez pour deux.</p>
+      <ul class="s55m-ing" id="photoModalIng"></ul>
+      <h4>La recette, étape par étape</h4>
+      <ol class="s55m-steps" id="photoModalSteps"></ol>
+      <p class="bientot" id="photoModalNote" hidden style="margin-top:16px">La recette détaillée n'est pas disponible pour cette idée.</p>
+      <button class="btn btn-fantome s55m-modal-fermer-bas" type="button" data-photo-close>Fermer</button>
+    </div>
+  </div>
+</div>
+
 <!-- Barre de navigation du bas -->
 <nav class="barre" aria-label="Navigation principale">
   <button type="button" data-vue="vue-accueil" class="actif"><span class="bar-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Accueil</button>
@@ -2407,18 +2437,22 @@ var S55_DICT = {
  "⅓ tasse de granola": "⅓ cup of granola",
  "Au restaurant ou à la maison, prenez votre plat en photo, vu du dessus : l'outil identifie les protéines présentes, estime les autres nutriments et vous dit si le plat couvre bien vos besoins — les protéines surtout.": "At the restaurant or at home, photograph your dish from above: the tool identifies the protein present, estimates the other nutrients and tells you whether the dish covers your needs well — protein above all.",
  "Autres nutriments estimés": "Other estimated nutrients",
+ "Aucune autre idée pour ce frigo — essayez une autre photo": "No other ideas for this fridge — try another photo",
  "Bonne voie": "On track",
  "Copié! Collez-le où vous voulez.": "Copied! Paste it wherever you like.",
  "D'ici là, la Jauge dans « Mes repas » calcule déjà votre cible de protéines du jour.": "In the meantime, the Gauge in “My meals” already calculates your daily protein target.",
+ "D'autres idées": "More ideas",
  "En démarrage": "Getting started",
  "Entrez votre poids en kilogrammes (entre 40 et 200) pour voir votre cible.": "Enter your weight in kilograms (between 40 and 200) to see your target.",
  "Excellente journée": "Excellent day",
  "Idée de repas": "Meal idea",
  "Idées de repas": "Meal ideas",
+ "Ingrédients": "Ingredients",
  "J'ai mangé ceci ✓ — comptez ces protéines dans ma journée": "I ate this ✓ — count this protein in my day",
  "Journée parfaite": "Perfect day",
  "L'analyse arrive très bientôt.": "The analysis is coming very soon.",
  "L'analyse n'a pas fonctionné.": "The analysis didn't work.",
+ "La recette détaillée n'est pas disponible pour cette idée.": "The full recipe isn't available for this idea.",
  "Lancez votre journée": "Start your day",
  "Ma liste d'épicerie Strong 55": "My Strong 55 grocery list",
  "Mangé ✓ — compté dans votre journée (touchez pour retirer)": "Eaten ✓ — counted in your day (tap to remove)",
@@ -2426,6 +2460,7 @@ var S55_DICT = {
  "Pour l'instant, aucune analyse n'est faite et votre photo ne quitte pas votre téléphone.": "For now, no analysis is done and your photo never leaves your phone.",
  "Protéines estimées": "Estimated protein",
  "Reprenez-la en vous assurant qu'elle est nette et bien éclairée, puis relancez l'analyse.": "Retake it making sure it's clear and well lit, then run the analysis again.",
+ "Recette de votre frigo": "A recipe from your fridge",
  "Repéré dans votre frigo": "Spotted in your fridge",
  "Rien d'utilisable dans cette photo.": "Nothing usable in this photo.",
  "Votre cible « Protéger mes muscles » : assez pour protéger vos muscles, vos os et votre autonomie — sans excès.": "Your “Protect my muscles” target: enough to protect your muscles, your bones and your independence — without excess.",
@@ -2433,6 +2468,8 @@ var S55_DICT = {
  "Votre cible « Rester en forme » : le plancher qui protège vos muscles au quotidien.": "Your “Stay in shape” target: the floor that protects your muscles every day.",
  "Votre photo est prête et l'outil est en place : il ne manque que le branchement du service d'analyse, en cours de préparation.": "Your photo is ready and the tool is in place: all that's missing is connecting the analysis service, which is being prepared.",
  "Vérifiez votre connexion, puis touchez « Analyser ma photo » pour réessayer.": "Check your connection, then tap “Analyze my photo” to try again.",
+ "Vérifiez votre connexion, puis touchez « D'autres idées » pour réessayer.": "Check your connection, then tap “More ideas” to try again.",
+ "Voir la recette": "See the recipe",
  "✓ Copiée — collez-la dans vos notes ou votre application d'épicerie.": "✓ Copied — paste it into your notes or your grocery app.",
  "✓ Merci ! Le guide « Protéger vos muscles pendant un GLP-1 (Ozempic) » est en route vers votre boîte courriel (démo de maquette).": "✓ Thank you! The guide “Protecting your muscles during a GLP-1 (Ozempic)” is on its way to your inbox (mockup demo).",
  "✓ Portion Strong 55 prise — 25 g comptés (touchez pour retirer)": "✓ Strong 55 serving taken — 25 g counted (tap to remove)",
@@ -2614,6 +2651,12 @@ s55Appliquer();
   // seules — la personne doit toucher « J'ai mangé ceci » (elle peut
   // photographier l'assiette d'un ami juste pour montrer l'outil).
   var ajoutPhoto = { g: 0, fait: false };
+  // Mode frigo : idées actuellement affichées (avec leurs recettes) et
+  // aliments repérés. Gardés pour ouvrir le détail d'une idée et pour le
+  // bouton « D'autres idées », qui relance l'analyse en excluant les
+  // titres déjà montrés.
+  var ideesPhotoActuelles = [];
+  var alimentsPhotoActuels = [];
   var textesPhoto = {
     frigo: {
       titre: "Photographiez votre frigo",
@@ -2636,6 +2679,8 @@ s55Appliquer();
     boiteResultat.classList.remove("visible");
     boiteResultat.innerHTML = "";
     ajoutPhoto = { g: 0, fait: false };
+    ideesPhotoActuelles = [];
+    alimentsPhotoActuels = [];
   }
   document.querySelectorAll("[data-mode-photo]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -2673,22 +2718,40 @@ s55Appliquer();
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // Mode frigo : aliments repérés + idées touchables (chacune ouvre sa
+  // recette complète) + bouton « D'autres idées » + zone de note.
+  function htmlIdeesPhoto() {
+    var html = "";
+    if (alimentsPhotoActuels.length) {
+      html += "<h3>Repéré dans votre frigo</h3><div class=\"puces\">" +
+        alimentsPhotoActuels.map(function (a) { return "<span>" + echapperHtml(a) + "</span>"; }).join("") + "</div>";
+    }
+    if (ideesPhotoActuelles.length) {
+      html += "<h3>Idées de repas</h3>";
+      ideesPhotoActuelles.forEach(function (idee, index) {
+        html += "<button type=\"button\" class=\"idee-repas\" data-idee-photo=\"" + index + "\"><b>" + echapperHtml(idee.titre || "Idée de repas") + "</b>";
+        if (idee.description) html += "<span class=\"idee-desc\">" + echapperHtml(idee.description) + "</span>";
+        if (idee.proteines_g) html += "<span class=\"idee-prot\">" + echapperHtml(idee.proteines_g) + (S55_LANG === "en" ? " g of protein" : " g de protéines") + "</span>";
+        html += "<span class=\"idee-voir\">Voir la recette <span aria-hidden=\"true\">→</span></span></button>";
+      });
+      html += "<button type=\"button\" class=\"btn btn-fantome btn-bloc\" id=\"photo-autres-idees\">D'autres idées</button>";
+    }
+    html += "<div id=\"photo-note\"></div>";
+    return html;
+  }
+  function brancherActionsFrigo() {
+    boiteResultat.querySelectorAll("[data-idee-photo]").forEach(function (b) {
+      b.addEventListener("click", function () { ouvrirDetailIdeePhoto(Number(b.getAttribute("data-idee-photo"))); });
+    });
+    var btnAutres = document.getElementById("photo-autres-idees");
+    if (btnAutres) btnAutres.addEventListener("click", demanderAutresIdees);
+  }
   function afficherResultatPhoto(data) {
     var html = "";
     if (modePhoto === "frigo") {
-      if (data.aliments && data.aliments.length) {
-        html += "<h3>Repéré dans votre frigo</h3><div class=\"puces\">" +
-          data.aliments.map(function (a) { return "<span>" + echapperHtml(a) + "</span>"; }).join("") + "</div>";
-      }
-      if (data.idees && data.idees.length) {
-        html += "<h3>Idées de repas</h3>";
-        data.idees.forEach(function (idee) {
-          html += "<div class=\"idee-repas\"><b>" + echapperHtml(idee.titre || "Idée de repas") + "</b>";
-          if (idee.description) html += "<p>" + echapperHtml(idee.description) + "</p>";
-          if (idee.proteines_g) html += "<p class=\"prot\">" + echapperHtml(idee.proteines_g) + (S55_LANG === "en" ? " g of protein" : " g de protéines") + "</p>";
-          html += "</div>";
-        });
-      }
+      alimentsPhotoActuels = (data.aliments && data.aliments.length) ? data.aliments.slice() : [];
+      ideesPhotoActuelles = (data.idees && data.idees.length) ? data.idees.slice() : [];
+      html = (alimentsPhotoActuels.length || ideesPhotoActuelles.length) ? htmlIdeesPhoto() : "";
     } else {
       if (typeof data.proteines_g === "number") {
         html += "<h3>Protéines estimées</h3>" +
@@ -2726,8 +2789,99 @@ s55Appliquer();
           : "J'ai mangé ceci ✓ — comptez ces protéines dans ma journée");
       });
     }
+    if (modePhoto === "frigo") brancherActionsFrigo();
     s55Appliquer();
       boiteResultat.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  // Message sous les idées, sans jamais effacer ce qui est déjà affiché.
+  function noterPhoto(htmlNote) {
+    var note = document.getElementById("photo-note");
+    if (!note) return;
+    note.innerHTML = htmlNote;
+    s55Appliquer();
+    note.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  // Bouton « D'autres idées » : relance l'analyse avec LA MÊME photo, en
+  // excluant les titres des idées actuellement affichées. Les nouvelles
+  // idées REMPLACENT les anciennes; les aliments repérés restent affichés.
+  function demanderAutresIdees() {
+    if (!fichierPhoto || !ideesPhotoActuelles.length || !ANALYZE_ENDPOINT) return;
+    var titres = ideesPhotoActuelles.map(function (i) { return i.titre || ""; }).filter(function (t) { return t; });
+    boiteAnalyse.classList.add("visible");
+    var corps = new FormData();
+    corps.append("photo", fichierPhoto);
+    corps.append("mode", "frigo");
+    if (titres.length) corps.append("exclure", titres.join(" | "));
+    fetch(ANALYZE_ENDPOINT, { method: "POST", body: corps })
+      .then(function (reponse) {
+        if (!reponse.ok) throw new Error("HTTP " + reponse.status);
+        return reponse.json();
+      })
+      .then(function (data) {
+        boiteAnalyse.classList.remove("visible");
+        data = data || {};
+        if (data.idees && data.idees.length) {
+          afficherResultatPhoto({
+            aliments: (data.aliments && data.aliments.length) ? data.aliments : alimentsPhotoActuels,
+            idees: data.idees
+          });
+        } else {
+          noterPhoto("<div class=\"bientot\" style=\"margin-top:14px\">Aucune autre idée pour ce frigo — essayez une autre photo</div>");
+        }
+      })
+      .catch(function () {
+        boiteAnalyse.classList.remove("visible");
+        noterPhoto("<div class=\"bientot\" style=\"margin-top:14px\"><b>L'analyse n'a pas fonctionné.</b> Vérifiez votre connexion, puis touchez « D'autres idées » pour réessayer.</div>");
+      });
+  }
+  // --- Détail d'une idée de repas (photo du frigo) : sa recette complète ---
+  var photoModal = document.getElementById("photoModal");
+  var photoModalLastFocus = null;
+  function ouvrirDetailIdeePhoto(index) {
+    var idee = ideesPhotoActuelles[index];
+    if (!idee || !photoModal) return;
+    s55SetText(document.getElementById("photoModalTitle"), idee.titre || "Idée de repas");
+    var desc = document.getElementById("photoModalDesc");
+    desc.textContent = idee.description || "";
+    desc.style.display = idee.description ? "" : "none";
+    document.getElementById("photoModalProt").textContent = idee.proteines_g ? idee.proteines_g + " g" : "—";
+    var ul = document.getElementById("photoModalIng");
+    ul.innerHTML = "";
+    (idee.ingredients || []).forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s;
+      ul.appendChild(li);
+    });
+    var ol = document.getElementById("photoModalSteps");
+    ol.innerHTML = "";
+    (idee.etapes || []).forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s;
+      ol.appendChild(li);
+    });
+    var aRecette = (idee.ingredients && idee.ingredients.length) || (idee.etapes && idee.etapes.length);
+    document.getElementById("photoModalNote").hidden = !!aRecette;
+    s55Appliquer();
+    photoModalLastFocus = document.activeElement;
+    photoModal.hidden = false;
+    photoModal.querySelector(".s55m-modal-carte").scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    document.getElementById("photoModalClose").focus();
+  }
+  function fermerDetailIdeePhoto() {
+    if (!photoModal || photoModal.hidden) return;
+    photoModal.hidden = true;
+    document.body.style.overflow = "";
+    if (photoModalLastFocus && photoModalLastFocus.focus) photoModalLastFocus.focus();
+  }
+  if (photoModal) {
+    document.getElementById("photoModalClose").addEventListener("click", fermerDetailIdeePhoto);
+    photoModal.querySelectorAll("[data-photo-close]").forEach(function (el) {
+      el.addEventListener("click", fermerDetailIdeePhoto);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") fermerDetailIdeePhoto();
+    });
   }
   document.getElementById("bouton-analyser").addEventListener("click", function () {
     if (!fichierPhoto) return;
